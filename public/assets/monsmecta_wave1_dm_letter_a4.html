@@ -21,12 +21,14 @@
         /* 상단 여백(18mm)을 주면서 하단 푸터까지 빈 여백 없이 꽉 채우는 골디락스 마진 */
         @page {
             size: A4 portrait;
-            margin: 18mm 15mm 12mm 15mm;
+            margin: 0 !important; /* 브라우저 기본 머리글(날짜/문서제목) 및 바닥글(파일URL/페이지번호) 원천 차단 */
         }
 
         @media print {
             body {
                 background-color: #ffffff;
+                margin: 0 !important;
+                padding: 0 !important;
             }
             .no-print {
                 display: none !important;
@@ -35,17 +37,25 @@
                 box-shadow: none !important;
                 border: none !important;
                 margin: 0 !important;
-                padding: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
+                padding: 18mm 15mm 12mm 15mm !important; /* @page 여백 대신 컨테이너 패딩으로 골디락스 여백 설정 */
+                width: 210mm !important;
+                min-height: 297mm !important;
+                max-height: 297mm !important;
+                box-sizing: border-box !important;
             }
+        }
+
+        body, .print-container {
+            word-break: keep-all;
+            overflow-wrap: break-word;
         }
 
         .print-container {
             width: 210mm;
+            min-height: 297mm;
             margin: 15px auto;
             background: white;
-            padding: 10mm 15mm;
+            padding: 18mm 15mm 12mm 15mm;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             box-sizing: border-box;
             position: relative;
@@ -54,9 +64,8 @@
 </head>
 <body>
 
-    <!-- 상단 웹/인쇄 안내 바 (인쇄 시 숨김) -->
     <div class="no-print bg-[#00513b] text-white py-2.5 px-6 text-center shadow-md mb-3 flex items-center justify-between max-w-[210mm] mx-auto rounded-b-xl text-xs sm:text-sm">
-        <span class="font-bold">📮 우체국 e-그린우편 A4 1페이지 골디락스 서식 (상단 여백 18mm + 본문 줄간격 1.7배로 하단 여백 채움)</span>
+        <span class="font-bold">📮 우체국 e-그린우편 A4 1페이지 최적화 (인쇄 시 날짜/제목 및 URL/페이지 등 머리글·바닥글 자동 차단)</span>
         <button onclick="window.print()" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-black px-3.5 py-1 rounded-lg text-xs transition shadow">
             🖨️ A4 1페이지 PDF 인쇄 / 저장
         </button>
@@ -67,26 +76,35 @@
         
         <!-- 상단 헤더 / 레터헤드 -->
         <div>
-            <div class="flex justify-between items-end border-b-2 border-[#00513b] pb-2.5 mb-3.5">
-                <div>
-                    <span class="bg-[#00513b] text-white text-[10px] font-black px-2 py-0.5 rounded tracking-wider uppercase inline-block mb-1">
+            <div class="border-b-2 border-[#00513b] pb-3 mb-3.5 break-keep">
+                <div class="flex justify-between items-center mb-1.5">
+                    <span class="bg-[#00513b] text-white text-[10px] font-black px-2.5 py-0.5 rounded tracking-wider uppercase inline-block">
                         Veterinary Exclusive · Wave 1 DM
                     </span>
-                    <h1 class="text-xl font-black text-slate-900 tracking-tight">
-                        에스앤제이(S&J) 동물병원 학술마케팅부 공식 초청 서신
-                    </h1>
+                    <span class="text-[11px] font-extrabold text-[#00513b] tracking-tight">
+                        공문번호: S&J-2026-07-W1
+                    </span>
                 </div>
-                <div class="text-right text-[11px] text-slate-600 font-bold leading-normal">
-                    <p>발신: 에스앤제이(S&J) 동물병원 (대표: 홍순일 원장)</p>
-                    <p>수신: 전국 소동물병원 원장님 귀하</p>
+                <h1 class="text-xl font-black text-slate-900 tracking-tight mb-2.5 break-keep whitespace-nowrap">
+                    에스앤제이(S&J) 동물병원 학술마케팅부 공식 초청 서신
+                </h1>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-lg py-1.5 px-3 flex flex-wrap justify-between items-center text-[11.5px] text-slate-700 font-bold break-keep">
+                    <div class="flex items-center gap-1.5">
+                        <span class="bg-[#00513b] text-white px-1.5 py-0.5 rounded text-[10px] font-black shrink-0">발신</span>
+                        <span class="whitespace-nowrap">에스앤제이(S&J) 동물병원 <span class="font-normal text-slate-600">(대표: 홍순일 원장)</span></span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded text-[10px] font-black shrink-0">수신</span>
+                        <span class="text-[#00513b] font-extrabold whitespace-nowrap">전국 소동물병원 원장님 귀하</span>
+                    </div>
                 </div>
             </div>
 
             <!-- 본문 헤드라인 타이틀 (줄간격 1.3배 및 상하 간격 정밀 조정) -->
             <div class="text-center my-4">
                 <h2 class="text-lg sm:text-xl font-black text-[#00513b] leading-snug">
-                    "서울대 수의학 자문단과 6,000례 파보 임상으로 검증된<br>
-                    수의전용 고미립 흡착·제균 솔루션 <span class="underline decoration-amber-400 decoration-4">MONSMECTA</span> 공식 런칭"
+                    "(전)서울대학교 수의과대학 출신 자문단과 약 6,000례 임상 경험을 기반으로 설계된<br>
+                    수의전용 고미립 장내 유해물질 흡착·제거 보조 솔루션 <span class="underline decoration-amber-400 decoration-4">MONSMECTA</span> 공식 런칭"
                 </h2>
             </div>
 
@@ -97,7 +115,7 @@
                     진료 현장에서 파보·로타·코로나 등 중증 바이러스성 장염 및 설사 환축을 치료하시며, 단순히 분변의 수분만 흡수하여 변을 굳히는 기존 인체약 지사제의 한계를 느끼지 않으셨습니까?
                 </p>
                 <p>
-                    이에 에스앤제이(S&J) 동물병원은 서울대학교 수의과대학 교수진 자문단과 함께, <strong>6,000례 이상의 임상 검증을 거친 소동물 전용 천연 고미립 흡착·제균제 『몬스멕타(MONSMECTA)』</strong>를 공식 런칭하고 전국 5,000개 동물병원 원장님들께 특별 우선 배포를 제안드립니다.
+                    이에 에스앤제이(S&J) 동물병원은 (전)서울대학교 수의과대학 출신 자문단과 함께, <strong>약 6,000례의 임상 경험을 기반으로 설계된 소동물 전용 천연 고미립 장내 유해물질 흡착·제거 보조제 『몬스멕타(MONSMECTA)』</strong>를 공식 런칭하고 전국 5,000개 동물병원 원장님들께 특별 우선 배포를 제안드립니다.
                 </p>
             </div>
 
@@ -105,14 +123,14 @@
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 mb-4">
                 <h3 class="text-xs font-extrabold text-[#00513b] tracking-wider uppercase mb-2.5 flex items-center gap-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#00513b] inline-block"></span>
-                    수의학 최고 권위자 자문단 사전 검증 코멘트
+                    바이러스학 분야 권위자 및 임상 자문단 검증 코멘트
                 </h3>
                 <div class="grid grid-cols-1 gap-2 text-[11.5px]">
                     <div class="bg-white p-2.5 rounded-lg border border-slate-100 shadow-sm flex items-start gap-2.5">
                         <span class="bg-emerald-100 text-[#00513b] font-black px-1.5 py-0.5 rounded text-[10px] shrink-0">바이러스학</span>
                         <div>
-                            <strong class="text-slate-900 block font-bold leading-normal">박봉균 교수 (전 농림축산검역본부장, 바이러스학 최고 권위자)</strong>
-                            <p class="text-slate-600 mt-0.5 leading-relaxed">"일반 지사제와 달리 '바이러스 흡착 및 배출' 기전을 명시할 수 있는 차별화된 흡착력은 임상 진료에서 매우 강력한 강점입니다."</p>
+                            <strong class="text-slate-900 block font-bold leading-normal">박봉균 교수 (전 농림축산검역본부장, 바이러스학 분야 권위자)</strong>
+                            <p class="text-slate-600 mt-0.5 leading-relaxed">"일반 지사제와 달리 1-Deoxynojirimycin(DNJ)의 여러 바이러스 억제 효과와 차별화된 장내 유해물질 흡착력은 임상 진료에서 매우 강력한 강점입니다."</p>
                         </div>
                     </div>
                     <div class="bg-white p-2.5 rounded-lg border border-slate-100 shadow-sm flex items-start gap-2.5">
@@ -126,7 +144,7 @@
                         <span class="bg-amber-100 text-amber-800 font-black px-1.5 py-0.5 rounded text-[10px] shrink-0">회복단축</span>
                         <div>
                             <strong class="text-slate-900 block font-bold leading-normal">김동준 원장 (사랑동물병원 원장)</strong>
-                            <p class="text-slate-600 mt-0.5 leading-relaxed">"정맥 수액(IV) 처치와 병행 투여 시, 장점막을 이중 보호하고 전해질 밸런스를 맞춰 파보 장염 환축의 증상 회복 기간을 최대 50% 단축시킵니다."</p>
+                            <p class="text-slate-600 mt-0.5 leading-relaxed">"정맥 수액(IV) 처치와 병행 투여 시, 장점막을 이중 보호하고 전해질 밸런스를 맞춰 파보 장염 환축의 증상 회복 기간 단축에 큰 도움을 줍니다."</p>
                         </div>
                     </div>
                 </div>
@@ -173,7 +191,7 @@
                                 <span class="text-sm leading-none shrink-0 mt-[1px]">📊</span>
                                 <div>
                                     <h4 class="font-black text-slate-900 text-xs leading-tight mb-0.5">자문단 학술 데이터 및<br>시나리오 QR</h4>
-                                    <p class="text-[9.5px] text-slate-500 leading-tight">서울대 검증 데이터 및 상담 시나리오 열람</p>
+                                    <p class="text-[9.5px] text-slate-500 leading-tight">(전)서울대 출신 자문단 데이터 및 상담 시나리오 열람</p>
                                 </div>
                             </div>
                         </div>
