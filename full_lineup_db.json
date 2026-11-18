@@ -1,0 +1,782 @@
+{
+  "01_original": {
+    "code": "01_original",
+    "title": "몬스멕타",
+    "en": "MONSMECTA",
+    "tagline": "연변 시 장 기능 개선 및 정장 작용에 뛰어난",
+    "effects": [
+      "장 관련 질환 저항력 향상",
+      "면역 기능 및 건강 상태 유지",
+      "장 기능 개선 및 정장 작용"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "항균 · 항바이러스 작용",
+        "sub": "- 1-deoxynojirimycin (DNJ) 천연성분 함유<br>· 특허균주 Bacillus subtilis MORI 균주 <i>(Patent No. 201180042602.8)</i>"
+      },
+      {
+        "num": 2,
+        "title": "장 기능 개선 및 정장 작용",
+        "sub": "<em>- 포도당</em>"
+      },
+      {
+        "num": 3,
+        "title": "상피세포의 회복",
+        "sub": "<em>- 비타민 A</em>"
+      },
+      {
+        "num": 4,
+        "title": "전해질제",
+        "sub": "<em>- Sodium acetate, Sodium propionate</em>"
+      },
+      {
+        "num": 5,
+        "title": "연변 및 설사 개선, 독소 제거",
+        "sub": "<em>- 몬모릴로나이트</em><div class=\"s\">(곰팡이 독소 제거, 면역 증강 및 장 환경 개선에 도움)</div>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 비타민A, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 몬모릴로나이트, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "장 관련 질병(파보, 로타, 코로나 등)에 대한 저항력 향상에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "면역 기능 및 건강 상태 유지에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "장 기능 개선 및 정장 작용에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "장 관련 질병(파보, 로타, 코로나 등)에 대한 저항력 향상에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "면역 기능 및 건강 상태 유지에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "장 기능 개선 및 정장 작용에 도움"
+      }
+    ]
+  },
+  "02_hepamax": {
+    "code": "02_hepamax",
+    "title": "몬스멕타  헤파맥스",
+    "en": "MONSMECTA  HEPAMAX",
+    "tagline": "간 기능 보호 및 해독 활성화 보조제",
+    "effects": [
+      "간 건강 개선",
+      "지방간 개선",
+      "장 건강 개선",
+      "항병력 증진"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Montmorillonite (몬모릴로나이트)",
+        "sub": "<em>- 고함량</em>"
+      },
+      {
+        "num": 2,
+        "title": "Monsmecta Original 베이스 배합",
+        "sub": "<em>- 핵심 원료</em>"
+      },
+      {
+        "num": 3,
+        "title": "Taurine (타우린)",
+        "sub": "<em>- 200mg</em>"
+      },
+      {
+        "num": 4,
+        "title": "D-Sorbitol (D-소르비톨)",
+        "sub": "<em>- 4.5mg</em>"
+      },
+      {
+        "num": 5,
+        "title": "L-lysine HCl",
+        "sub": "<em>- 30mg</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 비타민A, 아세트산나트륨, 프로피온산나트륨, 포도당, 몬모릴로나이트, 타우린, D-소르비톨, L-라이신, 메티오닌, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "간 기능 보호 및 지방간 개선에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "장 건강 개선 및 체내 독소 배출 보조"
+      },
+      {
+        "roman": "III.",
+        "text": "항병력 증진 및 질병 회복 촉진에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "간 기능 보호 및 지방간 개선에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "장 건강 개선 및 체내 독소 배출 보조"
+      },
+      {
+        "roman": "III.",
+        "text": "항병력 증진 및 질병 회복 촉진에 도움"
+      }
+    ]
+  },
+  "03_renal": {
+    "code": "03_renal",
+    "title": "몬스멕타  레날 디톡스",
+    "en": "MONSMECTA  RENAL DETOX",
+    "tagline": "비뇨기 및 신장 건강 보조제",
+    "effects": [
+      "요소(Urea) 및 요독 배출 촉진",
+      "인독실설페이트 흡착 제거",
+      "신장 수치 안정화 보조",
+      "활력 증진 및 에너지 대사"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Montmorillonite (몬모릴로나이트)",
+        "sub": "<em>- 고함량</em>"
+      },
+      {
+        "num": 2,
+        "title": "Bifidobacterium longum",
+        "sub": "<em>- 1.0 x 10¹¹ cfu</em>"
+      },
+      {
+        "num": 3,
+        "title": "비타민 A (Vitamin A)",
+        "sub": "<em>- 400,000 IU</em>"
+      },
+      {
+        "num": 4,
+        "title": "비타민 D3 (Vitamin D3)",
+        "sub": "<em>- 80,000 IU</em>"
+      },
+      {
+        "num": 5,
+        "title": "비타민 E (Vitamin E)",
+        "sub": "<em>- 200 IU</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 비타민A, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "요소(Urea) 및 요독 배출 촉진에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "신장 수치 안정화 및 체내 독소 배출 보조"
+      },
+      {
+        "roman": "III.",
+        "text": "비뇨기 건강 유지 및 질병 회복에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "요소(Urea) 및 요독 배출 촉진에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "신장 수치 안정화 및 체내 독소 배출 보조"
+      },
+      {
+        "roman": "III.",
+        "text": "비뇨기 건강 유지 및 질병 회복에 도움"
+      }
+    ]
+  },
+  "04_cancercare": {
+    "code": "04_cancercare",
+    "title": "몬스멕타  캔서케어",
+    "en": "MONSMECTA  CANCERCARE",
+    "tagline": "면역 증진 및 종양 억제 보조제",
+    "effects": [
+      "강력한 면역 세포 활성화",
+      "종양 억제 보조 기전",
+      "항암 치료 부작용 완화",
+      "염증 반응 감소"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Montmorillonite (독소 흡착)",
+        "sub": "<em>- 고함량</em>"
+      },
+      {
+        "num": 2,
+        "title": "Beta-glucan (베타글루칸)",
+        "sub": "<em>- 30,000mg</em>"
+      },
+      {
+        "num": 3,
+        "title": "Allicin (알리신)",
+        "sub": "<em>- 20,000mg</em>"
+      },
+      {
+        "num": 4,
+        "title": "Sulforaphane (설포라판)",
+        "sub": "<em>- 20,000mg</em>"
+      },
+      {
+        "num": 5,
+        "title": "Curcumin (커큐민)",
+        "sub": "<em>- 10,000mg</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 베타글루칸, 알리신, 설포라판, 커큐민, 카테킨, AFNC(천연복합추출물), 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "강력한 면역 세포 활성화 및 항병력 강화"
+      },
+      {
+        "roman": "II.",
+        "text": "종양 억제 보조 기전 및 세포 건강 유지"
+      },
+      {
+        "roman": "III.",
+        "text": "항암 치료 시 부작용 완화 및 염증 반응 억제에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "강력한 면역 세포 활성화 및 항병력 강화"
+      },
+      {
+        "roman": "II.",
+        "text": "종양 억제 보조 기전 및 세포 건강 유지"
+      },
+      {
+        "roman": "III.",
+        "text": "항암 치료 시 부작용 완화 및 염증 반응 억제에 도움"
+      }
+    ]
+  },
+  "05_coldzero": {
+    "code": "05_coldzero",
+    "title": "몬스멕타  콜드제로",
+    "en": "MONSMECTA  COLDZERO",
+    "tagline": "호흡기 및 감기 예방 보조제",
+    "effects": [
+      "쌍화 추출물 기력 회복",
+      "호흡기 점막 면역 강화",
+      "비염·마른 기침 증상 완화",
+      "기관지 윤활·항염증"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Montmorillonite (독소 흡착)",
+        "sub": "<em>- 고함량</em>"
+      },
+      {
+        "num": 2,
+        "title": "Ssanghwa Extract (쌍화 추출물)",
+        "sub": "<em>- 100,000mg</em>"
+      },
+      {
+        "num": 3,
+        "title": "Quercetin (퀘르세틴)",
+        "sub": "<em>- 40,000mg</em>"
+      },
+      {
+        "num": 4,
+        "title": "Liriope (맥문동)",
+        "sub": "<em>- 30,000mg</em>"
+      },
+      {
+        "num": 5,
+        "title": "Ulmus (유근피)",
+        "sub": "<em>- 30,000mg</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 퀘르세틴, 맥문동추출물, 유근피추출물, 쌍화복합추출물, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "쌍화 복합 추출물로 기력 회복 및 초기 감기 완화"
+      },
+      {
+        "roman": "II.",
+        "text": "호흡기 점막 면역 강화 및 기관지 윤활에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "비염, 마른 기침 증상 완화 및 알레르기 억제에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "쌍화 복합 추출물로 기력 회복 및 초기 감기 완화"
+      },
+      {
+        "roman": "II.",
+        "text": "호흡기 점막 면역 강화 및 기관지 윤활에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "비염, 마른 기침 증상 완화 및 알레르기 억제에 도움"
+      }
+    ]
+  },
+  "06_skincare": {
+    "code": "06_skincare",
+    "title": "몬스멕타  스킨케어",
+    "en": "MONSMECTA  SKINCARE",
+    "tagline": "피부 및 아토피 개선 보조제",
+    "effects": [
+      "피부 장벽 강화 및 재생",
+      "가려움증 및 발적 완화",
+      "아토피 등 알러지 억제",
+      "모질 개선 및 탈모 방지"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Montmorillonite (알러지 독소 흡착)",
+        "sub": "<em>- 고함량</em>"
+      },
+      {
+        "num": 2,
+        "title": "Quercetin (퀘르세틴)",
+        "sub": "<em>- 40,000mg</em>"
+      },
+      {
+        "num": 3,
+        "title": "Bromelain (브로멜라인)",
+        "sub": "<em>- 30,000mg</em>"
+      },
+      {
+        "num": 4,
+        "title": "Omega-3 (오메가3 EPA/DHA)",
+        "sub": "<em>- 30,000mg</em>"
+      },
+      {
+        "num": 5,
+        "title": "Monsmecta 베이스 배합",
+        "sub": "<em>- 핵심 원료</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 몬모릴로나이트, 퀘르세틴, 브로멜라인, 오메가3(EPA/DHA), 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "피부 장벽 강화 및 피부 재생 촉진에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "가려움증, 발적 및 아토피성 알레르기 억제"
+      },
+      {
+        "roman": "III.",
+        "text": "피모 건강 유지, 모질 개선 및 탈모 방지에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "피부 장벽 강화 및 피부 재생 촉진에 도움"
+      },
+      {
+        "roman": "II.",
+        "text": "가려움증, 발적 및 아토피성 알레르기 억제"
+      },
+      {
+        "roman": "III.",
+        "text": "피모 건강 유지, 모질 개선 및 탈모 방지에 도움"
+      }
+    ]
+  },
+  "07_heartcare": {
+    "code": "07_heartcare",
+    "title": "몬스멕타  하트케어",
+    "en": "MONSMECTA  HEARTCARE",
+    "tagline": "심장 및 혈행 건강 보조제",
+    "effects": [
+      "심장 근육 수축력 강화",
+      "혈전 예방 및 혈류 개선",
+      "심부전 진행 지연 보조",
+      "혈압 정상화 보조"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Coenzyme Q10 (코큐텐)",
+        "sub": "<em>- 25,000mg (20%)</em>"
+      },
+      {
+        "num": 2,
+        "title": "Hawthorn Extract (산사나무 열매)",
+        "sub": "<em>- 25,000mg (10%)</em>"
+      },
+      {
+        "num": 3,
+        "title": "L-carnitine (L-카르니틴)",
+        "sub": "<em>- 25,000mg (10%)</em>"
+      },
+      {
+        "num": 4,
+        "title": "Taurine (타우린)",
+        "sub": "<em>- 25,000mg (5%)</em>"
+      },
+      {
+        "num": 5,
+        "title": "Omega-3 EPA/DHA (오메가3)",
+        "sub": "<em>- 25,000mg (5%)</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 코큐텐(Q10), 산사나무 열매 추출물, L-카르니틴, 타우린, 오메가3(EPA/DHA), 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "심장 근육 수축력 강화 및 심근 세포 에너지 생성"
+      },
+      {
+        "roman": "II.",
+        "text": "혈전 예방, 혈류 개선 및 혈압 안정화에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "심부전 진행 지연 보조 및 심혈관 항염 작용"
+      },
+      {
+        "roman": "I.",
+        "text": "심장 근육 수축력 강화 및 심근 세포 에너지 생성"
+      },
+      {
+        "roman": "II.",
+        "text": "혈전 예방, 혈류 개선 및 혈압 안정화에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "심부전 진행 지연 보조 및 심혈관 항염 작용"
+      }
+    ]
+  },
+  "08_jointcare": {
+    "code": "08_jointcare",
+    "title": "몬스멕타  조인트케어",
+    "en": "MONSMECTA  JOINTCARE",
+    "tagline": "관절 및 연골 건강 보조제",
+    "effects": [
+      "관절 연골 영양 공급",
+      "관절 염증 및 통증 완화",
+      "관절 윤활액 증가 보조",
+      "관절염 진행 지연"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "MSM (식이유황)",
+        "sub": "<em>- 25,000mg (20%)</em>"
+      },
+      {
+        "num": 2,
+        "title": "Green Lipped Mussel (초록입홍합)",
+        "sub": "<em>- 25,000mg (10%)</em>"
+      },
+      {
+        "num": 3,
+        "title": "Boswellia (보스웰리아)",
+        "sub": "<em>- 25,000mg (10%)</em>"
+      },
+      {
+        "num": 4,
+        "title": "Chondroitin (콘드로이친)",
+        "sub": "<em>- 25,000mg (5%)</em>"
+      },
+      {
+        "num": 5,
+        "title": "Omega-3 EPA/DHA (오메가3)",
+        "sub": "<em>- 25,000mg (5%)</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 식이유황(MSM), 그린립 머슬 추출물, 보스웰리아, 콘드로이친, 오메가3, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "관절 연골 재생 및 윤활액 유지 보조"
+      },
+      {
+        "roman": "II.",
+        "text": "관절 염증 완화 및 통증 경감에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "퇴행성 관절염 진행 지연 및 기동성 개선"
+      },
+      {
+        "roman": "I.",
+        "text": "관절 연골 재생 및 윤활액 유지 보조"
+      },
+      {
+        "roman": "II.",
+        "text": "관절 염증 완화 및 통증 경감에 도움"
+      },
+      {
+        "roman": "III.",
+        "text": "퇴행성 관절염 진행 지연 및 기동성 개선"
+      }
+    ]
+  },
+  "09_powerase": {
+    "code": "09_powerase",
+    "title": "몬스멕타  파워라제",
+    "en": "MONSMECTA  POWERASE",
+    "tagline": "기력 및 활력 회복 보조제",
+    "effects": [
+      "3대 소화 효소 복합 배합",
+      "소화 개선·영양 흡수 촉진",
+      "수술 후 빠른 회복 촉진",
+      "기력 증진 및 대사 활성화"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Endo Protease (단백질 분해)",
+        "sub": "<em>- 506,000 pu/g</em>"
+      },
+      {
+        "num": 2,
+        "title": "Alpha Amylase (탄수화물 분해)",
+        "sub": "<em>- 770 u/g</em>"
+      },
+      {
+        "num": 3,
+        "title": "Lipase (지방 분해 효소)",
+        "sub": "<em>- 3,277 u/g</em>"
+      },
+      {
+        "num": 4,
+        "title": "Monsmecta 베이스 배합",
+        "sub": "<em>- 핵심 원료</em>"
+      },
+      {
+        "num": 5,
+        "title": "기타 복합효소 및 부형제",
+        "sub": "<em>- 적량</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 엔도 프로테아제, 알파 아밀라제, 라이페이스, 포도당, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "단백질·지방·탄수화물 3대 소화 효소로 영양 흡수 촉진"
+      },
+      {
+        "roman": "II.",
+        "text": "수술 후 빠른 회복 및 소화기 안정화 지원"
+      },
+      {
+        "roman": "III.",
+        "text": "노령견·묘 기력 증진 및 체내 대사 활성화에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "단백질·지방·탄수화물 3대 소화 효소로 영양 흡수 촉진"
+      },
+      {
+        "roman": "II.",
+        "text": "수술 후 빠른 회복 및 소화기 안정화 지원"
+      },
+      {
+        "roman": "III.",
+        "text": "노령견·묘 기력 증진 및 체내 대사 활성화에 도움"
+      }
+    ]
+  },
+  "10_probiotics": {
+    "code": "10_probiotics",
+    "title": "몬스멕타  프로바이오틱스",
+    "en": "MONSMECTA  PROBIOTICS",
+    "tagline": "세계 3대 유산균 듀퐁 다니스코 프리미엄 적용",
+    "effects": [
+      "듀퐁 다니스코 프리미엄 균주",
+      "항생제 연관 설사·장염 예방",
+      "염증성 장질환·IBS 완화",
+      "유해균 억제·장벽 강화"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Bacillus subtilis (바실러스 균)",
+        "sub": "<em>- 1.0 x 10¹⁰ cfu</em>"
+      },
+      {
+        "num": 2,
+        "title": "듀퐁 다니스코 프리미엄 18종 균주",
+        "sub": "<em>- 1.0 x 10¹⁰ cfu</em>"
+      },
+      {
+        "num": 3,
+        "title": "└ 생물학적 보호 기술(안정성)",
+        "sub": "<em>- 핵심 기술</em>"
+      },
+      {
+        "num": 4,
+        "title": "└ 위산 및 담즙산 생존력 우수",
+        "sub": "<em>- 임상 검증</em>"
+      },
+      {
+        "num": 5,
+        "title": "└ 우수한 장내 정착 및 증식 작용",
+        "sub": "<em>- 핵심 균주</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스·듀퐁 다니스코 유산균 각 1.0 x 10⁷ cfu/g 이상",
+    "feed_raw": "바실러스 서브틸리스, 듀퐁 다니스코 특화 유산균(18종), 프락토올리고당, 포도당, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "세계 3대 유산균 듀퐁 다니스코 프리미엄 균주 장내 정착"
+      },
+      {
+        "roman": "II.",
+        "text": "항생제 연관 설사, 장염 예방 및 IBS 증상 완화"
+      },
+      {
+        "roman": "III.",
+        "text": "유해균 억제, 유익균 증식 및 장벽 방어력 강화"
+      },
+      {
+        "roman": "I.",
+        "text": "세계 3대 유산균 듀퐁 다니스코 프리미엄 균주 장내 정착"
+      },
+      {
+        "roman": "II.",
+        "text": "항생제 연관 설사, 장염 예방 및 IBS 증상 완화"
+      },
+      {
+        "roman": "III.",
+        "text": "유해균 억제, 유익균 증식 및 장벽 방어력 강화"
+      }
+    ]
+  },
+  "11_vitaplus": {
+    "code": "11_vitaplus",
+    "title": "몬스멕타  비타플러스",
+    "en": "MONSMECTA  VITAPLUS",
+    "tagline": "종합 비타민 및 미네랄 보조제",
+    "effects": [
+      "필수 비타민 10종 종합 공급",
+      "피로 회복 및 항산화 작용",
+      "뼈·치아 건강 지원",
+      "신진대사 활성화 보조"
+    ],
+    "ingredients": [
+      {
+        "num": 1,
+        "title": "Vitamin A (비타민 A)",
+        "sub": "<em>- 750,000 IU</em>"
+      },
+      {
+        "num": 2,
+        "title": "Vitamin D3 (비타민 D3)",
+        "sub": "<em>- 150,000 IU</em>"
+      },
+      {
+        "num": 3,
+        "title": "Vitamin E (비타민 E)",
+        "sub": "<em>- 300 mg</em>"
+      },
+      {
+        "num": 4,
+        "title": "L-Methionine (L-메티오닌)",
+        "sub": "<em>- 300 mg</em>"
+      },
+      {
+        "num": 5,
+        "title": "L-Arginine (L-아르기닌)",
+        "sub": "<em>- 80 mg</em>"
+      }
+    ],
+    "reg_number": "제 XX9UY0145호",
+    "kr_tm": "제40-2026-0140274호 (05류/31류)",
+    "us_tm": "App No. 50/041,096",
+    "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 비타민A, 비타민D3, 비타민E, L-메티오닌, L-아르기닌, 복합비타민, 정제수",
+    "legal_effs": [
+      {
+        "roman": "I.",
+        "text": "필수 비타민 10종 고함량 복합 공급으로 활력 증진"
+      },
+      {
+        "roman": "II.",
+        "text": "피로 회복, 항산화 작용 및 면역 건강 유지"
+      },
+      {
+        "roman": "III.",
+        "text": "뼈·치아 건강 및 체내 대사 활성화에 도움"
+      },
+      {
+        "roman": "I.",
+        "text": "필수 비타민 10종 고함량 복합 공급으로 활력 증진"
+      },
+      {
+        "roman": "II.",
+        "text": "피로 회복, 항산화 작용 및 면역 건강 유지"
+      },
+      {
+        "roman": "III.",
+        "text": "뼈·치아 건강 및 체내 대사 활성화에 도움"
+      }
+    ]
+  }
+}

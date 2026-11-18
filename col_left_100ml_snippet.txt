@@ -1,0 +1,50 @@
+col-left">
+                        <div class="brand-badge">
+                            <span class="emoji">🐶</span>
+                            <span class="text"><span class="accent">S&J</span>&nbsp;ADVANCED VET FORMULA</span>
+                            <span class="emoji">🐱</span>
+                        </div>
+
+                        <div class="hero-section">
+                            <div class="sub-desc">연변 시 장 기능 개선 및 정장 작용에 뛰어난</div>
+                            <h1 class="main-title">몬스멕타<span class="tm-mark">™</span></h1>
+                            <h2 class="en-title orbitron">MONSMECTA<span class="tm-mark">™</span></h2>
+                        </div>
+
+                        <div class="core-effects-box">
+                            <div class="box-tag-label">핵심 효능</div>
+                            <div class="effects-row" style="margin-top: 0.6mm;">
+                                <span class="eff-item"><span class="eff-dot"></span>장 관련 질환 저항력 향상</span>
+                                <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>면역 기능 및 건강 상태 유지</span>
+                            </div>
+                            <div class="effects-row">
+                                <span class="eff-item"><span class="eff-dot"></span>장 기능 개선 및 정장 작용</span>
+                                <span class="eff-note">(*등의 개선에 도움)</span>
+                            </div>
+                        </div>
+
+                        <div class="ingredients-table-box">
+                            <div class="table-header">
+                                <span class="table-title">주요 성분 데이터</span>
+                                <span class="table-badge">100ml 정품 규격</span>
+                            </div>
+                            <div class="ingredients-list">
+                                <div class="ing-row"><span class="ing-name">Bacillus subtilis (고초균)</span><span class="ing-val">항균·항바이러스 작용</span></div>
+                        <div class="ing-row"><span class="ing-name">Glucose (포도당)</span><span class="ing-val">장 기능 개선 및 정장 작용</span></div>
+                        <div class="ing-row"><span class="ing-name">Vitamin A (비타민 A)</span><span class="ing-val">상피세포의 회복</span></div>
+                        <div class="ing-row"><span class="ing-name">Sodium acetate, Sodium propionate</span><span class="ing-val">전해질 보충</span></div>
+                        <div class="ing-row"><span class="ing-name">Montmorillonite (몬모릴로나이트)</span><span class="ing-val">연변/설사 개선, 독소 제거</span></div>
+                        <div class="ing-row"><span class="ing-name">기타 식물추출물 및 부형제</span><span class="ing-val">적량</span></div>
+                            </div>
+                        </div>
+
+                        <div class="col-left-bottom-bar">
+                            <div class="left-btm-brand">
+                                <strong>S&J VET FORMULA</strong>&nbsp;· 동물병원 처방
+                            </div>
+                            <div class="left-btm-target">반려견·반려묘 (100ml)</div>
+                        </div>
+                    </div>
+
+                    <!-- CENTER DIVIDER -->
+                    <div class="
