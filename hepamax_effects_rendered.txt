@@ -1,0 +1,11 @@
+s-val-box { color: #ffffff; }
+        #card-dark .effects-sub-list li { color: #ffffff; }
+        #card-dark .effects-sub-list .roman { color: #ffd700; }
+
+        #card-dark .dose-box-single {
+            background: rgba(255, 215, 0, 0.12);
+            border: 0.15mm solid #ffd700;
+        }
+        #card-dark .dose-box-single .title { color: #ffd700; }
+        #card-dark .dose-box-single .desc { color: #ffffff; }
+        #card-dark .dose-box-si

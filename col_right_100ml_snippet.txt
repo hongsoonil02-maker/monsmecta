@@ -1,0 +1,59 @@
+ RIGHT COLUMN -->
+                    <div class="col-right">
+                        <div class="legal-panel">
+                            <div class="top-reg-grid">
+                                <div class="reg-num-line">
+                                    <span class="reg-num-label">성분등록번호</span>
+                                    <span class="reg-num-val">{p["reg_no"]}</span>
+                                </div>
+                                <div class="tm-dual-grid">
+                                    <div class="tm-line">
+                                        <span class="tm-lbl">🇰🇷 특허청 상표출원</span>
+                                        <span class="tm-num">제40-2026-0140274호 (05류/31류)</span>
+                                    </div>
+                                    <div class="tm-line">
+                                        <span class="tm-lbl">🇺🇸 미국 USPTO 출원</span>
+                                        <span class="tm-num orbitron">App No. 50/041,096</span>
+                                    </div>
+                                </div>
+                                <div class="feed-type-line">
+                                    <span class="lbl">사료의 명칭 및 형태 :</span>
+                                    <span>{feed_type_clean}</span>
+                                </div>
+                                <div class="feed-type-line">
+                                    <span class="lbl">등록성분량 :</span>
+                                    <span>{p["reg_ing"]}</span>
+                                </div>
+                            </div>
+
+                            <div class="sec-block">
+                                <div class="sec-line">
+                                    <span class="sec-lbl">사용원료 :</span>
+                                </div>
+                                <div class="materials-val-box">
+                                    {raw_mat_html}
+                                </div>
+                            </div>
+
+                            <div class="sec-block">
+                                <div class="sec-line">
+                                    <span class="sec-lbl">효능 및 효과 :</span>
+                                </div>
+                                <ul class="effects-sub-list">
+                                    {stat_eff_joined}
+                                </ul>
+                            </div>
+
+                            <div class="dose-box-single">
+                                <div class="dose-title-line">
+                                    <span class="title">급여방법 :</span>
+                                    <span class="desc">{dosage_desc}</span>
+                                </div>
+                                <div class="sub">{dosage_sub}</div>
+                            </div>
+
+                            <div class="warn-grid">
+                                <div class="warn-header">
+                                    <span>주의사항</span>
+                                </div>
+                           
