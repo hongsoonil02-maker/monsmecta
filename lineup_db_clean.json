@@ -25,75 +25,52 @@
     "tagline": "간 기능 보호 및 해독 활성화 보조제",
     "effects": [
       "간 건강 개선",
-      "지방간 개선",
       "장 건강 개선",
-      "항병력 증진"
+      "지방간 개선",
+      "항병력 증진",
+      "질병 회복 촉진"
     ],
     "ingredients": [
       {
-        "name": "Montmorillonite (몬모릴로나이트)",
+        "name": "고순도 초미세 Montmorillonite (몬모릴로나이트)",
         "desc": "고함량"
       },
       {
-        "name": "Monsmecta Original 베이스 배합",
-        "desc": "핵심 원료"
-      },
-      {
         "name": "Taurine (타우린)",
-        "desc": "200mg"
+        "desc": "2,000mg"
       },
       {
         "name": "D-Sorbitol (D-소르비톨)",
-        "desc": "4.5mg"
+        "desc": "45g"
       },
       {
         "name": "L-lysine HCl",
-        "desc": "30mg"
+        "desc": "300mg"
       },
       {
         "name": "L-methionine",
-        "desc": "30mg"
+        "desc": "300mg"
       },
       {
-        "name": "Vitamin B12",
-        "desc": "100μg"
+        "name": "Vitamin B1",
+        "desc": "1,000μg"
       },
       {
-        "name": "Montmorillonite (몬모릴로나이트)",
-        "desc": "고함량"
-      },
-      {
-        "name": "Monsmecta Original 베이스 배합",
-        "desc": "핵심 원료"
-      },
-      {
-        "name": "Taurine (타우린)",
-        "desc": "200mg"
-      },
-      {
-        "name": "D-Sorbitol (D-소르비톨)",
-        "desc": "4.5mg"
-      },
-      {
-        "name": "L-lysine HCl",
-        "desc": "30mg"
-      },
-      {
-        "name": "L-methionine",
-        "desc": "30mg"
-      },
-      {
-        "name": "Vitamin B12",
-        "desc": "100μg"
+        "name": "기타 식물추출물 및 부형제",
+        "desc": "적량"
       }
     ],
     "reg_number": "",
     "kr_tm": "제40-2026-0140274호 (05류/31류)",
     "us_tm": "App No. 50/041,096",
     "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
-    "feed_ing": "",
-    "feed_raw": "",
-    "feed_eff": []
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 비타민A, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수",
+    "feed_eff": [
+      "장 관련 질병( 파보, 로타, 코로나 등 )에 대한 저항력 향상에 도움",
+      "면역 기능 및 건강 상태 유지에 도움",
+      "장 기능 개선 및 정장 작용에 도움"
+    ]
   },
   "03_renal": {
     "code": "03_renal",
@@ -130,39 +107,19 @@
       {
         "name": "기타 식물추출물 및 부형제",
         "desc": "적량"
-      },
-      {
-        "name": "Montmorillonite (몬모릴로나이트)",
-        "desc": "고함량"
-      },
-      {
-        "name": "Bifidobacterium longum",
-        "desc": "1.0 x 10¹¹ cfu"
-      },
-      {
-        "name": "비타민 A (Vitamin A)",
-        "desc": "400,000 IU"
-      },
-      {
-        "name": "비타민 D3 (Vitamin D3)",
-        "desc": "80,000 IU"
-      },
-      {
-        "name": "비타민 E (Vitamin E)",
-        "desc": "200 IU"
-      },
-      {
-        "name": "기타 식물추출물 및 부형제",
-        "desc": "적량"
       }
     ],
     "reg_number": "",
     "kr_tm": "제40-2026-0140274호 (05류/31류)",
     "us_tm": "App No. 50/041,096",
     "feed_type": "보조사료/미생물제/바실러스 서브틸리스(액상)/반려동물",
-    "feed_ing": "",
-    "feed_raw": "",
-    "feed_eff": []
+    "feed_ing": "바실러스 서브틸리스 1.0 x 10⁶ cfu/g 이상, 부형제( 정제수 )",
+    "feed_raw": "바실러스 서브틸리스, 비타민A, 비타민D3, 비타민E, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 몬모릴로나이트 , 비피도박테리움 롱검, 정제수",
+    "feed_eff": [
+      "장 관련 질병( 파보, 로타, 코로나 등 )에 대한 저항력 향상에 도움",
+      "면역 기능 및 건강 상태 유지에 도움",
+      "장 기능 개선 및 정장 작용에 도움"
+    ]
   },
   "04_cancercare": {
     "code": "04_cancercare",
