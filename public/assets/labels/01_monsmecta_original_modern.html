@@ -468,7 +468,7 @@ body.size-30 .rc .o { font-size: 0.700mm; }
 
           <!-- 2) 히어로 -->
           <div class="hero">
-            <span class="tag">연변 시 장 기능 개선 및 정장 작용에 뛰어난</span>
+            <span class="tag">장 기능 개선 및 정장 작용에 뛰어난</span>
             <div class="hero-row">
               <svg class="pet pet-dog" viewBox="0 0 44 44">
                 <circle cx="22" cy="22" r="20" fill="#fff" stroke="#06402f" stroke-width="2"/>
@@ -519,7 +519,7 @@ body.size-30 .rc .o { font-size: 0.700mm; }
           <div class="ing">
             <div class="ing-h">
               <span class="ti">성분(5가지 복합체)</span>
-              <span class="ref" id="ing-vol-tag">본제 1L 기준</span>
+              <span class="ref" id="ing-vol-tag"></span>
             </div>
             <div class="ing-body-100">
         <div class="row">
@@ -737,7 +737,7 @@ function setSize(size) {
   const cDims = document.getElementById('cut-dims');
   if (cDims) cDims.textContent = is100 ? '총 118mm × 76mm 실측 스티커' : '총 100mm × 42mm 실측 스티커';
   const ivTag = document.getElementById('ing-vol-tag');
-  if (ivTag) ivTag.textContent = '본제 1L 기준';
+  if (ivTag) ivTag.textContent = '';
   const pVol = document.getElementById('pack-vol');
   if (pVol) pVol.textContent = is100 ? '100ml' : '30ml';
   const mVol = document.getElementById('meta-vol');
