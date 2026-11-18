@@ -20,6 +20,43 @@ body { background: #1e1645; display: flex; justify-content: center; padding: 20p
 .rm-row { display: flex; justify-content: space-between; align-items: baseline; width: 100%; gap: 0.8mm; }
 .rm-name { font-size: 0.92mm; font-weight: 700; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #1e1645; }
 .rm-val { font-size: 0.94mm; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; margin-left: auto; color: #4338ca; text-align: right; }
+
+        .info-row {
+            display: flex;
+            align-items: baseline;
+            font-size: 1.55mm;
+            line-height: 1.28;
+            text-align: left;
+        }
+        .sec-lbl {
+            font-weight: 800;
+            margin-right: 0.40mm;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .sec-val {
+            font-weight: 700;
+            flex: 1;
+        }
+        .sec-val.reg-val {
+            font-size: 1.46mm !important;
+            letter-spacing: -0.038em !important;
+            white-space: nowrap !important;
+        }
+        .materials-val-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.12mm;
+            flex: 1;
+            font-weight: 600;
+            line-height: 1.25;
+            font-size: 1.42mm !important;
+            letter-spacing: -0.035em !important;
+        }
+        .materials-val-box span {
+            white-space: nowrap !important;
+            display: block !important;
+        }
 </style>
 </head>
 <body>

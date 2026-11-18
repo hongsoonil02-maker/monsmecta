@@ -18,6 +18,43 @@ body { background: #1e1645; display: flex; justify-content: center; padding: 20p
 .no { width: 1.35mm; height: 1.35mm; border-radius: 50%; background: #1e1645; color: #fff; font-size: 0.9mm; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: 0 0 1.35mm; }
 .rb { flex: 1; min-width: 0; }
 .rm { font-size: 0.98mm; font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+
+        .info-row {
+            display: flex;
+            align-items: baseline;
+            font-size: 1.55mm;
+            line-height: 1.28;
+            text-align: left;
+        }
+        .sec-lbl {
+            font-weight: 800;
+            margin-right: 0.40mm;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .sec-val {
+            font-weight: 700;
+            flex: 1;
+        }
+        .sec-val.reg-val {
+            font-size: 1.46mm !important;
+            letter-spacing: -0.038em !important;
+            white-space: nowrap !important;
+        }
+        .materials-val-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.12mm;
+            flex: 1;
+            font-weight: 600;
+            line-height: 1.25;
+            font-size: 1.42mm !important;
+            letter-spacing: -0.035em !important;
+        }
+        .materials-val-box span {
+            white-space: nowrap !important;
+            display: block !important;
+        }
 </style>
 </head>
 <body>
