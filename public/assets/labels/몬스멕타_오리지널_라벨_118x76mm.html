@@ -115,7 +115,44 @@
       .preview-note { width: calc(118mm * .78); }
       .label { transform: scale(.78); transform-origin: top center; margin-bottom: -12mm; }
     }
-  </style>
+  
+        .info-row {
+            display: flex;
+            align-items: baseline;
+            font-size: 1.55mm;
+            line-height: 1.28;
+            text-align: left;
+        }
+        .sec-lbl {
+            font-weight: 800;
+            margin-right: 0.40mm;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .sec-val {
+            font-weight: 700;
+            flex: 1;
+        }
+        .sec-val.reg-val {
+            font-size: 1.46mm !important;
+            letter-spacing: -0.038em !important;
+            white-space: nowrap !important;
+        }
+        .materials-val-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.12mm;
+            flex: 1;
+            font-weight: 600;
+            line-height: 1.25;
+            font-size: 1.42mm !important;
+            letter-spacing: -0.035em !important;
+        }
+        .materials-val-box span {
+            white-space: nowrap !important;
+            display: block !important;
+        }
+</style>
 </head>
 <body>
   <aside class="preview-note">
