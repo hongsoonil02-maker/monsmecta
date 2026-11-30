@@ -1,24 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { PRODUCTS } from '../data/products';
 
-const VetCollaborationSection = () => {
-  const [promoCode, setPromoCode] = useState('');
-  const [isCodeApplied, setIsCodeApplied] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
-
-  // URL 파라미터 (?ref=... 또는 ?code=...) 자동 감지
-  useEffect(() => {
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      const ref = urlParams.get('ref') || urlParams.get('code');
-      if (ref && (ref.toLowerCase().includes('vettalk') || ref.toLowerCase().includes('park') || ref.toLowerCase().includes('hanam'))) {
-        setPromoCode(ref);
-        setIsCodeApplied(true);
-      }
-    } catch {
-      // ignore
+function getInitialPromoRef() {
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const ref = urlParams.get('ref') || urlParams.get('code');
+    if (ref && (ref.toLowerCase().includes('vettalk') || ref.toLowerCase().includes('park') || ref.toLowerCase().includes('hanam'))) {
+      return ref;
     }
-  }, []);
+  } catch {
+    // ignore
+  }
+  return '';
+}
+
+const VetCollaborationSection = () => {
+  const [initialRef] = useState(getInitialPromoRef);
+  const [promoCode, setPromoCode] = useState(initialRef);
+  const [isCodeApplied, setIsCodeApplied] = useState(Boolean(initialRef));
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleApplyCode = (e) => {
     e.preventDefault();

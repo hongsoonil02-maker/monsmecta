@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useModalBehavior, handleBackdropClick } from '../hooks/useModalBehavior';
 
 const FECAL_SCORES = [
@@ -20,7 +20,7 @@ const CommunityWriteModal = ({ isOpen, onClose, onAddPost, initialType = 'review
   const [feedDays, setFeedDays] = useState('3일차');
   const [beforeScore, setBeforeScore] = useState(2);
   const [afterScore, setAfterScore] = useState(5);
-  const [rating, setRating] = useState(5);
+  const rating = 5;
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [pin, setPin] = useState('');
