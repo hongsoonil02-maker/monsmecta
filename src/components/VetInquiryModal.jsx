@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useModalBehavior, handleBackdropClick } from '../hooks/useModalBehavior';
 
 const VetInquiryModal = ({ isOpen, onClose }) => {
