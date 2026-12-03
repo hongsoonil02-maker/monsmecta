@@ -134,31 +134,27 @@ export default function ClinicalCaseStudy() {
                 </div>
                 {/* 3대 핵심 처치 배제 태그 */}
                 <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-extrabold w-full sm:w-auto">
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-xs">수액 처치 0ml</span>
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-xs">기타 약물 처치 일체 배제</span>
-                  <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-black shadow-xs">오직 몬스멕타 단독 급여</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-xs">{t('clinicalCase.tagFluidZero', '수액 처치 0ml')}</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-xs">{t('clinicalCase.tagOtherZero', '기타 약물 처치 일체 배제')}</span>
+                  <span className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-black shadow-xs">{t('clinicalCase.tagMonoOnly', '오직 몬스멕타 단독 급여')}</span>
                 </div>
               </div>
 
               <h3 className="text-sm sm:text-xl font-black text-slate-900 leading-snug sm:leading-snug break-keep mb-3 text-center sm:text-start">
-                "초진 내원 후 골든타임 48시간(2일) 동안,<br className="sm:hidden" />
-                {' '}<span className="text-amber-700 underline decoration-amber-400 decoration-2 underline-offset-4">수액 및 기타 약물 처방을 일체 배제</span>하고<br className="sm:hidden" />
-                {' '}<span className="text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-lg inline-block my-0.5">오직 몬스멕타만 단독 급여</span>했습니다."
+                {t('clinicalCase.exclusiveHeadline', '"초진 내원 후 골든타임 48시간(2일) 동안, 수액 및 기타 약물 처방을 일체 배제하고 오직 몬스멕타만 단독 급여했습니다."')}
               </h3>
 
               <p className="text-xs sm:text-base text-slate-700 leading-relaxed break-keep font-medium">
-                일반적으로 극심한 발작·탈수 시 병행하는 수액 요법조차 전혀 투여하지 않은 엄격한 단독 임상 조건이었습니다. 
-                <strong> 오직 몬스멕타 1개 제제만으로 48시간 만에 신경 경련을 멈추고 자발적 캔사료 폭풍 완식 먹방까지 완벽하게 이끌어낸</strong> 
-                경이로운 생체 회복의 임상 증거입니다.
+                {t('clinicalCase.exclusiveBody', '일반적으로 극심한 발작·탈수 시 병행하는 수액 요법조차 전혀 투여하지 않은 엄격한 단독 임상 조건이었습니다. 오직 몬스멕타 1개 제제만으로 48시간 만에 신경 경련을 멈추고 자발적 캔사료 폭풍 완식 먹방까지 완벽하게 이끌어낸 경이로운 생체 회복의 임상 증거입니다.')}
               </p>
 
               <div className="mt-3 pt-3 border-t border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 font-bold">
                 <span className="text-slate-800 flex items-center gap-1.5">
-                  <span>🏥</span>
-                  <span>하남 사랑동물병원 김동준 대표원장 수의 임상 인터뷰 발췌</span>
+                  <span aria-hidden="true">🏥</span>
+                  <span>{t('clinicalCase.exclusiveSource', '하남 사랑동물병원 김동준 대표원장 수의 임상 인터뷰 발췌')}</span>
                 </span>
                 <span className="text-emerald-800 font-extrabold">
-                  ※ 진료실 8편 무편집 직캠 & 자필 수기 차트 전편 교차 검증 완료
+                  {t('clinicalCase.exclusiveVerified', '※ 진료실 8편 무편집 직캠 & 자필 수기 차트 전편 교차 검증 완료')}
                 </span>
               </div>
             </div>
@@ -206,7 +202,7 @@ export default function ClinicalCaseStudy() {
         </div>
 
         {/* 3단계 타임라인 스텝퍼 탭 - max-w-7xl 폭 100% 일치 */}
-        <nav aria-label="임상 경과 타임라인" className="flex flex-col sm:flex-row gap-3 w-full mb-10">
+        <nav aria-label={t('clinicalCase.timelineNavAria', '임상 경과 타임라인')} className="flex flex-col sm:flex-row gap-3 w-full mb-10">
           {CLINICAL_CASE_DATA.charts.map((chart, idx) => {
             const isActive = idx === activePhaseIndex;
             return (
@@ -225,11 +221,11 @@ export default function ClinicalCaseStudy() {
                     STEP 0{idx + 1}
                   </span>
                   <span className={`text-[11px] font-mono ${isActive ? 'text-emerald-200' : 'text-slate-500 font-semibold'}`}>
-                    {chart.period}
+                    {t(`clinicalCase.charts.${chart.id}.period`, { defaultValue: chart.period })}
                   </span>
                 </div>
                 <h3 className={`text-xs sm:text-base font-bold line-clamp-1 ${isActive ? 'text-white' : 'text-slate-900'}`}>
-                  {chart.title}
+                  {t(`clinicalCase.charts.${chart.id}.title`, { defaultValue: chart.title })}
                 </h3>
               </button>
             );
@@ -264,7 +260,7 @@ export default function ClinicalCaseStudy() {
             >
               <img
                 src={`${import.meta.env.BASE_URL}${currentChart.src}`}
-                alt={`${currentChart.title} - 김동준 원장 자필 수기 임상 차트`}
+                alt={`${t(`clinicalCase.charts.${currentChart.id}.title`, { defaultValue: currentChart.title })} - ${t('clinicalCase.handwrittenTitle', '김동준 원장 자필 차트 원본')}`}
                 className="w-full h-auto max-h-[360px] object-contain rounded-xl transition-transform duration-500 group-hover:scale-[1.02]"
               />
               <figcaption className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-xs">
@@ -283,7 +279,7 @@ export default function ClinicalCaseStudy() {
                 {currentChart.highlights.map((h, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="text-emerald-600 font-bold shrink-0" aria-hidden="true">✔</span>
-                    <span className="leading-snug">{h}</span>
+                    <span className="leading-snug">{t(`clinicalCase.charts.${currentChart.id}.h${i + 1}`, { defaultValue: h })}</span>
                   </li>
                 ))}
               </ul>
@@ -313,7 +309,7 @@ export default function ClinicalCaseStudy() {
                           : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                       }`}
                     >
-                      동영상 {v.userOrder} {v.badge.slice(0, 2)}
+                      {t('clinicalCase.videoLabel', '동영상')} {v.userOrder} {v.badge.slice(0, 2)}
                     </button>
                   ))}
                 </div>
@@ -329,11 +325,11 @@ export default function ClinicalCaseStudy() {
                   controls
                   playsInline
                   preload="metadata"
-                  aria-label={`${selectedVideo.title} - ${selectedVideo.desc}`}
+                  aria-label={`${t(`clinicalCase.videos.${selectedVideo.id}.title`, { defaultValue: selectedVideo.title })} - ${t(`clinicalCase.videos.${selectedVideo.id}.desc`, { defaultValue: selectedVideo.desc })}`}
                   className="w-full h-full object-cover"
                 >
                   <source src={`${import.meta.env.BASE_URL}assets/${selectedVideo.file}`} type="video/mp4" />
-                  귀하의 브라우저는 비디오 태그를 지원하지 않습니다.
+                  {t('clinicalCase.videoNotSupported', '귀하의 브라우저는 비디오 재생을 지원하지 않습니다.')}
                 </video>
               </div>
             </div>
@@ -343,17 +339,17 @@ export default function ClinicalCaseStudy() {
               <div>
                 <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                   <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-mono border border-emerald-200">
-                    {selectedVideo.stepNum} · {selectedVideo.phase}
+                    {selectedVideo.stepNum} · {t(`clinicalCase.videos.${selectedVideo.id}.phase`, { defaultValue: selectedVideo.phase })}
                   </span>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${selectedVideo.badgeColor}`}>
-                    {selectedVideo.badge}
+                    {t(`clinicalCase.videos.${selectedVideo.id}.badge`, { defaultValue: selectedVideo.badge })}
                   </span>
                   <span className="text-xs text-slate-500 font-mono">
                     {t('clinicalCase.length', '길이')}: {selectedVideo.duration}
                   </span>
                 </div>
-                <h5 className="text-sm sm:text-base font-bold text-slate-900">{selectedVideo.title}</h5>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">{selectedVideo.desc}</p>
+                <h5 className="text-sm sm:text-base font-bold text-slate-900">{t(`clinicalCase.videos.${selectedVideo.id}.title`, { defaultValue: selectedVideo.title })}</h5>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">{t(`clinicalCase.videos.${selectedVideo.id}.desc`, { defaultValue: selectedVideo.desc })}</p>
               </div>
 
               <button
@@ -391,7 +387,7 @@ export default function ClinicalCaseStudy() {
                   tabIndex={0}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSelectVideo(vid); } }}
                   onClick={() => handleSelectVideo(vid)}
-                  aria-label={`${vid.stepNum} ${vid.phase} ${vid.title} 영상 선택 및 재생`}
+                  aria-label={`${vid.stepNum} ${t(`clinicalCase.videos.${vid.id}.phase`, { defaultValue: vid.phase })} ${t(`clinicalCase.videos.${vid.id}.title`, { defaultValue: vid.title })}`}
                   className={`group relative rounded-2xl p-2.5 sm:p-3 border transition-all duration-300 cursor-pointer flex flex-col justify-between hover:shadow-xl text-start focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 active:scale-[0.98] ${
                     isSelected
                       ? 'bg-emerald-50/90 border-2 border-emerald-500 ring-2 ring-emerald-400/40 shadow-lg'
@@ -406,7 +402,7 @@ export default function ClinicalCaseStudy() {
                       <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                         isSelected || isCurrentStep ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'
                       }`}>
-                        {vid.stepNum} · 동영상 {vid.userOrder}
+                        {vid.stepNum} · {t('clinicalCase.videoLabel', '동영상')} {vid.userOrder}
                       </span>
                       <span className="text-[11px] font-mono text-emerald-700 font-bold">
                         {vid.badge.slice(0, 2)}
@@ -436,14 +432,14 @@ export default function ClinicalCaseStudy() {
                     </div>
                     
                     <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-1.5 ${vid.badgeColor}`}>
-                      {vid.badge}
+                      {t(`clinicalCase.videos.${vid.id}.badge`, { defaultValue: vid.badge })}
                     </span>
                     <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-700 transition-colors line-clamp-2">
-                      {vid.title}
+                      {t(`clinicalCase.videos.${vid.id}.title`, { defaultValue: vid.title })}
                     </h4>
                   </div>
                   <p className="text-[11px] text-slate-500 mt-2 line-clamp-2 leading-relaxed">
-                    {vid.desc}
+                    {t(`clinicalCase.videos.${vid.id}.desc`, { defaultValue: vid.desc })}
                   </p>
                 </div>
               );
@@ -459,10 +455,10 @@ export default function ClinicalCaseStudy() {
                 {t('clinicalCase.protocolSub', 'Veterinary Clinical Protocol')}
               </span>
               <h3 id="protocol-heading" className="text-lg sm:text-2xl lg:text-3xl font-black text-slate-900 break-keep">
-                {CLINICAL_CASE_DATA.protocol.title}
+                {t('clinicalCase.protocol.title', { defaultValue: CLINICAL_CASE_DATA.protocol.title })}
               </h3>
               <p className="text-xs sm:text-sm text-emerald-800 font-semibold mt-1">
-                적용 대상: {CLINICAL_CASE_DATA.protocol.target}
+                {t('clinicalCase.protocol.targetLabel', '적용 대상')}: {t('clinicalCase.protocol.target', { defaultValue: CLINICAL_CASE_DATA.protocol.target })}
               </p>
             </div>
 
@@ -482,9 +478,11 @@ export default function ClinicalCaseStudy() {
                   <div className="w-8 h-8 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-800 flex items-center justify-center font-black text-sm mb-3">
                     0{idx + 1}
                   </div>
-                  <h4 className="text-sm sm:text-base font-black text-slate-900 mb-1">{s.step}</h4>
-                  <div className="text-xs font-bold text-emerald-700 mb-2">{s.product} ({s.dosage})</div>
-                  <p className="text-xs text-slate-600 leading-relaxed">{s.detail}</p>
+                  <h4 className="text-sm sm:text-base font-black text-slate-900 mb-1">{t(`clinicalCase.protocol.s${idx + 1}Step`, { defaultValue: s.step })}</h4>
+                  <div className="text-xs font-bold text-emerald-700 mb-2">
+                    {t(`clinicalCase.protocol.s${idx + 1}Product`, { defaultValue: s.product })} ({t(`clinicalCase.protocol.s${idx + 1}Dosage`, { defaultValue: s.dosage })})
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{t(`clinicalCase.protocol.s${idx + 1}Detail`, { defaultValue: s.detail })}</p>
                 </div>
               </div>
             ))}
@@ -509,8 +507,12 @@ export default function ClinicalCaseStudy() {
           >
             <div className="relative flex flex-col sm:flex-row items-center justify-between mb-3 border-b border-white/10 pb-3 text-center sm:text-start">
               <div className="w-full sm:flex-1 pr-12 sm:pr-0">
-                <h4 className="text-sm sm:text-lg font-bold text-white break-keep text-center sm:text-start">{currentChart.title}</h4>
-                <p className="text-xs text-emerald-300 mt-0.5 text-center sm:text-start">{currentChart.period} · 하남 사랑동물병원 김동준 원장 자필 차트</p>
+                <h4 className="text-sm sm:text-lg font-bold text-white break-keep text-center sm:text-start">
+                  {t(`clinicalCase.charts.${currentChart.id}.title`, { defaultValue: currentChart.title })}
+                </h4>
+                <p className="text-xs text-emerald-300 mt-0.5 text-center sm:text-start">
+                  {t(`clinicalCase.charts.${currentChart.id}.period`, { defaultValue: currentChart.period })} · {t('clinicalCase.handwrittenTitle', '김동준 원장 자필 차트 원본')}
+                </p>
               </div>
               <button
                 onClick={() => setIsChartModalOpen(false)}
@@ -523,7 +525,7 @@ export default function ClinicalCaseStudy() {
             <div className="flex-1 overflow-auto flex items-center justify-center p-2 bg-black/40 rounded-2xl border border-white/5">
               <img
                 src={`${import.meta.env.BASE_URL}${currentChart.src}`}
-                alt={currentChart.title}
+                alt={t(`clinicalCase.charts.${currentChart.id}.title`, { defaultValue: currentChart.title })}
                 className="max-w-full max-h-[75dvh] object-contain rounded-xl shadow-2xl"
               />
             </div>
@@ -536,7 +538,7 @@ export default function ClinicalCaseStudy() {
         <div 
           role="dialog"
           aria-modal="true"
-          aria-label={modalVideo.title}
+          aria-label={t(`clinicalCase.videos.${modalVideo.id}.title`, { defaultValue: modalVideo.title })}
           className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-4"
           onClick={(e) => handleBackdropClick(e, () => setIsVideoModalOpen(false))}
         >
@@ -548,9 +550,11 @@ export default function ClinicalCaseStudy() {
             <div className="relative flex flex-col sm:flex-row items-center justify-between mb-3 border-b border-white/10 pb-3 text-center sm:text-start">
               <div className="w-full sm:flex-1 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-2 pr-12 sm:pr-0">
                 <span className={`kr-icon text-[10px] font-bold px-2.5 py-0.5 rounded-full inline-block shrink-0 ${modalVideo.badgeColor}`}>
-                  {modalVideo.badge}
+                  {t(`clinicalCase.videos.${modalVideo.id}.badge`, { defaultValue: modalVideo.badge })}
                 </span>
-                <h4 className="text-sm sm:text-base font-bold text-white leading-snug break-keep text-center sm:text-start">{modalVideo.title}</h4>
+                <h4 className="text-sm sm:text-base font-bold text-white leading-snug break-keep text-center sm:text-start">
+                  {t(`clinicalCase.videos.${modalVideo.id}.title`, { defaultValue: modalVideo.title })}
+                </h4>
               </div>
               <button
                 onClick={() => setIsVideoModalOpen(false)}
@@ -567,16 +571,16 @@ export default function ClinicalCaseStudy() {
                 controls
                 autoPlay
                 playsInline
-                aria-label={modalVideo.title}
+                aria-label={t(`clinicalCase.videos.${modalVideo.id}.title`, { defaultValue: modalVideo.title })}
                 className="w-full h-full object-cover"
               >
                 <source src={`${import.meta.env.BASE_URL}assets/${modalVideo.file}`} type="video/mp4" />
-                브라우저가 비디오를 지원하지 않습니다.
+                {t('clinicalCase.videoNotSupported', '귀하의 브라우저는 비디오 재생을 지원하지 않습니다.')}
               </video>
             </div>
             
             <p className="text-xs text-slate-300 mt-3 leading-relaxed bg-white/5 p-3 rounded-xl border border-white/5 text-start">
-              {modalVideo.desc}
+              {t(`clinicalCase.videos.${modalVideo.id}.desc`, { defaultValue: modalVideo.desc })}
             </p>
           </div>
         </div>
@@ -599,7 +603,7 @@ export default function ClinicalCaseStudy() {
             <div className="relative flex flex-col sm:flex-row items-center justify-between mb-2.5 sm:mb-3 border-b border-white/10 pb-2.5 sm:pb-3 text-center sm:text-start">
               <div className="w-full sm:flex-1 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-2 pr-12 sm:pr-0">
                 <span className="kr-icon text-[10px] font-black px-2.5 py-0.5 rounded-full bg-yellow-400 text-slate-950 inline-block shrink-0">
-                  🎬 2분 54초
+                  🎬 {t('clinicalCase.docuDuration', '2분 54초')}
                 </span>
                 <h4 className="text-xs sm:text-base font-bold text-white leading-snug break-keep text-center sm:text-start">
                   {t('clinicalCase.docuModalTitle', '55일령 발작 환축의 7일간의 기적')}
@@ -625,7 +629,7 @@ export default function ClinicalCaseStudy() {
                 className="w-full h-full object-cover"
               >
                 <source src={docuVideoUrl} type="video/mp4" />
-                브라우저가 비디오를 지원하지 않습니다.
+                {t('clinicalCase.videoNotSupported', '귀하의 브라우저는 비디오 재생을 지원하지 않습니다.')}
               </video>
             </div>
 
@@ -650,38 +654,38 @@ export default function ClinicalCaseStudy() {
                 <div 
                   tabIndex={0} 
                   role="region" 
-                  aria-label="다큐멘터리 전체 대본 텍스트"
+                  aria-label={t('clinicalCase.docuTranscriptAria', '다큐멘터리 전체 대본 텍스트')}
                   className="mt-2 p-3 bg-[#001d14] rounded-xl border border-emerald-500/20 text-[11px] sm:text-xs text-slate-300 space-y-2 max-h-40 overflow-y-auto leading-relaxed focus:outline-none focus:ring-1 focus:ring-emerald-400"
                 >
                   <p className="border-b border-white/10 pb-1 text-emerald-400 font-bold">
-                    [프롤로그 0:00~0:12] 하남 사랑동물병원 김동준 원장의 실제 임상 치료 일지. 생후 55일 된 환축의 7일간의 기적 같은 회복 다큐멘터리입니다.
+                    {t('clinicalCase.transcript.p1', '[프롤로그 0:00~0:12] 하남 사랑동물병원 김동준 원장의 실제 임상 치료 일지. 생후 55일 된 환축의 7일간의 기적 같은 회복 다큐멘터리입니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-rose-300">[STEP 1 응급 내원 0:12~0:26]</strong> 2026년 7월 28일 저녁, 어린 토이푸들이 스스로 서지 못하고 온몸을 떨며 응급 내원했습니다. 안락사까지 거론되던 위급한 순간이었습니다.
+                    {t('clinicalCase.transcript.p2', '[STEP 1 응급 내원 0:12~0:26] 2026년 7월 28일 저녁, 어린 토이푸들이 스스로 서지 못하고 온몸을 떨며 응급 내원했습니다. 안락사까지 거론되던 위급한 순간이었습니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-amber-300">[STEP 1 초진 진단 0:26~0:50]</strong> 파보와 코로나 키트 검사는 음성. 김동준 원장은 원인불명의 급성 장독소증으로 인한 소화기 허탈과 신경 발작으로 진단했습니다.
+                    {t('clinicalCase.transcript.p3', '[STEP 1 초진 진단 0:26~0:50] 파보와 코로나 키트 검사는 음성. 김동준 원장은 원인불명의 급성 장독소증으로 인한 소화기 허탈과 신경 발작으로 진단했습니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-emerald-300">[STEP 1 긴급 투약 0:50~1:06]</strong> 내원 즉시 몬스멕타 1차 펌프를 긴급 투약했습니다. 초미세 몬모릴로나이트가 장내 독소를 즉시 흡착 배출하며 치료가 시작됩니다.
+                    {t('clinicalCase.transcript.p4', '[STEP 1 긴급 투약 0:50~1:06] 내원 즉시 몬스멕타 1차 펌프를 긴급 투약했습니다. 초미세 몬모릴로나이트가 장내 독소를 즉시 흡착 배출하며 치료가 시작됩니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-emerald-300">[자필 차트 기록 1:06~1:16]</strong> 투약 몇 시간 만에 심한 경련이 진정되었고, 다음 날 새벽에는 종합백신 접종이 가능할 정도로 활력이 급호전되었습니다.
+                    {t('clinicalCase.transcript.p5', '[자필 차트 기록 1:06~1:16] 투약 몇 시간 만에 심한 경련이 진정되었고, 다음 날 새벽에는 종합백신 접종이 가능할 정도로 활력이 급호전되었습니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-cyan-300">[STEP 2 반사 회복 1:16~1:40]</strong> 입원 3일 차. 환축은 네 발로 꼿꼿이 일어서며, 비틀거리던 사지 반사와 보행 능력을 완전히 회복했습니다.
+                    {t('clinicalCase.transcript.p6', '[STEP 2 반사 회복 1:16~1:40] 입원 3일 차. 환축은 네 발로 꼿꼿이 일어서며, 비틀거리던 사지 반사와 보행 능력을 완전히 회복했습니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-cyan-300">[STEP 2 의식 회복 1:40~2:08]</strong> 입원장 안에서 안정을 취하며 장 점막을 회복 중인 환축. 흐려졌던 눈빛은 생기를 되찾고 고개를 꼿꼿이 들어 정면을 응시합니다.
+                    {t('clinicalCase.transcript.p7', '[STEP 2 의식 회복 1:40~2:08] 입원장 안에서 안정을 취하며 장 점막을 회복 중인 환축. 흐려졌던 눈빛은 생기를 되찾고 고개를 꼿꼿이 들어 정면을 응시합니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-yellow-300">[STEP 2 식욕 폭발 2:08~2:20]</strong> 식욕을 완전히 잃었던 환축이 밥그릇에 머리를 묻고 캔사료를 폭풍 흡입합니다! 장 기능이 완벽히 정상 궤도에 올랐음을 보여줍니다.
+                    {t('clinicalCase.transcript.p8', '[STEP 2 식욕 폭발 2:08~2:20] 식욕을 완전히 잃었던 환축이 밥그릇에 머리를 묻고 캔사료를 폭풍 흡입합니다! 장 기능이 완벽히 정상 궤도에 올랐음을 보여줍니다.')}
                   </p>
                   <p className="border-b border-white/10 pb-1">
-                    <strong className="text-emerald-300">[STEP 3 완치 퇴원 2:20~2:43]</strong> 입원 7일 차. 몬스멕타와 헤파맥스를 복합 처방하여 간 해독을 보강한 후, 환축은 기적처럼 건강을 회복하고 최종 완치 퇴원했습니다.
+                    {t('clinicalCase.transcript.p9', '[STEP 3 완치 퇴원 2:20~2:43] 입원 7일 차. 몬스멕타와 헤파맥스를 복합 처방하여 간 해독을 보강한 후, 환축은 기적처럼 건강을 회복하고 최종 완치 퇴원했습니다.')}
                   </p>
                   <p>
-                    <strong className="text-slate-400">[에필로그 2:43~2:54]</strong> 원인불명 급성 소화기 허탈의 1차 해답. 수의사 원장님들의 임상 현장을 지키는 동물병원 전용 처방 솔루션, 몬스멕타입니다.
+                    {t('clinicalCase.transcript.p10', '[에필로그 2:43~2:54] 원인불명 급성 소화기 허탈의 1차 해답. 수의사 원장님들의 임상 현장을 지키는 동물병원 전용 처방 솔루션, 몬스멕타입니다.')}
                   </p>
                 </div>
               )}

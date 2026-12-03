@@ -5,16 +5,21 @@
     "clinical": "Data Klinikal",
     "values": "3 Nilai Teras",
     "order": "Pesanan Pantas",
-    "noticeBtn": "알림판 만들기",
-    "skipToContent": "본문 바로가기",
     "lang": "Pilih bahasa",
-    "menuToggle": "Buka/tutup menu mudah alih"
+    "menuToggle": "Buka/tutup menu mudah alih",
+    "mainNav": "Navigasi utama",
+    "community": "Komuniti & Ulasan",
+    "vetInquiryBtn": "Kerjasama Klinik",
+    "productSelectAria": "Pilih produk",
+    "noticeBtn": "Cipta Poster A4",
+    "skipToContent": "Langkau ke kandungan utama"
   },
   "hero": {
     "title": "Monsmecta Preskripsi Eksklusif Veterinar untuk Hospital Haiwan",
     "subtitle": "Muntah, kesakitan abdomen, cirit-birit, pencernaan buruk, hilang selera makan—penjagaan penghadaman lini pertama untuk semua haiwan! Nano montmorillonite ketulenan tinggi dipreskripsikan secara selamat untuk anjing, kucing, burung, mamalia kecil dan reptilia.",
     "orderBtn": "Buat Borang Pesanan Eksklusif Pengarah",
-    "specBtn": "📋 Lihat Spesifikasi & Label Produk"
+    "specBtn": "📋 Lihat Spesifikasi & Label Produk",
+    "sampleBtn": "📦 Sampel Percuma Vet"
   },
   "values": {
     "title": "3 Janji Teras MONSMECTA",
@@ -30,15 +35,9 @@
     "title": "Data Pengesahan Akademik & Ujian Klinikal",
     "card1_title": "Pembezaan Teknologi Ultra-Halus",
     "card1_desc": "Teknologi ultra-halus Monsmecta menunjukkan prestasi unggul berbanding bahan mentah anti-cirit-birit konvensional.",
-    "table1_col1": "지표",
-    "table1_col2": "몬스멕타 고순도 초미세 나노 몬모릴로나이트",
-    "table1_col3": "약품등급 몬모릴로나이트",
-    "table1_col4": "일반 몬모릴로나이트",
-    "table1_row1_label": "표면적 m²/g",
     "table1_row1_val1": "≥800",
     "table1_row1_val2": "71 *",
     "table1_row1_val3": "≥100",
-    "table1_row2_label": "입자도 (um) D90",
     "table1_row2_val1": "≤6.5",
     "table1_row2_val2": "≥200",
     "table1_row2_val3": "≥325",
@@ -108,33 +107,16 @@
     "won": "KRW",
     "bank_info": "Pindahan Bank: Kakao Bank 3333-37-2664149 (Pemegang Akaun: Soon-il Hong (S&J Animal Hospital))",
     "deposit_account_value": "3333-37-2664149",
-    "submitting": "주문 접수 중...",
-    "success_title": "주문이 접수되었습니다!",
-    "success_desc": "주문이 정상적으로 접수되었습니다. 아래 계좌로 입금해 주시면 신속히 배송해 드리겠습니다.",
-    "deposit_bank_label": "입금 은행",
-    "deposit_bank_value": "카카오뱅크",
-    "deposit_account_label": "입금 계좌",
-    "deposit_holder_label": "예금주",
     "deposit_holder_value": "Soon-il Hong (S&J Animal Hospital)",
-    "deposit_amount_label": "입금 금액",
-    "success_notice_prefix": "입금 확인 후 ",
-    "success_notice_highlight": "발주가 확정",
-    "success_notice_suffix": "됩니다.",
-    "success_notice_help": "계좌번호가 변경되었습니다. 착오 없으시기 바랍니다.",
     "validationRequired": "Sila isi semua maklumat yang diperlukan.",
     "validationBizNumber": "Sila masukkan nombor pendaftaran perniagaan yang sah (10 digit).",
     "errorServer": "Ralat pelayan berlaku semasa memproses pesanan anda. Sila cuba lagi kemudian.",
     "errorNetwork": "Pesanan anda tidak berjaya dihantar. Sila semak rangkaian anda dan cuba lagi.",
-    "recentSubmit": "방금 발주가 접수되었습니다. 중복 발주를 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 접수된 발주입니다. 중복 발주는 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 발주가 접수된 브라우저입니다.",
-    "alreadyDesc": "브라우저에 발주 기록이 저장되어 있습니다. 새 발주가 필요하면 아래 '다시 발주하기'를 눌러 주세요.",
-    "resubmit": "다시 발주하기",
     "addProduct": "Tambah",
     "emptyProducts": "Pilih produk di atas dan tekan 'Tambah'.",
     "minOrderNotice": "* Kuantiti pesanan minimum: {{min}} botol",
-    "validationMinQuantity": "Kuantiti pesanan minimum ialah {{min}} botol."
+    "validationMinQuantity": "Kuantiti pesanan minimum ialah {{min}} botol.",
+    "quickBtn": "Pesanan Pantas"
   },
   "infographics": {
     "title": "Data Akademik Terperinci dan Senario Perundingan",
@@ -185,7 +167,6 @@
     "ing5_title": "5) Montmorilonit:",
     "ing5_desc": "Penambahbaikan cirit-birit dan najis lembut, penyingkiran toksin, peningkatan persekitaran usus",
     "reg_no_title": "Nombor Pendaftaran Bahan Makanan",
-    "reg_no": "제XX9UY0145호",
     "type_title": "Jenis dan Nama / Borang / Tujuan Makanan",
     "type_val": "Suapan Tambahan / Agen Mikrob / Bacillus subtilis | Cecair | Untuk Haiwan Kesayangan",
     "amount_title": "Jumlah Bahan Berdaftar",
@@ -216,9 +197,6 @@
     "print_title": "🖨️ Label Boleh Cetak (Resolusi Tinggi)",
     "seller_tel": "031-321-6562",
     "maker_tel": "031-458-1240",
-    "header_eyebrow": "제품 상세 정보",
-    "header_title": "몬스멕타 상세 스펙 및 라벨 정보",
-    "product_name": "몬스멕타(MONSMECTA)",
     "print_alt": "Label Monsmecta untuk dicetak"
   },
   "chat": {
@@ -232,7 +210,8 @@
     "faq2": "Apakah kuantiti pesanan minimum (MOQ) dan harga?",
     "faq3": "Bagaimanakah pembayaran dan penghantaran berfungsi?",
     "openLabel": "Buka chatbot perundingan AI Monsmecta",
-    "closeLabel": "Tutup chatbot"
+    "closeLabel": "Tutup chatbot",
+    "langNotice": "Tanya dalam Bahasa Melayu untuk jawapan automatik."
   },
   "stickyCta": {
     "title": "MONSMECTA Penyelesaian Preskripsi Veterinar",
@@ -253,45 +232,11 @@
     "close": "Tutup"
   },
   "notice": {
-    "title": "동물병원 알림판 커스텀 출력",
-    "desc": "병원명, 주소, 연락처를 입력하시면 알림판 하단에 자동으로 적용됩니다.",
-    "printBtn": "A4 사이즈로 인쇄하기",
-    "printHelp": "인쇄 창이 뜨면 '머리글 및 바닥글' 옵션을 해제해주세요.",
-    "hospitalName": "동물병원명",
-    "hospitalAddress": "병원주소(선택)",
-    "hospitalTel": "병원전화번호(선택)",
-    "vetTel": "원장님전화번호(선택)",
     "hospitalNamePlaceholder": "cth., S&J Animal Hospital",
     "hospitalAddressPlaceholder": "cth., Gyeonggi-do, Yongin-si, Cheoin-gu …",
     "hospitalTelPlaceholder": "cth., 031-321-6562",
     "vetTelPlaceholder": "cth., 010-1234-5678",
-    "previewTitle": "Pratonton papan notis",
-    "stickyBtn": "알림판 만들기"
-  },
-  "sampleModal": {
-    "title": "수의사 원장님 전용 샘플 & 처방권 문의",
-    "sub": "동물병원 독점 처방용 몬스멕타(MONSMECTA) 샘플 키트를 보내드립니다.",
-    "hospitalName": "동물병원명 *",
-    "vetName": "원장님 성함 *",
-    "phone": "연락처 *",
-    "address": "샘플 배송 주소 *",
-    "category": "신청 구분",
-    "type1": "무료 샘플 신청 (100g 2개)",
-    "type2": "지역 독점 공급권 및 단가 문의",
-    "type3": "임상 연구 데이터 요청",
-    "submitting": "처리 중...",
-    "submitBtn": "샘플 키트 무료 신청하기",
-    "successTitle": "신청이 완료되었습니다!",
-    "successDesc": "담당 수의사 자문위원이 입력해주신 주소로 몬스멕타 샘플 및 임상 시험 리포트를 신속히 배송해 드리겠습니다.",
-    "confirmBtn": "확인",
-    "error": "신청 처리 중 서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-    "networkError": "신청이 정상 접수되지 않았습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.",
-    "recentSubmit": "방금 신청이 완료되었습니다. 중복 신청을 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 신청한 기록이 있어 중복 신청은 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 신청이 완료되었습니다!",
-    "alreadyDesc": "사용하신 브라우저에 신청 기록이 저장되어 있습니다. 담당 수의사 자문위원이 입력하신 주소로 곧 연락드릴 예정입니다.",
-    "resubmit": "다른 병원 정보로 다시 신청하기"
+    "previewTitle": "Pratonton papan notis"
   },
   "lineup": {
     "badge": "Pelancaran rasmi rangkaian produk lengkap 10 produk pada awal September",
@@ -299,7 +244,11 @@
     "subtitle": "Penyelesaian preskripsi premium yang disesuaikan dengan gejala dan keadaan haiwan peliharaan",
     "comingSoon": "Akan datang",
     "comingSoonAlert": "Produk ini akan datang tidak lama lagi.",
-    "elabelBtn": "Lihat E-Label"
+    "elabelBtn": "Lihat E-Label",
+    "originalBadge": "Original Utama",
+    "retailPriceLabel": "Harga Runcit",
+    "currencyUnit": " KRW",
+    "comingSoonShort": "Akan Datang"
   },
   "a11y": {
     "toolbarLabel": "Accessibility Tools",
@@ -315,7 +264,9 @@
     "readAloudOn": "Read Aloud (TTS)",
     "readAloudOff": "Stop Reading",
     "ttsNotSupported": "Speech synthesis is not supported on this browser.",
-    "openMenu": "Open Accessibility Menu"
+    "openMenu": "Open Accessibility Menu",
+    "playing": "Dimainkan",
+    "reset": "Tetap Semula Kebolehcapaian"
   },
   "clinicalCase": {
     "docuBadge": "🎬 2m 54s Full Documentary",
@@ -332,5 +283,18 @@
     "docuTranscriptBtn": "View Full Documentary Transcript",
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
+  },
+  "collab": {
+    "titleBrand": "Hospital Haiwan Dalam Talian",
+    "titlePerson": "Park Seonsaeng",
+    "g2Desc": "MONSMECTA {{orig}} KRW / HEPAMAX {{hepa}} KRW / RENAL {{renal}} KRW",
+    "promoApplyBtn": "Guna Kod"
+  },
+  "community": {
+    "filterAll": "Semua",
+    "filterDog": "🐶 Anjing",
+    "filterCat": "🐱 Kucing",
+    "filterExotic": "🦎 Eksotik",
+    "helpfulBtn": "Membantu"
   }
 }

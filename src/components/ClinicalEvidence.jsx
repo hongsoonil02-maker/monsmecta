@@ -8,57 +8,63 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-3 shadow-sm">
-            <span>✨</span>
-            <span>수의사 전용 시제품 샘플 출하 & 학술 데이터</span>
+            <span aria-hidden="true">✨</span>
+            <span>{t('clinical.eyebrow', '수의사 전용 시제품 샘플 출하 & 학술 데이터')}</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-extrabold text-[#00513b] break-keep">{t('clinical.title', '학술 검증 및 임상 시험 데이터')}</h2>
           <div className="w-24 h-1.5 bg-yellow-400 mx-auto mt-4 rounded-full mb-6"></div>
           
           {/* 시제품 2종 (헤파맥스 / 레날디톡스) 퀵 전환 탭 */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 max-w-4xl mx-auto">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 max-w-4xl mx-auto" role="tablist" aria-label={t('clinical.productTabsAria', '제품별 학술 데이터 선택')}>
             <button
               type="button"
+              role="tab"
+              aria-selected={activeProduct === 'hepamax'}
               onClick={() => setActiveProduct && setActiveProduct('hepamax')}
-              className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
                 activeProduct === 'hepamax'
                   ? 'bg-amber-600 text-white ring-4 ring-amber-300/70 shadow-lg scale-105'
                   : 'bg-white text-slate-700 hover:bg-amber-50 hover:text-amber-800 border border-slate-300'
               }`}
             >
-              <span className="text-base">🧪</span>
-              <span>몬스멕타 헤파맥스 (간 건강 100ml)</span>
+              <span className="text-base" aria-hidden="true">🧪</span>
+              <span>{t('clinical.tabHepamax', '몬스멕타 헤파맥스 (간 건강 100ml)')}</span>
               <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${activeProduct === 'hepamax' ? 'bg-black/25 text-white' : 'bg-amber-100 text-amber-800'}`}>
-                시제품 샘플 배포
+                {t('clinical.sampleTag', '시제품 샘플 배포')}
               </span>
             </button>
 
             <button
               type="button"
+              role="tab"
+              aria-selected={activeProduct === 'urinary'}
               onClick={() => setActiveProduct && setActiveProduct('urinary')}
-              className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
                 activeProduct === 'urinary'
                   ? 'bg-indigo-600 text-white ring-4 ring-indigo-300/70 shadow-lg scale-105'
                   : 'bg-white text-slate-700 hover:bg-indigo-50 hover:text-indigo-800 border border-slate-300'
               }`}
             >
-              <span className="text-base">💧</span>
-              <span>몬스멕타 레날디톡스 (신장 요독 100ml)</span>
+              <span className="text-base" aria-hidden="true">💧</span>
+              <span>{t('clinical.tabRenal', '몬스멕타 레날디톡스 (신장 요독 100ml)')}</span>
               <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${activeProduct === 'urinary' ? 'bg-black/25 text-white' : 'bg-indigo-100 text-indigo-800'}`}>
-                B.longum 1,000억 CFU
+                B.longum 10¹¹ CFU
               </span>
             </button>
 
             <button
               type="button"
+              role="tab"
+              aria-selected={activeProduct === 'monsmecta'}
               onClick={() => setActiveProduct && setActiveProduct('monsmecta')}
-              className={`px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all flex items-center gap-2 shadow-sm cursor-pointer ${
                 activeProduct === 'monsmecta'
                   ? 'bg-emerald-700 text-white ring-4 ring-emerald-300/70 shadow-lg scale-105'
                   : 'bg-white text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-300'
               }`}
             >
-              <span className="text-base">🌿</span>
-              <span>몬스멕타 오리지널 (100ml 정장제)</span>
+              <span className="text-base" aria-hidden="true">🌿</span>
+              <span>{t('clinical.tabOriginal', '몬스멕타 오리지널 (100ml 정장제)')}</span>
             </button>
           </div>
         </div>
@@ -82,7 +88,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 </span>
               </div>
               <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6 scrollbar-hide">
-                <table className="w-full text-sm border-collapse table-fixed">
+                <table className="w-full min-w-[400px] sm:min-w-0 text-sm border-collapse table-fixed">
                   <colgroup>
                     <col style={{width: '28%'}} />
                     <col style={{width: '28%'}} />
@@ -200,7 +206,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 {t('clinical.card3_desc', 'DNG-1000의 핵심 균주인 Bacillus subtilis MORI가 생산하는 DNJ 성분의 바이러스 계통별 억제 효과입니다.')}
               </p>
               <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6">
-                <table className="w-full text-sm border-collapse table-fixed">
+                <table className="w-full min-w-[420px] sm:min-w-0 text-sm border-collapse table-fixed">
                   <colgroup>
                     <col style={{width: '32%'}} />
                     <col style={{width: '48%'}} />
@@ -310,38 +316,38 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
             <div>
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-amber-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
-                <span>간 건강 핵심 효능</span>
+                <span>{t('clinical.hepamax.c1Title', '간 건강 핵심 효능')}</span>
               </h3>
               <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal">
-                헤파맥스는 반려동물의 간 건강 개선 및 항병력 증진에 특화된 프리미엄 처방 솔루션입니다.
+                {t('clinical.hepamax.c1Desc', '헤파맥스는 반려동물의 간 건강 개선 및 항병력 증진에 특화된 프리미엄 처방 솔루션입니다.')}
               </p>
               <div className="space-y-3.5">
                 <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200 hover:border-amber-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">🩺</div>
+                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">🩺</div>
                   <div>
-                    <h4 className="font-bold text-slate-800">간·담도계 질환 보조 치료</h4>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">지방간(Hepatic lipidosis), 담관간염(Cholangiohepatitis) 등 간 기능 저하 개선 및 회복을 지원합니다.</p>
+                    <h4 className="font-bold text-slate-800">{t('clinical.hepamax.b1Title', '간·담도계 질환 보조 치료')}</h4>
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t('clinical.hepamax.b1Desc', '지방간(Hepatic lipidosis), 담관간염(Cholangiohepatitis) 등 간 기능 저하 개선 및 회복을 지원합니다.')}</p>
                   </div>
                 </div>
                 <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200 hover:border-amber-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">🛡️</div>
+                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">🛡️</div>
                   <div>
-                    <h4 className="font-bold text-slate-800">해독 작용 및 세포 재생</h4>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">약물 장기 투약 후의 간 독성을 완화하고, 손상된 간세포의 빠른 재생을 촉진합니다.</p>
+                    <h4 className="font-bold text-slate-800">{t('clinical.hepamax.b2Title', '해독 작용 및 세포 재생')}</h4>
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t('clinical.hepamax.b2Desc', '약물 장기 투약 후의 간 독성을 완화하고, 손상된 간세포의 빠른 재생을 촉진합니다.')}</p>
                   </div>
                 </div>
                 <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200 hover:border-amber-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">⚡</div>
+                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">⚡</div>
                   <div>
-                    <h4 className="font-bold text-slate-800">활력 및 식욕 증진</h4>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">간 기능 저하로 인한 식욕 부진을 완화하고 전반적인 활력(Vitality)을 강하게 끌어올립니다.</p>
+                    <h4 className="font-bold text-slate-800">{t('clinical.hepamax.b3Title', '활력 및 식욕 증진')}</h4>
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t('clinical.hepamax.b3Desc', '간 기능 저하로 인한 식욕 부진을 완화하고 전반적인 활력(Vitality)을 강하게 끌어올립니다.')}</p>
                   </div>
                 </div>
                 <div className="bg-amber-50 rounded-2xl p-4 border border-amber-200 hover:border-amber-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">💧</div>
+                  <div className="w-10 h-10 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">💧</div>
                   <div>
-                    <h4 className="font-bold text-slate-800">소화 흡수 촉진</h4>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">담즙 분비 정상화를 유도하여 지방 소화력 및 필수 영양분 흡수율을 대폭 향상시킵니다.</p>
+                    <h4 className="font-bold text-slate-800">{t('clinical.hepamax.b4Title', '소화 흡수 촉진')}</h4>
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">{t('clinical.hepamax.b4Desc', '담즙 분비 정상화를 유도하여 지방 소화력 및 필수 영양분 흡수율을 대폭 향상시킵니다.')}</p>
                   </div>
                 </div>
               </div>
@@ -353,68 +359,68 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
             <div>
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-amber-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
-                <span>핵심 성분 및 약리기전</span>
+                <span>{t('clinical.hepamax.c2Title', '핵심 성분 및 약리기전')}</span>
               </h3>
               <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal">
-                헤파맥스만의 5대 핵심 성분 독자 포뮬러는 강력한 시너지 효과를 통해 최적의 결과를 이끌어냅니다.
+                {t('clinical.hepamax.c2Desc', '헤파맥스만의 5대 핵심 성분 독자 포뮬러는 강력한 시너지 효과를 통해 최적의 결과를 이끌어냅니다.')}
               </p>
               
               <div className="space-y-3">
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">D-Sorbitol <span className="text-amber-700 block text-xs">(D-소르비톨) 45g</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">D-Sorbitol <span className="text-amber-700 block text-xs">45g</span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
-                    담즙 분비 촉진(Choleretic)을 통해 간/담도계 울체 해소 및 체내 독성 물질 배출을 지원합니다.
+                    {t('clinical.hepamax.i1Desc', '담즙 분비 촉진(Choleretic)을 통해 간/담도계 울체 해소 및 체내 독성 물질 배출을 지원합니다.')}
                   </p>
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">Taurine <span className="text-amber-700 block text-xs">(타우린) 2,000mg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">Taurine <span className="text-amber-700 block text-xs">2,000mg</span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
-                    담즙산 포합(Bile acid conjugation)의 필수 요소로, 간세포막 안정화 및 강력한 항산화·세포 보호 작용을 합니다.
+                    {t('clinical.hepamax.i2Desc', '담즙산 포합(Bile acid conjugation)의 필수 요소로, 간세포막 안정화 및 강력한 항산화·세포 보호 작용을 합니다.')}
                   </p>
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">L-methionine <span className="text-amber-700 block text-xs">(L-메티오닌) 300mg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">L-methionine <span className="text-amber-700 block text-xs">300mg</span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
-                    대표적 항지방간(Lipotropic) 물질이자, 강력한 간 해독 물질인 글루타치온(Glutathione)의 생합성 전구체입니다.
+                    {t('clinical.hepamax.i3Desc', '대표적 항지방간(Lipotropic) 물질이자, 강력한 간 해독 물질인 글루타치온(Glutathione)의 생합성 전구체입니다.')}
                   </p>
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">L-lysine HCl <span className="text-amber-700 block text-xs">(L-라이신) 300mg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">L-lysine HCl <span className="text-amber-700 block text-xs">300mg</span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
-                    간내 단백질 합성을 보조하고 면역 체계를 강하게 지원하는 필수 아미노산입니다.
+                    {t('clinical.hepamax.i4Desc', '간내 단백질 합성을 보조하고 면역 체계를 강하게 지원하는 필수 아미노산입니다.')}
                   </p>
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">Vitamin B12 <span className="text-amber-700 block text-xs">(비타민 B12) 1,000μg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">Vitamin B12 <span className="text-amber-700 block text-xs">1,000μg</span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
-                    간 손상 및 만성 소화기 질환 시 고갈되는 조효소로, 간세포 재생 및 에너지 대사를 촉진합니다.
+                    {t('clinical.hepamax.i5Desc', '간 손상 및 만성 소화기 질환 시 고갈되는 조효소로, 간세포 재생 및 에너지 대사를 촉진합니다.')}
                   </p>
                 </div>
               </div>
             </div>
             
             <div className="mt-5 bg-amber-50/90 border border-amber-200 rounded-2xl p-4 text-xs font-medium text-amber-900 leading-relaxed shadow-sm">
-              <p className="font-bold mb-1">📌 S&J 동물병원 자문단 코멘트:</p>
-              <p>"간 수치 저하와 기력 회복에 확실한 포커스를 둔 배합입니다. 처방과 함께 병행 시 눈에 띄는 활력 개선을 확인하실 수 있습니다."</p>
+              <p className="font-bold mb-1">{t('clinical.hepamax.commentTitle', '📌 S&J 동물병원 자문단 코멘트:')}</p>
+              <p>{t('clinical.hepamax.commentBody', '"간 수치 저하와 기력 회복에 확실한 포커스를 둔 배합입니다. 처방과 함께 병행 시 눈에 띄는 활력 개선을 확인하실 수 있습니다."')}</p>
             </div>
           </div>
         </div>
@@ -424,56 +430,56 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-3">
-                <span>🔬</span>
-                <span>장-신장 축 (Gut-Kidney Axis) 듀얼 디톡스 솔루션</span>
+                <span aria-hidden="true">🔬</span>
+                <span>{t('clinical.renal.eyebrow1', '장-신장 축 (Gut-Kidney Axis) 듀얼 디톡스 솔루션')}</span>
               </div>
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-indigo-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
-                <span>신장·요독 디톡스 핵심 효능</span>
+                <span>{t('clinical.renal.c1Title', '신장·요독 디톡스 핵심 효능')}</span>
               </h3>
               <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal break-keep">
-                레날디톡스는 <strong className="text-indigo-900 font-bold">초고농도 비피도박테리움 롱검(1.0 × 10¹¹ CFU/L)</strong>의 장내 요독 분해와 <strong className="text-indigo-900 font-bold">나노 몬모릴로나이트</strong>의 물리적 흡착 배출을 결합한 동물병원 수의사 전용 신장 처방 솔루션입니다.
+                {t('clinical.renal.c1Desc', '레날디톡스는 초고농도 비피도박테리움 롱검(1.0 × 10¹¹ CFU/L)의 장내 요독 분해와 나노 몬모릴로나이트의 물리적 흡착 배출을 결합한 동물병원 수의사 전용 신장 처방 솔루션입니다.')}
               </p>
               <div className="space-y-3.5">
                 <div className="bg-indigo-50/80 rounded-2xl p-4 border border-indigo-200 hover:border-indigo-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">🦠</div>
+                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">🦠</div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <h4 className="font-bold text-slate-800">B. longum 1,000억 CFU 장내 요독 직접 분해</h4>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-200 text-indigo-900 font-extrabold">장내 투석 효과</span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h4 className="font-bold text-slate-800">{t('clinical.renal.b1Title', 'B. longum 1,000억 CFU 장내 요독 직접 분해')}</h4>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-200 text-indigo-900 font-extrabold">{t('clinical.renal.b1Tag', '장내 투석 효과')}</span>
                     </div>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed break-keep">
-                      신부전 시 장내에 증식하는 유해균의 부패 발효를 억제하고, 장관 내에서 요소(Urea)와 요독 전구물질을 미생물 대사로 직접 분해·소비하여 혈액으로 재흡수되는 요독을 원천 감소시킵니다.
+                      {t('clinical.renal.b1Desc', '신부전 시 장내에 증식하는 유해균의 부패 발효를 억제하고, 장관 내에서 요소(Urea)와 요독 전구물질을 미생물 대사로 직접 분해·소비하여 혈액으로 재흡수되는 요독을 원천 감소시킵니다.')}
                     </p>
                   </div>
                 </div>
 
                 <div className="bg-indigo-50/80 rounded-2xl p-4 border border-indigo-200 hover:border-indigo-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">🧲</div>
+                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">🧲</div>
                   <div>
-                    <h4 className="font-bold text-slate-800">나노 몬모릴로나이트의 요독(IS, Urea) 강력 물리 흡착</h4>
+                    <h4 className="font-bold text-slate-800">{t('clinical.renal.b2Title', '나노 몬모릴로나이트의 요독(IS, Urea) 강력 물리 흡착')}</h4>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed break-keep">
-                      비표면적 800m²/g의 초미세 층상 구조가 혈관으로 빠져나가지 못하는 단백 결합성 난치 요독 인독실설페이트(Indoxyl Sulfate)와 요소를 장내에서 포획(Trap)하여 대변으로 신속히 배출합니다.
+                      {t('clinical.renal.b2Desc', '비표면적 800m²/g의 초미세 층상 구조가 혈관으로 빠져나가지 못하는 단백 결합성 난치 요독 인독실설페이트(Indoxyl Sulfate)와 요소를 장내에서 포획(Trap)하여 대변으로 신속히 배출합니다.')}
                     </p>
                   </div>
                 </div>
 
                 <div className="bg-indigo-50/80 rounded-2xl p-4 border border-indigo-200 hover:border-indigo-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">🩺</div>
+                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">🩺</div>
                   <div>
-                    <h4 className="font-bold text-slate-800">신장 수치(BUN, Creatinine) 안정화 및 잔존 신기능 보호</h4>
+                    <h4 className="font-bold text-slate-800">{t('clinical.renal.b3Title', '신장 수치(BUN, Creatinine) 안정화 및 잔존 신기능 보호')}</h4>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed break-keep">
-                      체내 요독 부하를 경감시켜 만성 신부전(CKD) 환축의 잔존 네프론(Nephron) 손상을 방어하고 신장 수치 안정화를 강력하게 보조합니다.
+                      {t('clinical.renal.b3Desc', '체내 요독 부하를 경감시켜 만성 신부전(CKD) 환축의 잔존 네프론(Nephron) 손상을 방어하고 신장 수치 안정화를 강력하게 보조합니다.')}
                     </p>
                   </div>
                 </div>
 
                 <div className="bg-indigo-50/80 rounded-2xl p-4 border border-indigo-200 hover:border-indigo-400 transition-colors shadow-sm flex items-start gap-4">
-                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5">⚡</div>
+                  <div className="w-10 h-10 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-lg shrink-0 mt-0.5" aria-hidden="true">⚡</div>
                   <div>
-                    <h4 className="font-bold text-slate-800">비타민 A, D3, E 복합 처방 (항산화 및 에너지 대사)</h4>
+                    <h4 className="font-bold text-slate-800">{t('clinical.renal.b4Title', '비타민 A, D3, E 복합 처방 (항산화 및 에너지 대사)')}</h4>
                     <p className="text-xs text-slate-600 mt-1 leading-relaxed break-keep">
-                      신장·요로 점막 상피세포 보호(비타민 A 40만IU), 신부전 시 결핍되는 칼슘·인 대사 조절(비타민 D3 8만IU), 신장 조직의 지질 과산화 방어(비타민 E 200IU)로 활력 증진을 도모합니다.
+                      {t('clinical.renal.b4Desc', '신장·요로 점막 상피세포 보호(비타민 A 40만IU), 신부전 시 결핍되는 칼슘·인 대사 조절(비타민 D3 8만IU), 신장 조직의 지질 과산화 방어(비타민 E 200IU)로 활력 증진을 도모합니다.')}
                     </p>
                   </div>
                 </div>
@@ -482,17 +488,17 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 <div className="mt-4 p-4 bg-indigo-100/60 rounded-2xl border border-indigo-200">
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold text-indigo-950 break-keep">💡 B. longum & 몬모릴로나이트 장-신장 축 학술 검증</p>
+                      <p className="text-xs font-bold text-indigo-950 break-keep">{t('clinical.renal.paperTitle', '💡 B. longum & 몬모릴로나이트 장-신장 축 학술 검증')}</p>
                       <p className="text-[11px] text-indigo-800">Gut-Kidney Axis & Uremic Toxins Adsorption Global Papers</p>
                     </div>
                     <a
                       href="https://scholar.google.com/scholar?q=Bifidobacterium+longum+Montmorillonite+Uremic+Toxins+Gut+Kidney+Axis"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 shrink-0 bg-indigo-700 hover:bg-indigo-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
+                      className="min-h-[38px] inline-flex items-center justify-center gap-1.5 shrink-0 bg-indigo-700 hover:bg-indigo-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl transition-all shadow-sm"
                     >
-                      <span className="shrink-0">🔍</span>
-                      <span className="break-keep">구글 학술 논문 검색</span>
+                      <span className="shrink-0" aria-hidden="true">🔍</span>
+                      <span className="break-keep">{t('clinical.searchGoogle', 'Google 학술 논문 검색')}</span>
                     </a>
                   </div>
                 </div>
@@ -505,15 +511,15 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-3">
-                <span>📋</span>
-                <span>라벨 등록 성분량 (1L 기준 공식 포뮬러)</span>
+                <span aria-hidden="true">📋</span>
+                <span>{t('clinical.renal.eyebrow2', '라벨 등록 성분량 (1L 기준 공식 포뮬러)')}</span>
               </div>
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-indigo-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
-                <span>핵심 성분 및 약리기전 (5대 시너지)</span>
+                <span>{t('clinical.renal.c2Title', '핵심 성분 및 약리기전 (5대 시너지)')}</span>
               </h3>
               <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal break-keep">
-                라벨 등록 기준을 엄격 준수한 비피도박테리움 롱검 초고농도 유익균과 몬모릴로나이트 복합 처방입니다.
+                {t('clinical.renal.c2Desc', '라벨 등록 기준을 엄격 준수한 비피도박테리움 롱검 초고농도 유익균과 몬모릴로나이트 복합 처방입니다.')}
               </p>
               
               <div className="space-y-3">
@@ -524,11 +530,11 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                       <span className="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse"></span>
                       <h5 className="font-bold text-slate-900 text-sm">B. longum</h5>
                     </div>
-                    <span className="text-indigo-700 text-xs font-black">1.0 × 10¹¹ CFU/L (1,000억 CFU)</span>
-                    <span className="text-[10px] text-slate-500 font-medium">초고농도 장-신장 축 특화 균주</span>
+                    <span className="text-indigo-700 text-xs font-black">1.0 × 10¹¹ CFU/L</span>
+                    <span className="text-[10px] text-slate-500 font-medium">{t('clinical.renal.i1Sub', '초고농도 장-신장 축 특화 균주')}</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-3/5 border-l-0 sm:border-l border-slate-200 sm:pl-3 break-keep">
-                    장관 내 밀착연접(Tight Junction)을 복구하여 요독 물질의 혈류 누출을 막고, 장내 요소(Urea)와 인독실 전구물질을 효소적으로 분해 소비하여 신장의 해독 부담을 획기적으로 낮춥니다.
+                    {t('clinical.renal.i1Desc', '장관 내 밀착연접(Tight Junction)을 복구하여 요독 물질의 혈류 누출을 막고, 장내 요소(Urea)와 인독실 전구물질을 효소적으로 분해 소비하여 신장의 해독 부담을 획기적으로 낮춥니다.')}
                   </p>
                 </div>
 
@@ -539,11 +545,11 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                       <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
                       <h5 className="font-bold text-slate-900 text-sm">Montmorillonite</h5>
                     </div>
-                    <span className="text-indigo-700 text-xs font-bold">초미세 나노 정제 (고함량)</span>
-                    <span className="text-[10px] text-slate-500 font-medium">비표면적 800m²/g 이상</span>
+                    <span className="text-indigo-700 text-xs font-bold">{t('clinical.renal.i2Badge', '초미세 나노 정제 (고함량)')}</span>
+                    <span className="text-[10px] text-slate-500 font-medium">{t('clinical.renal.i2Sub', '비표면적 800m²/g 이상')}</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-3/5 border-l-0 sm:border-l border-slate-200 sm:pl-3 break-keep">
-                    비표면적 800m²/g의 다공성 층상 구조로 장내에서 단백 결합성 요독(인독실설페이트)과 요소를 정전기적으로 강력 포획(Trap)하여 체외 배출을 유도합니다.
+                    {t('clinical.renal.i2Desc', '비표면적 800m²/g의 다공성 층상 구조로 장내에서 단백 결합성 요독(인독실설페이트)과 요소를 정전기적으로 강력 포획(Trap)하여 체외 배출을 유도합니다.')}
                   </p>
                 </div>
 
@@ -552,12 +558,12 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                   <div className="shrink-0 flex flex-col gap-0.5 sm:w-2/5">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                      <h5 className="font-bold text-slate-900 text-sm">비타민 A (Vitamin A)</h5>
+                      <h5 className="font-bold text-slate-900 text-sm">Vitamin A</h5>
                     </div>
                     <span className="text-indigo-700 text-xs font-bold">400,000 IU/L</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-3/5 border-l-0 sm:border-l border-slate-200 sm:pl-3 break-keep">
-                    신장 사구체 및 비뇨기 점막 상피세포의 회복을 촉진하고 요로 점막 면역 장벽을 탄탄하게 유지합니다.
+                    {t('clinical.renal.i3Desc', '신장 사구체 및 비뇨기 점막 상피세포의 회복을 촉진하고 요로 점막 면역 장벽을 탄탄하게 유지합니다.')}
                   </p>
                 </div>
 
@@ -566,12 +572,12 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                   <div className="shrink-0 flex flex-col gap-0.5 sm:w-2/5">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                      <h5 className="font-bold text-slate-900 text-sm">비타민 D3 (Vitamin D3)</h5>
+                      <h5 className="font-bold text-slate-900 text-sm">Vitamin D3</h5>
                     </div>
                     <span className="text-indigo-700 text-xs font-bold">80,000 IU/L</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-3/5 border-l-0 sm:border-l border-slate-200 sm:pl-3 break-keep">
-                    신기능 저하 시 필연적으로 발생하는 활성 비타민D 결핍을 예방하고 칼슘·인 대사 조절을 지원합니다.
+                    {t('clinical.renal.i4Desc', '신기능 저하 시 필연적으로 발생하는 활성 비타민D 결핍을 예방하고 칼슘·인 대사 조절을 지원합니다.')}
                   </p>
                 </div>
 
@@ -580,20 +586,20 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                   <div className="shrink-0 flex flex-col gap-0.5 sm:w-2/5">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
-                      <h5 className="font-bold text-slate-900 text-sm">비타민 E (Vitamin E)</h5>
+                      <h5 className="font-bold text-slate-900 text-sm">Vitamin E</h5>
                     </div>
                     <span className="text-indigo-700 text-xs font-bold">200 IU/L</span>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-3/5 border-l-0 sm:border-l border-slate-200 sm:pl-3 break-keep">
-                    신장 모세혈관과 세포막의 지질 과산화를 방어하여 신장 섬유화 진행 억제에 기여하는 항산화제입니다.
+                    {t('clinical.renal.i5Desc', '신장 모세혈관과 세포막의 지질 과산화를 방어하여 신장 섬유화 진행 억제에 기여하는 항산화제입니다.')}
                   </p>
                 </div>
               </div>
             </div>
             
             <div className="mt-5 bg-indigo-50/90 border border-indigo-200 rounded-2xl p-4 text-xs font-medium text-indigo-900 leading-relaxed shadow-sm">
-              <p className="font-bold mb-1">📌 S&J 동물병원 자문단 임상 코멘트:</p>
-              <p className="break-keep">"신부전 환축 진료에서 요독증(Uremia) 관리는 수명과 삶의 질을 결정짓는 핵심입니다. 레날디톡스는 단순 흡착제 수준을 넘어, <strong className="font-extrabold text-indigo-950">초고농도 비피도박테리움 롱검(1,000억 CFU)의 장내 요독 분해와 나노 몬모릴로나이트의 흡착 배출이 동시 작용하는 '장-신장 축(Gut-Kidney Axis)' 혁신 처방 보조제</strong>입니다. 시제품 샘플을 처방해 보신 원장님들께서 BUN 수치 안정화와 식욕 개선에서 뛰어난 피드백을 주고 계십니다."</p>
+              <p className="font-bold mb-1">{t('clinical.renal.commentTitle', '📌 S&J 동물병원 자문단 임상 코멘트:')}</p>
+              <p className="break-keep">{t('clinical.renal.commentBody', '"신부전 환축 진료에서 요독증(Uremia) 관리는 수명과 삶의 질을 결정짓는 핵심입니다. 레날디톡스는 단순 흡착제 수준을 넘어, 초고농도 비피도박테리움 롱검(1,000억 CFU)의 장내 요독 분해와 나노 몬모릴로나이트의 흡착 배출이 동시 작용하는 \'장-신장 축(Gut-Kidney Axis)\' 혁신 처방 보조제입니다. 시제품 샘플을 처방해 보신 원장님들께서 BUN 수치 안정화와 식욕 개선에서 뛰어난 피드백을 주고 계십니다."')}</p>
             </div>
           </div>
         </div>

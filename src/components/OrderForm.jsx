@@ -31,28 +31,7 @@ const OrderForm = ({
   const { t, i18n } = useTranslation();
   const isKoreanLang = (i18n.language || 'ko').toLowerCase().startsWith('ko');
   const [selectedProduct, setSelectedProduct] = useState(Object.keys(PRODUCTS)[0]);
-  const [showPriceManual, setShowPriceManual] = useState(() => {
-    try {
-      return localStorage.getItem('monsmecta_show_price_v1') === 'true';
-    } catch {
-      return false;
-    }
-  });
-
-  const toggleShowPrice = () => {
-    setShowPriceManual(prev => {
-      const next = !prev;
-      try {
-        localStorage.setItem('monsmecta_show_price_v1', String(next));
-      } catch { /* ignore */ }
-      return next;
-    });
-  };
-
-  // 사업자번호 10자리 입력 완료 여부
   const isBizNumberFilled = (bizNumber || '').replace(/[^0-9]/g, '').length === 10;
-  // 가격 공개 여부: 사업자번호 10자리가 입력되었거나, 수동으로 토글을 켰을 때
-  const isPriceRevealed = isBizNumberFilled || showPriceManual;
 
   const formatBizNumber = (value) => {
     const raw = value.replace(/[^0-9]/g, '').slice(0, 10);
@@ -337,8 +316,8 @@ const OrderForm = ({
                   </h3>
 
                   <div className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-900 border border-amber-300/80 shadow-xs">
-                    <span>🔒</span>
-                    <span>병원 공급단가: 1:1 유선 협의제</span>
+                    <span aria-hidden="true">🔒</span>
+                    <span>{t('order.supplyPriceRule', '병원 공급단가: 1:1 유선 협의제')}</span>
                   </div>
                 </div>
                 
@@ -348,17 +327,17 @@ const OrderForm = ({
                     onChange={(e) => setSelectedProduct(e.target.value)}
                     className="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:ring-4 focus:ring-emerald-500/20 focus:border-[#00513b] outline-none font-medium bg-white"
                   >
-                    <optgroup label="✅ 즉시 발주 가능 품목">
+                    <optgroup label={t('order.optgroupAvailable', '✅ 즉시 발주 가능 품목')}>
                       {Object.values(PRODUCTS).filter(p => !p.isComingSoon).map(p => (
                         <option key={p.id} value={p.id}>
-                          {getProductDisplayName(p, isKoreanLang)} ({p.volume}) - [공급가: 1:1 직통 협의]
+                          {t(`products.${p.id}.name`, { defaultValue: getProductDisplayName(p, isKoreanLang) })} ({p.volume}) - [{t('order.optSupplyTag', '공급가: 1:1 직통 협의')}]
                         </option>
                       ))}
                     </optgroup>
-                    <optgroup label="⏳ 출시 예정 품목 (커밍순 / 가격미책정)">
+                    <optgroup label={t('order.optgroupComingSoon', '⏳ 출시 예정 품목 (커밍순 / 가격미책정)')}>
                       {Object.values(PRODUCTS).filter(p => p.isComingSoon).map(p => (
                         <option key={p.id} value={p.id} disabled>
-                          {getProductDisplayName(p, isKoreanLang)} ({p.volume}) [출시 예정 / 가격미책정]
+                          {t(`products.${p.id}.name`, { defaultValue: getProductDisplayName(p, isKoreanLang) })} ({p.volume}) [{t('order.comingSoonOptTag', '출시 예정 / 가격미책정')}]
                         </option>
                       ))}
                     </optgroup>
@@ -378,7 +357,7 @@ const OrderForm = ({
                   </div>
                   {totalQuantity > 0 && totalQuantity < minQuantity && (
                     <span className="text-xs text-red-600 font-bold animate-pulse">
-                      ({minQuantity - totalQuantity}병 더 담아주세요)
+                      ({t('order.moreBottlesNeeded', { count: minQuantity - totalQuantity, defaultValue: `${minQuantity - totalQuantity}병 더 담아주세요` })})
                     </span>
                   )}
                 </div>
@@ -413,7 +392,7 @@ const OrderForm = ({
                           <div className="text-sm font-medium text-slate-600 mt-1 flex flex-wrap items-center justify-center md:justify-start gap-2">
                             <span>{t('order.supply_price_label', '공급단가')}:</span>
                             <span className="font-extrabold text-emerald-900 font-sans text-xs bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
-                              1:1 직통 유선 협의 (발주 접수 후 원장님 맞춤 공급가 적용)
+                              {t('order.supplyPriceInline', '1:1 직통 유선 협의 (발주 접수 후 원장님 맞춤 공급가 적용)')}
                             </span>
                           </div>
                         </div>
@@ -443,24 +422,24 @@ const OrderForm = ({
                 <div className="flex flex-col md:flex-row justify-between items-center mb-6 sm:mb-8 gap-4 relative z-10">
                   <span className="text-lg sm:text-xl font-bold text-slate-700">{t('order.total_price', '총 공급가액')}</span>
                   <div className="text-center md:text-right">
-                    <div className="flex items-center justify-center md:justify-end gap-2">
+                    <div className="flex items-center justify-center md:justify-end gap-2 flex-wrap">
                       <span className="text-xl sm:text-2xl font-black text-emerald-900 tracking-tight">
-                        1:1 직통 유선 협의 후 확정
+                        {t('order.totalPriceTbd', '1:1 직통 유선 협의 후 확정')}
                       </span>
                       <span className="text-xs bg-[#00513b] text-emerald-200 font-extrabold px-2.5 py-1 rounded-full shadow-xs">
-                        원장 직통 상담
+                        {t('order.directConsultBadge', '원장 직통 상담')}
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 mt-1 font-normal break-keep">
-                      * 동물병원 맞춤 단가 및 계산서 관련은 에스앤제이 동물병원 원장과 직접 상의하시기 바랍니다. (직통 유선: 031-321-6562)
+                      {t('order.directConsultNote', '* 동물병원 맞춤 단가 및 계산서 관련은 에스앤제이 동물병원 원장과 직접 상의하시기 바랍니다. (직통 유선: 031-321-6562)')}
                     </p>
                   </div>
                 </div>
-                <button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 text-xl sm:text-2xl font-black py-4 sm:py-5 rounded-2xl transition duration-300 shadow-lg shadow-amber-500/20 transform hover:-translate-y-1 flex justify-center items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer">
-                  <span>{isSubmitting ? t('order.submitting', '접수 중...') : '발주 신청서 접수하기 (유선 상담 확정)'}</span>
-                  {!isSubmitting && <svg className="w-6 h-6 sm:w-7 sm:h-7 animate-bounce-x text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>}
+                <button type="submit" disabled={isSubmitting} className="w-full min-h-[52px] bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 text-lg sm:text-2xl font-black py-4 sm:py-5 rounded-2xl transition duration-300 shadow-lg shadow-amber-500/20 transform hover:-translate-y-1 flex justify-center items-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 cursor-pointer">
+                  <span>{isSubmitting ? t('order.submitting', '접수 중...') : t('order.submitConsultBtn', '발주 신청서 접수하기 (유선 상담 확정)')}</span>
+                  {!isSubmitting && <svg className="w-6 h-6 sm:w-7 sm:h-7 animate-bounce-x text-slate-950 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>}
                 </button>
-                <p className="text-center text-slate-600 text-xs sm:text-sm mt-5 sm:mt-6 font-medium">* 동물병원 맞춤 단가 및 계산서 관련은 에스앤제이 동물병원 원장과 직접 상의하시기 바랍니다.</p>
+                <p className="text-center text-slate-600 text-xs sm:text-sm mt-5 sm:mt-6 font-medium">{t('order.directConsultFooter', '* 동물병원 맞춤 단가 및 계산서 관련은 에스앤제이 동물병원 원장과 직접 상의하시기 바랍니다.')}</p>
               </div>
             </form>
           )}

@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import CommunityWriteModal from './CommunityWriteModal';
 
 const INITIAL_REVIEWS = [
@@ -113,6 +114,7 @@ const INITIAL_QNA = [
 ];
 
 const CommunitySection = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState('review'); // 'review' | 'qna'
   const [filterPet, setFilterPet] = useState('all'); // 'all' | '강아지' | '고양이' | '특수동물'
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -153,40 +155,42 @@ const CommunitySection = () => {
     .filter((p) => (filterPet === 'all' ? true : p.petType === filterPet));
 
   return (
-    <section id="community" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <section id="community" aria-labelledby="community-heading" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-slate-200">
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-black mb-3">
-              <span>💬</span>
-              <span>MONSMECTA CAFE &amp; CASE LOUNGE</span>
+              <span aria-hidden="true">💬</span>
+              <span>{t('community.eyebrow1', 'MONSMECTA CAFE & CASE LOUNGE')}</span>
               <span>·</span>
-              <span>보호자 소통 플랫폼</span>
+              <span>{t('community.eyebrow2', '보호자 소통 플랫폼')}</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              몬스멕타 <span className="text-emerald-700">케이스 라운지</span> &amp; <span className="text-teal-700">박선생 상담소</span>
+            <h2 id="community-heading" className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              {t('community.titlePrefix', '몬스멕타')}{' '}
+              <span className="text-emerald-700">{t('community.titleCase', '케이스 라운지')}</span> &amp;{' '}
+              <span className="text-teal-700">{t('community.titlePark', '박선생 상담소')}</span>
             </h2>
             <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed break-keep max-w-2xl">
-              실제 보호자님들의 분변 개선 케이스(Fecal Score 일지)와 온라인동물병원 박선생의 1:1 맞춤 상담이 공유되는 공간입니다.
+              {t('community.subtitle', '실제 보호자님들의 분변 개선 케이스(Fecal Score 일지)와 온라인동물병원 박선생의 1:1 맞춤 상담이 공유되는 공간입니다.')}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={() => { setActiveTab('review'); setIsModalOpen(true); }}
-              className="px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
+              className="min-h-[44px] px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
             >
-              <span>✍️</span>
-              <span>내 아이 급여 후기 남기기</span>
+              <span aria-hidden="true">✍️</span>
+              <span>{t('community.writeReviewBtn', '내 아이 급여 후기 남기기')}</span>
             </button>
             <button
               onClick={() => { setActiveTab('qna'); setIsModalOpen(true); }}
-              className="px-5 py-3 bg-teal-700 hover:bg-teal-800 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
+              className="min-h-[44px] px-5 py-3 bg-teal-700 hover:bg-teal-800 text-white font-black text-xs sm:text-sm rounded-xl shadow-md transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
             >
-              <span>🙋</span>
-              <span>박선생 1:1 질문하기</span>
+              <span aria-hidden="true">🙋</span>
+              <span>{t('community.askParkBtn', '박선생 1:1 질문하기')}</span>
             </button>
           </div>
         </div>
@@ -194,7 +198,7 @@ const CommunitySection = () => {
         {/* Top Filter & Tab Controller */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           {/* Main 2 Tabs */}
-          <div role="tablist" aria-label="커뮤니티 게시판 구분" className="inline-flex bg-slate-200/80 p-1 rounded-2xl w-full sm:w-auto">
+          <div role="tablist" aria-label={t('community.tablistAria', '커뮤니티 게시판 구분')} className="inline-flex bg-slate-200/80 p-1 rounded-2xl w-full sm:w-auto">
             <button
               role="tab"
               aria-selected={activeTab === 'review'}
@@ -206,7 +210,7 @@ const CommunitySection = () => {
               }`}
             >
               <span aria-hidden="true">💩</span>
-              <span>리얼 급여 후기 (Fecal Score 일지)</span>
+              <span>{t('community.tabReview', '리얼 급여 후기 (Fecal Score 일지)')}</span>
               <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">
                 {posts.filter(p => p.type === 'review').length}
               </span>
@@ -222,7 +226,7 @@ const CommunitySection = () => {
               }`}
             >
               <span aria-hidden="true">💬</span>
-              <span>박선생 1:1 Q&amp;A 상담실</span>
+              <span>{t('community.tabQna', '박선생 1:1 Q&A 상담실')}</span>
               <span className="text-[11px] px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 font-extrabold">
                 {posts.filter(p => p.type === 'qna').length}
               </span>
@@ -230,13 +234,13 @@ const CommunitySection = () => {
           </div>
 
           {/* Pet Filter Buttons */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs" role="group" aria-label="축종 필터">
-            <span className="text-slate-500 font-bold mr-1 shrink-0">축종 필터:</span>
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs" role="group" aria-label={t('community.petFilterAria', '축종 필터')}>
+            <span className="text-slate-500 font-bold mr-1 shrink-0">{t('community.petFilterLabel', '축종 필터:')}</span>
             {[
-              { id: 'all', label: '전체' },
-              { id: '강아지', label: '🐶 강아지' },
-              { id: '고양이', label: '🐱 고양이' },
-              { id: '특수동물', label: '🦎 특수동물' },
+              { id: 'all', label: t('community.filterAll', '전체') },
+              { id: '강아지', label: t('community.filterDog', '🐶 강아지') },
+              { id: '고양이', label: t('community.filterCat', '🐱 고양이') },
+              { id: '특수동물', label: t('community.filterExotic', '🦎 특수동물') },
             ].map((f) => (
               <button
                 key={f.id}
@@ -256,7 +260,22 @@ const CommunitySection = () => {
 
         {/* Post Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredPosts.map((post) => (
+          {filteredPosts.map((post) => {
+            const pKey = `community.posts.${post.id}`;
+            const displayAuthor = t(`${pKey}.author`, { defaultValue: post.author });
+            const displayPetInfo = t(`${pKey}.petInfo`, { defaultValue: post.petInfo });
+            const displayProductType = t(`${pKey}.productType`, { defaultValue: post.productType });
+            const displayFeedDays = t(`${pKey}.feedDays`, { defaultValue: post.feedDays });
+            const displayTitle = t(`${pKey}.title`, { defaultValue: post.title });
+            const displayContent = t(`${pKey}.content`, { defaultValue: post.content });
+            const displayCommentAuthor = post.comment
+              ? t('community.parkAuthor', { defaultValue: post.comment.author })
+              : '';
+            const displayCommentText = post.comment
+              ? t(`${pKey}.commentText`, { defaultValue: post.comment.text })
+              : '';
+
+            return (
             <div
               key={post.id}
               className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-start group hover:-translate-y-1"
@@ -265,16 +284,16 @@ const CommunitySection = () => {
                 {/* Card Top: Author & Product */}
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm">
+                    <span className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-sm" aria-hidden="true">
                       {post.petType === '강아지' ? '🐶' : post.petType === '고양이' ? '🐱' : '🦎'}
                     </span>
                     <div>
-                      <p className="font-extrabold text-slate-900">{post.author}</p>
-                      <p className="text-[11px] text-slate-400">{post.petInfo}</p>
+                      <p className="font-extrabold text-slate-900">{displayAuthor}</p>
+                      <p className="text-[11px] text-slate-400">{displayPetInfo}</p>
                     </div>
                   </div>
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    {post.productType}
+                    {displayProductType}
                   </span>
                 </div>
 
@@ -282,23 +301,25 @@ const CommunitySection = () => {
                 {post.type === 'review' && (
                   <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-extrabold">
-                      <span className="text-slate-500">분변 점수 변화:</span>
+                      <span className="text-slate-500">{t('community.fecalChangeLabel', '분변 점수 변화:')}</span>
                       <span className="text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 font-bold">
-                        {post.feedDays}
+                        {displayFeedDays}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-black">
                       <div className="flex items-center gap-1.5">
                         <span className="text-rose-600">Before:</span>
                         <span className="px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">
-                          {post.beforeScore}단계 {post.beforeScore <= 2 ? '(설사/물변)' : '(무른변)'}
+                          {post.beforeScore <= 2
+                            ? t('community.scoreBad', { score: post.beforeScore, defaultValue: `${post.beforeScore}단계 (설사/물변)` })
+                            : t('community.scoreSoft', { score: post.beforeScore, defaultValue: `${post.beforeScore}단계 (무른변)` })}
                         </span>
                       </div>
-                      <span className="text-slate-400">➔</span>
+                      <span className="text-slate-400" aria-hidden="true">➔</span>
                       <div className="flex items-center gap-1.5">
                         <span className="text-emerald-700">After:</span>
                         <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-300">
-                          {post.afterScore}단계 (정상변)
+                          {t('community.scoreGood', { score: post.afterScore, defaultValue: `${post.afterScore}단계 (정상변)` })}
                         </span>
                       </div>
                     </div>
@@ -308,10 +329,10 @@ const CommunitySection = () => {
                 {/* Title & Content */}
                 <div>
                   <h4 className="font-extrabold text-slate-900 text-sm sm:text-base leading-snug group-hover:text-emerald-700 transition-colors">
-                    {post.title}
+                    {displayTitle}
                   </h4>
                   <p className="text-xs text-slate-600 mt-2 leading-relaxed break-keep line-clamp-4">
-                    {post.content}
+                    {displayContent}
                   </p>
                 </div>
 
@@ -319,12 +340,12 @@ const CommunitySection = () => {
                 {post.comment && (
                   <div className="bg-teal-50/70 border border-teal-200 rounded-2xl p-3.5 space-y-1.5 text-start animate-in fade-in">
                     <div className="flex items-center gap-1.5 text-[11px] font-black text-teal-900">
-                      <span className="text-sm">💬</span>
-                      <span className="bg-teal-700 text-white px-2 py-0.5 rounded-full text-[10px]">공식 답변</span>
-                      <span>{post.comment.author}</span>
+                      <span className="text-sm" aria-hidden="true">💬</span>
+                      <span className="bg-teal-700 text-white px-2 py-0.5 rounded-full text-[10px]">{t('community.officialAnswerBadge', '공식 답변')}</span>
+                      <span>{displayCommentAuthor}</span>
                     </div>
                     <p className="text-xs text-teal-950 leading-relaxed font-medium break-keep">
-                      “{post.comment.text}”
+                      “{displayCommentText}”
                     </p>
                   </div>
                 )}
@@ -344,24 +365,25 @@ const CommunitySection = () => {
                   }`}
                 >
                   <span aria-hidden="true">👍</span>
-                  <span>도움돼요</span>
+                  <span>{t('community.helpfulBtn', '도움돼요')}</span>
                   <span>{post.likes + (likedIds.includes(post.id) ? 1 : 0)}</span>
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Bottom Naver Cafe Sync Banner */}
         <div className="mt-12 bg-gradient-to-r from-teal-950 via-[#003828] to-slate-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-teal-700/60">
           <div className="flex items-center gap-4 text-center md:text-left">
-            <span className="w-14 h-14 rounded-2xl bg-teal-800/80 text-white flex items-center justify-center text-3xl shrink-0 shadow-inner">
+            <span className="w-14 h-14 rounded-2xl bg-teal-800/80 text-white flex items-center justify-center text-3xl shrink-0 shadow-inner" aria-hidden="true">
               💬
             </span>
             <div>
-              <p className="font-black text-base sm:text-lg">네이버 카페 &lsquo;온라인동물병원&rsquo; 10만 반려인과 함께합니다</p>
+              <p className="font-black text-base sm:text-lg">{t('community.cafeBannerTitle', "네이버 카페 '온라인동물병원' 10만 반려인과 함께합니다")}</p>
               <p className="text-xs sm:text-sm text-teal-200 mt-1 leading-relaxed break-keep">
-                카페 게시판에서 실시간 분변 상담을 신청하시거나, 전용 시크릿 코드(<code className="bg-white/20 px-1.5 py-0.5 rounded text-amber-300 font-mono">vettalk</code>)를 통해 사은품 및 무료배송 혜택을 확인하세요.
+                {t('community.cafeBannerDesc', '카페 게시판에서 실시간 분변 상담을 신청하시거나, 전용 시크릿 코드(vettalk)를 통해 사은품 및 무료배송 혜택을 확인하세요.')}
               </p>
             </div>
           </div>
@@ -369,9 +391,9 @@ const CommunitySection = () => {
             href="https://cafe.naver.com" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg transition-all shrink-0 cursor-pointer"
+            className="min-h-[44px] inline-flex items-center justify-center px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-lg transition-all shrink-0 cursor-pointer"
           >
-            온라인동물병원 카페 바로가기 ↗
+            {t('community.cafeBannerBtn', '온라인동물병원 카페 바로가기 ↗')}
           </a>
         </div>
 

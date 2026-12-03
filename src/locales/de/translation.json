@@ -5,16 +5,21 @@
     "clinical": "Klinische Daten",
     "values": "3 Hauptwerte",
     "order": "Schnellbestellung",
-    "noticeBtn": "알림판 만들기",
-    "skipToContent": "본문 바로가기",
     "lang": "Sprache wählen",
-    "menuToggle": "Mobiles Menü öffnen/schließen"
+    "menuToggle": "Mobiles Menü öffnen/schließen",
+    "mainNav": "Hauptnavigation",
+    "community": "Community & Berichte",
+    "vetInquiryBtn": "Klinik-Anfrage",
+    "productSelectAria": "Produkt wählen",
+    "noticeBtn": "A4-Aushang erstellen",
+    "skipToContent": "Zum Hauptinhalt springen"
   },
   "hero": {
     "title": "Monsmecta Tierärztliche Verschreibung Exklusiv für Tierkliniken",
     "subtitle": "Erbrechen, Bauchschmerzen, Durchfall, Verdauungsstörungen, Appetitlosigkeit – Erstlinien-Verdauungspflege für alle Tiere! Hochreiner Nano-Montmorillonit, sicher verschrieben für Hunde, Katzen, Vögel, kleine Säugetiere und Reptilien.",
     "orderBtn": "Bestellformular für Klinikleiter Erstellen",
-    "specBtn": "📋 Produktspezifikationen / Etikett Ansehen"
+    "specBtn": "📋 Produktspezifikationen / Etikett Ansehen",
+    "sampleBtn": "📦 Gratisprobe (Tierarzt)"
   },
   "values": {
     "title": "MONSMECTAs 3 Kernversprechen",
@@ -30,15 +35,9 @@
     "title": "Akademische Nachweise & Klinische Studiendaten",
     "card1_title": "Differenzierung der Ultra-Fein-Technologie",
     "card1_desc": "Die Ultra-Fein-Technologie von Monsmecta zeigt im Vergleich zu herkömmlichen Antidiarrhoika-Rohstoffen eine überlegene Leistung.",
-    "table1_col1": "지표",
-    "table1_col2": "몬스멕타 고순도 초미세 나노 몬모릴로나이트",
-    "table1_col3": "약품등급 몬모릴로나이트",
-    "table1_col4": "일반 몬모릴로나이트",
-    "table1_row1_label": "표면적 m²/g",
     "table1_row1_val1": "≥800",
     "table1_row1_val2": "71 *",
     "table1_row1_val3": "≥100",
-    "table1_row2_label": "입자도 (um) D90",
     "table1_row2_val1": "≤6.5",
     "table1_row2_val2": "≥200",
     "table1_row2_val3": "≥325",
@@ -108,33 +107,16 @@
     "won": "KRW",
     "bank_info": "Banküberweisung: Kakao Bank 3333-37-2664149 (Kontoinhaber: Soon-il Hong (S&J Animal Hospital))",
     "deposit_account_value": "3333-37-2664149",
-    "submitting": "주문 접수 중...",
-    "success_title": "주문이 접수되었습니다!",
-    "success_desc": "주문이 정상적으로 접수되었습니다. 아래 계좌로 입금해 주시면 신속히 배송해 드리겠습니다.",
-    "deposit_bank_label": "입금 은행",
-    "deposit_bank_value": "카카오뱅크",
-    "deposit_account_label": "입금 계좌",
-    "deposit_holder_label": "예금주",
     "deposit_holder_value": "Soon-il Hong (S&J Animal Hospital)",
-    "deposit_amount_label": "입금 금액",
-    "success_notice_prefix": "입금 확인 후 ",
-    "success_notice_highlight": "발주가 확정",
-    "success_notice_suffix": "됩니다.",
-    "success_notice_help": "계좌번호가 변경되었습니다. 착오 없으시기 바랍니다.",
     "validationRequired": "Bitte füllen Sie alle Pflichtfelder aus.",
     "validationBizNumber": "Bitte geben Sie eine gültige Firmenregistrierungsnummer (10 Ziffern) ein.",
     "errorServer": "Beim Verarbeiten Ihrer Bestellung ist ein Serverfehler aufgetreten. Bitte versuchen Sie es später erneut.",
     "errorNetwork": "Ihre Bestellung wurde nicht erfolgreich übermittelt. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
-    "recentSubmit": "방금 발주가 접수되었습니다. 중복 발주를 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 접수된 발주입니다. 중복 발주는 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 발주가 접수된 브라우저입니다.",
-    "alreadyDesc": "브라우저에 발주 기록이 저장되어 있습니다. 새 발주가 필요하면 아래 '다시 발주하기'를 눌러 주세요.",
-    "resubmit": "다시 발주하기",
     "addProduct": "Hinzufügen",
     "emptyProducts": "Wählen Sie oben ein Produkt und klicken Sie auf „Hinzufügen“.",
     "minOrderNotice": "* Mindestbestellmenge: {{min}} Flaschen",
-    "validationMinQuantity": "Die Mindestbestellmenge beträgt {{min}} Flaschen."
+    "validationMinQuantity": "Die Mindestbestellmenge beträgt {{min}} Flaschen.",
+    "quickBtn": "Schnellbestellung"
   },
   "infographics": {
     "title": "Detaillierte akademische Daten und Beratungsszenario",
@@ -185,7 +167,6 @@
     "ing5_title": "5) Montmorillonit:",
     "ing5_desc": "Verbesserung von Durchfall und weichem Stuhl, Entfernung von Giftstoffen, Verbesserung des Darmmilieus",
     "reg_no_title": "Registrierungsnummer des Futterbestandteils",
-    "reg_no": "제XX9UY0145호",
     "type_title": "Art und Name / Form / Zweck des Feeds",
     "type_val": "Ergänzungsfuttermittel / Mikrobielles Mittel / Bacillus subtilis | Flüssigkeit | Für Haustiere",
     "amount_title": "Registrierte Zutatenmenge",
@@ -216,9 +197,6 @@
     "print_title": "🖨️ Druckbares Etikett (hohe Auflösung)",
     "seller_tel": "031-321-6562",
     "maker_tel": "031-458-1240",
-    "header_eyebrow": "제품 상세 정보",
-    "header_title": "몬스멕타 상세 스펙 및 라벨 정보",
-    "product_name": "몬스멕타(MONSMECTA)",
     "print_alt": "Monsmecta-Etikett zum Drucken"
   },
   "chat": {
@@ -227,12 +205,13 @@
     "title": "Monsmecta AI-Spezialist",
     "subtitle": "Schnelle und genaue Beratung",
     "placeholder": "Fragen Sie alles ...",
-    "send": "Senden Sie",
+    "send": "Senden",
     "faq1": "Welche Bedingungen gelten für die exklusive Lieferung?",
     "faq2": "Was ist die Mindestbestellmenge (MOQ) und der Mindestpreis?",
     "faq3": "Wie funktionieren Zahlung und Versand?",
     "openLabel": "Monsmecta-AI-Beratungs-Chatbot öffnen",
-    "closeLabel": "Chatbot schließen"
+    "closeLabel": "Chatbot schließen",
+    "langNotice": "Stellen Sie Ihre Frage auf Deutsch für eine automatische Antwort."
   },
   "stickyCta": {
     "title": "MONSMECTA Tierärztliche Verschreibungslösung",
@@ -253,45 +232,11 @@
     "close": "Schließen"
   },
   "notice": {
-    "title": "동물병원 알림판 커스텀 출력",
-    "desc": "병원명, 주소, 연락처를 입력하시면 알림판 하단에 자동으로 적용됩니다.",
-    "printBtn": "A4 사이즈로 인쇄하기",
-    "printHelp": "인쇄 창이 뜨면 '머리글 및 바닥글' 옵션을 해제해주세요.",
-    "hospitalName": "동물병원명",
-    "hospitalAddress": "병원주소(선택)",
-    "hospitalTel": "병원전화번호(선택)",
-    "vetTel": "원장님전화번호(선택)",
     "hospitalNamePlaceholder": "z. B. S&J Tierklinik",
     "hospitalAddressPlaceholder": "z. B. Gyeonggi-do, Yongin-si, Cheoin-gu …",
     "hospitalTelPlaceholder": "z. B. 031-321-6562",
     "vetTelPlaceholder": "z. B. 010-1234-5678",
-    "previewTitle": "Vorschau des Aushangs",
-    "stickyBtn": "알림판 만들기"
-  },
-  "sampleModal": {
-    "title": "수의사 원장님 전용 샘플 & 처방권 문의",
-    "sub": "동물병원 독점 처방용 몬스멕타(MONSMECTA) 샘플 키트를 보내드립니다.",
-    "hospitalName": "동물병원명 *",
-    "vetName": "원장님 성함 *",
-    "phone": "연락처 *",
-    "address": "샘플 배송 주소 *",
-    "category": "신청 구분",
-    "type1": "무료 샘플 신청 (100g 2개)",
-    "type2": "지역 독점 공급권 및 단가 문의",
-    "type3": "임상 연구 데이터 요청",
-    "submitting": "처리 중...",
-    "submitBtn": "샘플 키트 무료 신청하기",
-    "successTitle": "신청이 완료되었습니다!",
-    "successDesc": "담당 수의사 자문위원이 입력해주신 주소로 몬스멕타 샘플 및 임상 시험 리포트를 신속히 배송해 드리겠습니다.",
-    "confirmBtn": "확인",
-    "error": "신청 처리 중 서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-    "networkError": "신청이 정상 접수되지 않았습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.",
-    "recentSubmit": "방금 신청이 완료되었습니다. 중복 신청을 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 신청한 기록이 있어 중복 신청은 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 신청이 완료되었습니다!",
-    "alreadyDesc": "사용하신 브라우저에 신청 기록이 저장되어 있습니다. 담당 수의사 자문위원이 입력하신 주소로 곧 연락드릴 예정입니다.",
-    "resubmit": "다른 병원 정보로 다시 신청하기"
+    "previewTitle": "Vorschau des Aushangs"
   },
   "lineup": {
     "badge": "Offizieller Launch der kompletten 10-Produkt-Linie Anfang September",
@@ -299,7 +244,11 @@
     "subtitle": "Premium-Verschreibungen, abgestimmt auf Symptome und Zustand Ihres Haustiers",
     "comingSoon": "Demnächst",
     "comingSoonAlert": "Dieses Produkt erscheint in Kürze.",
-    "elabelBtn": "E-Label ansehen"
+    "elabelBtn": "E-Label ansehen",
+    "originalBadge": "Original-Flaggschiff",
+    "retailPriceLabel": "UVP",
+    "currencyUnit": " KRW",
+    "comingSoonShort": "Demnächst"
   },
   "a11y": {
     "toolbarLabel": "Accessibility Tools",
@@ -315,7 +264,9 @@
     "readAloudOn": "Read Aloud (TTS)",
     "readAloudOff": "Stop Reading",
     "ttsNotSupported": "Speech synthesis is not supported on this browser.",
-    "openMenu": "Open Accessibility Menu"
+    "openMenu": "Open Accessibility Menu",
+    "playing": "Läuft",
+    "reset": "Barrierefreiheit zurücksetzen"
   },
   "clinicalCase": {
     "docuBadge": "🎬 2m 54s Full Documentary",
@@ -332,5 +283,18 @@
     "docuTranscriptBtn": "View Full Documentary Transcript",
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
+  },
+  "collab": {
+    "titleBrand": "Online-Tierklinik",
+    "titlePerson": "Park Seonsaeng",
+    "g2Desc": "MONSMECTA {{orig}} KRW / HEPAMAX {{hepa}} KRW / RENAL {{renal}} KRW",
+    "promoApplyBtn": "Anwenden"
+  },
+  "community": {
+    "filterAll": "Alle",
+    "filterDog": "🐶 Hunde",
+    "filterCat": "🐱 Katzen",
+    "filterExotic": "🦎 Exoten",
+    "helpfulBtn": "Hilfreich"
   }
 }

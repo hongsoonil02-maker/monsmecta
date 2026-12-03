@@ -79,10 +79,10 @@ export default function AudioTestimonial() {
             </span>
             <a
               href="#clinical-case-study"
-              className="px-3 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full border border-emerald-200 transition-colors flex items-center gap-1"
+              className="min-h-[38px] px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full border border-emerald-200 transition-colors flex items-center gap-1"
             >
-              <span>📋 55일령 발작 푸들 자필 차트·직캠 보기</span>
-              <span>↑</span>
+              <span>{t('audioTestimonial.caseLink', '📋 55일령 발작 푸들 자필 차트·직캠 보기')}</span>
+              <span aria-hidden="true">↑</span>
             </a>
           </div>
           <h4 className="text-xl sm:text-2xl font-black text-slate-900 break-keep">
@@ -162,14 +162,14 @@ export default function AudioTestimonial() {
                 className="mt-2.5 p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed max-h-48 overflow-y-auto space-y-2 animate-in fade-in"
               >
                 <div className="font-bold text-[#00513b] text-[11px] border-b border-slate-100 pb-1 flex items-center justify-between">
-                  <span>[통화 녹음 전사본 - 김동준 원장]</span>
+                  <span>{t('audioTestimonial.transcriptHeader', '[통화 녹음 전사본 - 김동준 원장]')}</span>
                   <span className="text-[10px] text-slate-400">2026.06.18</span>
                 </div>
                 <p>
-                  "저희 병원에 내원한 강아지가 심한 구토와 물설사로 거의 탈진 상태였는데, 기존 지사제는 먹이기가 너무 힘들었습니다. 그런데 몬스멕타는 시럽 형태에 기호성이 워낙 뛰어나서 주사기 피딩 시 저항 없이 아주 잘 받아먹더군요."
+                  {t('audioTestimonial.transcriptP1', '"저희 병원에 내원한 강아지가 심한 구토와 물설사로 거의 탈진 상태였는데, 기존 지사제는 먹이기가 너무 힘들었습니다. 그런데 몬스멕타는 시럽 형태에 기호성이 워낙 뛰어나서 주사기 피딩 시 저항 없이 아주 잘 받아먹더군요."')}
                 </p>
                 <p>
-                  "1차 투여 후 약 1~2시간 만에 복부 팽만과 통증 호소가 눈에 띄게 줄어들었고, 이튿날 아침 정상 고형변을 보기 시작했습니다. 수액 요법과 병용 시 위장관 점막을 보호해주는 1차 상비약으로 원내 모든 수의사에게 적극 권장할 만합니다."
+                  {t('audioTestimonial.transcriptP2', '"1차 투여 후 약 1~2시간 만에 복부 팽만과 통증 호소가 눈에 띄게 줄어들었고, 이튿날 아침 정상 고형변을 보기 시작했습니다. 수액 요법과 병용 시 위장관 점막을 보호해주는 1차 상비약으로 원내 모든 수의사에게 적극 권장할 만합니다."')}
                 </p>
               </div>
             )}

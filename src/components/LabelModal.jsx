@@ -128,9 +128,42 @@ const THEME_MAP = {
 };
 
 const LabelModal = ({ isLabelModalOpen, setIsLabelModalOpen, onOpenPrint, activeProduct }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [photoSide, setPhotoSide] = useState('front');
-  const labelData = LABEL_DATA[activeProduct] || LABEL_DATA['monsmecta'];
+  const rawLabel = LABEL_DATA[activeProduct] || LABEL_DATA['monsmecta'];
+  const isDefaultMonsmecta = !activeProduct || activeProduct === 'monsmecta' || !LABEL_DATA[activeProduct];
+  const isNonKo = (i18n.language || 'ko').split('-')[0] !== 'ko';
+  const labelData = (isDefaultMonsmecta && isNonKo)
+    ? {
+        ...rawLabel,
+        product_name: t('label.product_name', rawLabel.product_name),
+        desc: t('label.desc', rawLabel.desc),
+        feed1: t('label.feed1', rawLabel.feed1),
+        feed2: t('label.feed2', rawLabel.feed2),
+        feed3: t('label.feed3', rawLabel.feed3),
+        ingredients_title: t('label.ingredients_title', rawLabel.ingredients_title),
+        ingredients: [
+          { title: t('label.ing1_title'), desc: t('label.ing1_desc'), note: t('label.ing1_note') },
+          { title: t('label.ing2_title'), desc: t('label.ing2_desc') },
+          { title: t('label.ing3_title'), desc: t('label.ing3_desc') },
+          { title: t('label.ing4_title'), desc: t('label.ing4_desc') },
+          { title: t('label.ing5_title'), desc: t('label.ing5_desc') }
+        ],
+        reg_no: t('label.reg_no', rawLabel.reg_no),
+        type_val: t('label.type_val', rawLabel.type_val),
+        amount_val: t('label.amount_val', rawLabel.amount_val),
+        ingredients_list_val: t('label.ingredients_list_val', rawLabel.ingredients_list_val),
+        effects: [t('label.effect1'), t('label.effect2'), t('label.effect3')],
+        weight_val: t('label.weight_val', rawLabel.weight_val),
+        mfg_val: t('label.mfg_val', rawLabel.mfg_val),
+        exp_val: t('label.exp_val', rawLabel.exp_val),
+        warnings: [
+          t('label.warning1'),
+          `${t('label.warning2_part1')} ${t('label.warning2_part2')} ${t('label.warning2_part3')}`,
+          t('label.warning3')
+        ]
+      }
+    : rawLabel;
   const theme = THEME_MAP[activeProduct] || THEME_MAP['monsmecta'];
   const panelRef = useModalBehavior(isLabelModalOpen, () => setIsLabelModalOpen(false));
 
@@ -140,26 +173,26 @@ const LabelModal = ({ isLabelModalOpen, setIsLabelModalOpen, onOpenPrint, active
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md transition-opacity"
       role="dialog"
       aria-modal="true"
       aria-labelledby="label-modal-title"
       onClick={(e) => handleBackdropClick(e, () => setIsLabelModalOpen(false))}
     >
-      <div ref={panelRef} tabIndex={-1} className={`${theme.bodyBg} border ${theme.border} rounded-3xl shadow-2xl shadow-black/50 w-full max-w-4xl max-h-[90vh] overflow-y-auto relative animate-in fade-in zoom-in duration-300 focus:outline-none`}>
+      <div ref={panelRef} tabIndex={-1} className={`${theme.bodyBg} border ${theme.border} rounded-3xl shadow-2xl shadow-black/50 w-full max-w-4xl max-h-[92dvh] overflow-y-auto relative animate-in fade-in zoom-in duration-300 focus:outline-none`}>
         <div className={`sticky top-0 bg-gradient-to-r ${theme.headerGradient} border-b ${theme.border} text-white p-4 sm:p-6 flex flex-col sm:flex-row justify-between items-center z-10 text-center sm:text-start relative`}>
           <div className="w-full sm:flex-1 pr-8 sm:pr-0">
             <p className={`text-[11px] sm:text-xs ${theme.text} font-bold tracking-widest uppercase mb-1 text-center sm:text-start`}>{t('label.header_eyebrow')}</p>
             <h3 id="label-modal-title" className="text-lg sm:text-2xl font-black text-white break-keep text-center sm:text-start">{t('label.header_title')}</h3>
           </div>
-          <button onClick={() => setIsLabelModalOpen(false)} aria-label={t('common.close')} className="absolute top-3 right-3 sm:relative text-white/60 hover:text-white bg-white/5 hover:bg-white/10 rounded-full p-2 transition-colors">
-            <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <button onClick={() => setIsLabelModalOpen(false)} aria-label={t('common.close')} className="absolute top-2.5 right-2.5 sm:relative text-white/70 hover:text-white bg-white/10 hover:bg-white/20 rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center transition-colors cursor-pointer">
+            <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <div className="p-8">
+        <div className="p-5 sm:p-8">
           <div className="flex flex-col md:flex-row gap-8">
             <div className={`md:w-1/3 flex flex-col items-center border-r border-white/10 pr-0 md:pr-8`}>
               <div className={`${theme.accentBg} w-full p-4 sm:p-5 flex flex-col justify-center items-center mb-6 border border-white/5 overflow-hidden`} style={{ borderRadius: '32px' }}>
@@ -168,24 +201,26 @@ const LabelModal = ({ isLabelModalOpen, setIsLabelModalOpen, onOpenPrint, active
                     <button
                       type="button"
                       onClick={() => setPhotoSide('front')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                      aria-pressed={photoSide === 'front'}
+                      className={`min-h-[36px] px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                         photoSide === 'front'
                           ? 'bg-white text-slate-900 shadow-md font-black'
                           : 'text-slate-300 hover:text-white'
                       }`}
                     >
-                      앞면 실사
+                      {t('label.photoFront', '앞면 실사')}
                     </button>
                     <button
                       type="button"
                       onClick={() => setPhotoSide('back')}
-                      className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+                      aria-pressed={photoSide === 'back'}
+                      className={`min-h-[36px] px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                         photoSide === 'back'
                           ? 'bg-white text-slate-900 shadow-md font-black'
                           : 'text-slate-300 hover:text-white'
                       }`}
                     >
-                      뒷면 (표시사항)
+                      {t('label.photoBack', '뒷면 (표시사항)')}
                     </button>
                   </div>
                 )}
@@ -204,7 +239,7 @@ const LabelModal = ({ isLabelModalOpen, setIsLabelModalOpen, onOpenPrint, active
                 {hasRealPhotos && (
                   <div className="mt-2 text-center">
                     <span className="inline-block text-[10px] text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-full font-bold border border-emerald-500/30">
-                      📸 100ml 실물 시제품 촬영
+                      {t('label.realPhotoBadge', '📸 100ml 실물 시제품 촬영')}
                     </span>
                   </div>
                 )}

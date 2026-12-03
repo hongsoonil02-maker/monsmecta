@@ -5,16 +5,21 @@
     "clinical": "ข้อมูลทางคลินิก",
     "values": "ค่านิยมหลัก 3 ประการ",
     "order": "การสั่งซื้อด่วน",
-    "noticeBtn": "알림판 만들기",
-    "skipToContent": "본문 바로가기",
     "lang": "เลือกภาษา",
-    "menuToggle": "เปิด/ปิดเมนูมือถือ"
+    "menuToggle": "เปิด/ปิดเมนูมือถือ",
+    "mainNav": "เมนูหลัก",
+    "community": "ชุมชนและรีวิว",
+    "vetInquiryBtn": "ติดต่อคลินิก",
+    "productSelectAria": "เลือกผลิตภัณฑ์",
+    "noticeBtn": "สร้างป้ายประกาศ A4",
+    "skipToContent": "ข้ามไปยังเนื้อหาหลัก"
   },
   "hero": {
     "title": "Gastrointestinal Care Solution First to Reach For: MONSMECTA",
     "subtitle": "Vomiting, Abdominal Pain, Diarrhea, Indigestion, Loss of Appetite, Refusal to Eat—Gastrointestinal Care for All Animals! High-purity ultra-fine nano montmorillonite first-line solution prescribed safely for dogs, cats, birds, small mammals (rabbits, hamsters), and reptiles.",
     "orderBtn": "สร้างแบบฟอร์มคำสั่งซื้อพิเศษ",
-    "specBtn": "📋 ดูข้อมูลจำเพาะ / ฉลาก"
+    "specBtn": "📋 ดูข้อมูลจำเพาะ / ฉลาก",
+    "sampleBtn": "📦 ขอตัวอย่างฟรี"
   },
   "values": {
     "title": "คำสัญญาหลัก 3 ประการของ MONSMECTA",
@@ -30,15 +35,9 @@
     "title": "ข้อมูลการตรวจสอบทางวิชาการและการทดสอบทางคลินิก",
     "card1_title": "ความแตกต่างของเทคโนโลยี Ultra-Fine Process",
     "card1_desc": "เทคโนโลยีหลัก Ultra-Fine Process ของ Monsmecta พิสูจน์ประสิทธิภาพเหนือชั้นเมื่อเทียบกับวัตถุดิบยาแก้ท้องเสียทั่วไป",
-    "table1_col1": "지표",
-    "table1_col2": "몬스멕타 고순도 초미세 나노 몬모릴로나이트",
-    "table1_col3": "약품등급 몬모릴로나이트",
-    "table1_col4": "일반 몬모릴로나이트",
-    "table1_row1_label": "표면적 m²/g",
     "table1_row1_val1": "≥800",
     "table1_row1_val2": "71 *",
     "table1_row1_val3": "≥100",
-    "table1_row2_label": "입자도 (um) D90",
     "table1_row2_val1": "≤6.5",
     "table1_row2_val2": "≥200",
     "table1_row2_val3": "≥325",
@@ -108,33 +107,16 @@
     "won": "KRW",
     "bank_info": "โอนเงินผ่านธนาคาร: Kakao Bank 3333-37-2664149 (เจ้าของบัญชี: Soon-il Hong (S&J Animal Hospital))",
     "deposit_account_value": "3333-37-2664149",
-    "submitting": "주문 접수 중...",
-    "success_title": "주문이 접수되었습니다!",
-    "success_desc": "주문이 정상적으로 접수되었습니다. 아래 계좌로 입금해 주시면 신속히 배송해 드리겠습니다.",
-    "deposit_bank_label": "입금 은행",
-    "deposit_bank_value": "카카오뱅크",
-    "deposit_account_label": "입금 계좌",
-    "deposit_holder_label": "예금주",
     "deposit_holder_value": "Soon-il Hong (S&J Animal Hospital)",
-    "deposit_amount_label": "입금 금액",
-    "success_notice_prefix": "입금 확인 후 ",
-    "success_notice_highlight": "발주가 확정",
-    "success_notice_suffix": "됩니다.",
-    "success_notice_help": "계좌번호가 변경되었습니다. 착오 없으시기 바랍니다.",
     "validationRequired": "กรุณากรอกข้อมูลที่จำเป็นทั้งหมด",
     "validationBizNumber": "กรุณากรอกเลขทะเบียนธุรกิจให้ถูกต้อง (10 หลัก)",
     "errorServer": "เกิดข้อผิดพลาดของเซิร์ฟเวอร์ขณะดำเนินการคำสั่งซื้อ กรุณาลองใหม่ในภายหลัง",
     "errorNetwork": "คำสั่งซื้อของคุณไม่ถูกส่งสำเร็จ กรุณาตรวจสอบเครือข่ายแล้วลองใหม่",
-    "recentSubmit": "방금 발주가 접수되었습니다. 중복 발주를 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 접수된 발주입니다. 중복 발주는 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 발주가 접수된 브라우저입니다.",
-    "alreadyDesc": "브라우저에 발주 기록이 저장되어 있습니다. 새 발주가 필요하면 아래 '다시 발주하기'를 눌러 주세요.",
-    "resubmit": "다시 발주하기",
     "addProduct": "เพิ่ม",
     "emptyProducts": "เลือกรายการด้านบนแล้วกด “เพิ่ม”",
     "minOrderNotice": "* จำนวนสั่งซื้อขั้นต่ำ: {{min}} ขวด",
-    "validationMinQuantity": "จำนวนสั่งซื้อขั้นต่ำคือ {{min}} ขวด"
+    "validationMinQuantity": "จำนวนสั่งซื้อขั้นต่ำคือ {{min}} ขวด",
+    "quickBtn": "สั่งซื้อด่วน"
   },
   "infographics": {
     "title": "ข้อมูลทางวิชาการโดยละเอียดและสถานการณ์การให้คำปรึกษา",
@@ -185,7 +167,6 @@
     "ing5_title": "5) มอนต์มอริลโลไนต์:",
     "ing5_desc": "อาการท้องเสียและอุจจาระอ่อนดีขึ้น, การกำจัดสารพิษ, การปรับปรุงสภาพแวดล้อมในลำไส้ให้ดีขึ้น",
     "reg_no_title": "เลขทะเบียนส่วนผสมอาหารสัตว์",
-    "reg_no": "제XX9UY0145호",
     "type_title": "ประเภทและชื่อ / รูปแบบ / วัตถุประสงค์ของอาหารสัตว์",
     "type_val": "อาหารเสริม / สารจุลินทรีย์ / บาซิลลัส ซับติลิส | ของเหลว | สำหรับสัตว์เลี้ยง",
     "amount_title": "จำนวนส่วนผสมที่ลงทะเบียน",
@@ -216,9 +197,6 @@
     "print_title": "🖨️ ฉลากที่พิมพ์ได้ (ความละเอียดสูง)",
     "seller_tel": "031-321-6562",
     "maker_tel": "031-458-1240",
-    "header_eyebrow": "제품 상세 정보",
-    "header_title": "몬스멕타 상세 스펙 및 라벨 정보",
-    "product_name": "몬스멕타(MONSMECTA)",
     "print_alt": "ฉลาก Monsmecta สำหรับพิมพ์"
   },
   "chat": {
@@ -232,7 +210,8 @@
     "faq2": "ปริมาณการสั่งซื้อขั้นต่ำ (MOQ) และราคาคือเท่าไร?",
     "faq3": "การชำระเงินและการจัดส่งทำงานอย่างไร?",
     "openLabel": "เปิดแชทบอทปรึกษา AI ของ Monsmecta",
-    "closeLabel": "ปิดแชทบอท"
+    "closeLabel": "ปิดแชทบอท",
+    "langNotice": "สอบถามเป็นภาษาไทย ระบบจะตอบกลับเป็นภาษาไทยโดยอัตโนมัติ"
   },
   "stickyCta": {
     "title": "MONSMECTA โซลูชันสำหรับสัตวแพทย์",
@@ -255,22 +234,12 @@
     "submitBtn": "ขอรับชุดตัวอย่างฟรี",
     "successTitle": "ส่งคำขอเรียบร้อยแล้ว!",
     "successDesc": "ทีมที่ปรึกษาสัตวแพทย์ของเราจะจัดส่งชุดตัวอย่างและรายงานการทดลองทางคลินิกไปยังที่อยู่ของคุณโดยเร็ว",
-    "confirmBtn": "ตกลง",
-    "submitting": "처리 중...",
-    "error": "신청 처리 중 서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-    "networkError": "신청이 정상 접수되지 않았습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.",
-    "recentSubmit": "방금 신청이 완료되었습니다. 중복 신청을 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 신청한 기록이 있어 중복 신청은 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 신청이 완료되었습니다!",
-    "alreadyDesc": "사용하신 브라우저에 신청 기록이 저장되어 있습니다. 담당 수의사 자문위원이 입력하신 주소로 곧 연락드릴 예정입니다.",
-    "resubmit": "다른 병원 정보로 다시 신청하기"
+    "confirmBtn": "ตกลง"
   },
   "legal": {
     "privacyTitle": "นโยบายความเป็นส่วนตัว",
     "privacyBody": "Monsmecta ให้ความสำคัญอย่างยิ่งต่อการคุ้มครองข้อมูลส่วนบุคคลของท่าน ข้อมูลที่รวบรวม (ชื่อสัตวแพทย์, ชื่อโรงพยาบาลสัตว์, เบอร์โทรศัพท์, ที่อยู่) จะถูกใช้เพื่อวัตถุประสงค์ในการจัดส่งตัวอย่างและการประมวลผลคำสั่งซื้อเท่านั้น",
     "termsTitle": "ข้อตกลงและเงื่อนไขการให้บริการ",
-    "termsBody": "เงื่อนไขนี้กำหนดสิทธิและหน้าที่สำหรับการใช้บริการและผลิตภัณฑ์ Monsmecta การสั่งซื้อตัวอย่างและการซื้อสิทธิ์การ 처방 ให้บริการแก่ผู้ถือใบอนุญาตประกอบวิชาชีพสัตวแพทย์เท่านั้น",
     "businessTitle": "ข้อมูลทะเบียนพาณิชย์",
     "businessBody": "ชื่อบริษัท: S&J Animal Hospital | ตัวแทน: Hong Soon-il (S&J Animal Hospital) | เลขทะเบียน: 792-66-00615 | ที่อยู่: เกาหลีใต้"
   },
@@ -278,20 +247,11 @@
     "close": "ปิด"
   },
   "notice": {
-    "title": "동물병원 알림판 커스텀 출력",
-    "desc": "병원명, 주소, 연락처를 입력하시면 알림판 하단에 자동으로 적용됩니다.",
-    "printBtn": "A4 사이즈로 인쇄하기",
-    "printHelp": "인쇄 창이 뜨면 '머리글 및 바닥글' 옵션을 해제해주세요.",
-    "hospitalName": "동물병원명",
-    "hospitalAddress": "병원주소(선택)",
-    "hospitalTel": "병원전화번호(선택)",
-    "vetTel": "원장님전화번호(선택)",
     "hospitalNamePlaceholder": "เช่น S&J Animal Hospital",
     "hospitalAddressPlaceholder": "เช่น Gyeonggi-do, Yongin-si, Cheoin-gu …",
     "hospitalTelPlaceholder": "เช่น 031-321-6562",
     "vetTelPlaceholder": "เช่น 010-1234-5678",
-    "previewTitle": "ตัวอย่างกระดานประกาศ",
-    "stickyBtn": "알림판 만들기"
+    "previewTitle": "ตัวอย่างกระดานประกาศ"
   },
   "lineup": {
     "badge": "เปิดตัวอย่างเป็นทางการของไลน์ผลิตภัณฑ์ครบ 10 รายการ ช่วงต้นเดือนกันยายน",
@@ -299,7 +259,11 @@
     "subtitle": "โซลูชันให้ยาระดับพรีเมียมที่ปรับให้เหมาะกับอาการและสภาพของสัตว์เลี้ยงแต่ละตัว",
     "comingSoon": "เร็วๆ นี้",
     "comingSoonAlert": "ผลิตภัณฑ์นี้จะเปิดตัวเร็วๆ นี้",
-    "elabelBtn": "ดูฉลากอิเล็กทรอนิกส์"
+    "elabelBtn": "ดูฉลากอิเล็กทรอนิกส์",
+    "originalBadge": "สูตรดั้งเดิม",
+    "retailPriceLabel": "ราคาแนะนำ",
+    "currencyUnit": " วอน",
+    "comingSoonShort": "เร็วๆ นี้"
   },
   "a11y": {
     "toolbarLabel": "Accessibility Tools",
@@ -315,7 +279,9 @@
     "readAloudOn": "Read Aloud (TTS)",
     "readAloudOff": "Stop Reading",
     "ttsNotSupported": "Speech synthesis is not supported on this browser.",
-    "openMenu": "Open Accessibility Menu"
+    "openMenu": "Open Accessibility Menu",
+    "playing": "กำลังเล่น",
+    "reset": "รีเซ็ตการช่วยการเข้าถึง"
   },
   "clinicalCase": {
     "docuBadge": "🎬 2m 54s Full Documentary",
@@ -332,5 +298,18 @@
     "docuTranscriptBtn": "View Full Documentary Transcript",
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
+  },
+  "collab": {
+    "titleBrand": "โรงพยาบาลสัตว์ออนไลน์",
+    "titlePerson": "อาจารย์พัค",
+    "g2Desc": "MONSMECTA {{orig}} วอน / HEPAMAX {{hepa}} วอน / RENAL {{renal}} วอน",
+    "promoApplyBtn": "ใช้โค้ด"
+  },
+  "community": {
+    "filterAll": "ทั้งหมด",
+    "filterDog": "🐶 สุนัข",
+    "filterCat": "🐱 แมว",
+    "filterExotic": "🦎 สัตว์พิเศษ",
+    "helpfulBtn": "มีประโยชน์"
   }
 }

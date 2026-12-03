@@ -108,7 +108,7 @@ const A11yToolbar = () => {
       fr: 'fr-FR', de: 'de-DE', th: 'th-TH', vi: 'vi-VN', ru: 'ru-RU',
       pt: 'pt-BR', ar: 'ar-SA', id: 'id-ID', ms: 'ms-MY', tr: 'tr-TR'
     };
-    utterance.lang = bcp47Map[i18n.language] || 'ko-KR';
+    utterance.lang = bcp47Map[(i18n.language || 'ko').split('-')[0]] || 'ko-KR';
     utterance.rate = 0.95;
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
@@ -162,7 +162,7 @@ const A11yToolbar = () => {
       window.speechSynthesis.cancel();
     }
     setIsSpeaking(false);
-    setAnnouncement('접근성 설정이 기본값으로 초기화되었습니다.');
+    setAnnouncement(t('a11y.resetDone', '접근성 설정이 기본값으로 초기화되었습니다.'));
   };
 
   return (
@@ -185,7 +185,7 @@ const A11yToolbar = () => {
             </span>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xs font-bold min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+              className="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xs font-bold min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
               aria-label={t('common.close', '닫기')}
             >
               ✕
@@ -197,7 +197,7 @@ const A11yToolbar = () => {
             onClick={() => {
               const next = !highContrast;
               setHighContrast(next);
-              setAnnouncement(next ? '고대비 모드가 켜졌습니다.' : '고대비 모드가 꺼졌습니다.');
+              setAnnouncement(next ? t('a11y.contrastOnAnnounce', '고대비 모드가 켜졌습니다.') : t('a11y.contrastOffAnnounce', '고대비 모드가 꺼졌습니다.'));
             }}
             className={`min-h-[44px] px-3 py-2 text-xs font-bold rounded-xl text-start transition-all flex items-center justify-between cursor-pointer ${
               highContrast
@@ -215,7 +215,7 @@ const A11yToolbar = () => {
             onClick={() => {
               const next = !largeText;
               setLargeText(next);
-              setAnnouncement(next ? '큰 글씨 확대가 켜졌습니다.' : '글씨 크기가 복구되었습니다.');
+              setAnnouncement(next ? t('a11y.largeTextOnAnnounce', '큰 글씨 확대가 켜졌습니다.') : t('a11y.largeTextOffAnnounce', '글씨 크기가 복구되었습니다.'));
             }}
             className={`min-h-[44px] px-3 py-2 text-xs font-bold rounded-xl text-start transition-all flex items-center justify-between cursor-pointer ${
               largeText
@@ -233,7 +233,7 @@ const A11yToolbar = () => {
             onClick={() => {
               const next = !reduceMotion;
               setReduceMotion(next);
-              setAnnouncement(next ? '움직임 줄이기 모드가 켜졌습니다.' : '움직임 효과가 켜졌습니다.');
+              setAnnouncement(next ? t('a11y.reduceMotionOnAnnounce', '움직임 줄이기 모드가 켜졌습니다.') : t('a11y.reduceMotionOffAnnounce', '움직임 효과가 켜졌습니다.'));
             }}
             className={`min-h-[44px] px-3 py-2 text-xs font-bold rounded-xl text-start transition-all flex items-center justify-between cursor-pointer ${
               reduceMotion
@@ -251,7 +251,7 @@ const A11yToolbar = () => {
             onClick={() => {
               const next = !readableFont;
               setReadableFont(next);
-              setAnnouncement(next ? '가독성 줄간격 확대가 켜졌습니다.' : '기본 줄간격으로 복구되었습니다.');
+              setAnnouncement(next ? t('a11y.readableFontOnAnnounce', '가독성 줄간격 확대가 켜졌습니다.') : t('a11y.readableFontOffAnnounce', '기본 줄간격으로 복구되었습니다.'));
             }}
             className={`min-h-[44px] px-3 py-2 text-xs font-bold rounded-xl text-start transition-all flex items-center justify-between cursor-pointer ${
               readableFont
@@ -278,7 +278,7 @@ const A11yToolbar = () => {
               <span aria-hidden="true">{isSpeaking ? '🔊' : '🔈'}</span>
               <span>{isSpeaking ? t('a11y.readAloudOff', '음성 읽기 멈춤') : t('a11y.readAloudOn', '본문 음성 읽기')}</span>
             </span>
-            <span className="text-[11px] px-1.5 py-0.5 rounded bg-black/20">{isSpeaking ? '재생중' : 'OFF'}</span>
+            <span className="text-[11px] px-1.5 py-0.5 rounded bg-black/20">{isSpeaking ? t('a11y.playing', '재생중') : 'OFF'}</span>
           </button>
 
           {(highContrast || largeText || reduceMotion || readableFont || isSpeaking) && (
