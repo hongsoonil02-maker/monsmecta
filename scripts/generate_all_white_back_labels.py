@@ -98,7 +98,7 @@ for fpath in print_files:
     # 사용한 원료의 명칭
     content = content.replace('text-[18px] text-gray-300 leading-relaxed font-medium', 'text-[18px] text-slate-700 leading-relaxed font-medium')
 
-    # 대상축종
+    # 대상동물
     content = content.replace('<div class="text-[20px] font-bold text-white">반려견 · 반려묘</div>', '<div class="text-[20px] font-bold text-slate-900">반려견 · 반려묘</div>')
 
     # 용법 및 용량

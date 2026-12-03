@@ -317,7 +317,7 @@ template = """<!DOCTYPE html>
                             </div>
                             
                             <div>
-                                <div class="text-[18px] text-[{neon}] font-bold mb-2">대상축종</div>
+                                <div class="text-[18px] text-[{neon}] font-bold mb-2">대상동물</div>
                                 <div class="text-[20px] font-bold text-white">반려견 · 반려묘</div>
                             </div>
                             

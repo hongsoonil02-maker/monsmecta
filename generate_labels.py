@@ -812,7 +812,7 @@ def get_html(product_key, data):
                     <!-- Target Species & Effect -->
                     <div class="sec-row" style="justify-content:space-between;">
                         <div style="display:flex; align-items:baseline;">
-                            <span class="sec-label">대상축종:</span>
+                            <span class="sec-label">대상동물:</span>
                             <span class="sec-val sec-val-highlight">{data['target_species']}</span>
                         </div>
                         <div style="display:flex; align-items:baseline;">

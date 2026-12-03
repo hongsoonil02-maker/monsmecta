@@ -36,7 +36,7 @@ const replacements = [
     ['장 관련 질병\\(파보, 로타, 코로나 등\\)에 대한 저항력 향상에 도움', 'Helps improve resistance to intestinal diseases (Parvo, Rota, Corona, etc.)'],
     ['면역 기능 및 건강 상태 유지에 도움', 'Helps maintain immune function and overall health'],
     ['장 기능 개선 및 정장 작용에 도움', 'Helps improve bowel function and intestinal health'],
-    ['대상축종', 'Target Animals'],
+    ['대상동물', 'Target Animals'],
     ['송아지 , 갓난 돼지, 새끼 염소, 새끼 양, 망아지, 강아지, 고양이, 모든 동물\\(조류,파충류,어류,등등\\)', 'Calves, Piglets, Kids (Goats), Lambs, Foals, Dogs, Cats, All Animals (Birds, Reptiles, Fish, etc.)'],
     ['용법 및 용량', 'Dosage & Administration'],
     ['1일 투당 2~4ml, 5~7일간 경구 급여', 'Orally administer 2~4ml per head daily for 5~7 days'],

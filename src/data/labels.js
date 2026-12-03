@@ -5,7 +5,7 @@ export const LABEL_DATA = {
     desc: "연변 시 장 기능 개선 및 정장 작용에 뛰어난",
     feed1: "1일 두당 2~4ml",
     feed2: "5~7일간 경구 급여",
-    feed3: "개, 고양이, 전축종",
+    feed3: "개, 고양이, 반려동물",
     ingredients_title: "성분(5가지 복합체)",
     ingredients: [
       { title: "1) 항균·항바이러스 작용", desc: "- 1-deoxynojirimycin (DNJ) 천연성분 함유", note: "• 특허균주 Bacillus subtilis MORI 균주\n• Patent No. 201180042602.8\n• U.S. Trademark App. No. 50/041,096" },

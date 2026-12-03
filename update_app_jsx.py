@@ -66,7 +66,7 @@ replacements = {
     "연변 시 장 기능 개선 및 정장 작용": "{t('label.desc')}",
     "✅ 1일 두당 2~4ml 급여": "{t('label.feed1')}",
     "✅ 5~7일간 경구 급여": "{t('label.feed2')}",
-    "✅ 개, 고양이 전축종 적용": "{t('label.feed3')}",
+    "✅ 개, 고양이 반려동물 적용": "{t('label.feed3')}",
     "핵심 5가지 복합체 성분": "{t('label.ingredients_title')}",
     "1) 고초균 (Bacillus subtilis):": "{t('label.ing1_title')}",
     "항균·항바이러스 작용": "{t('label.ing1_desc')}",

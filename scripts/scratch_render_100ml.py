@@ -955,7 +955,7 @@ def render_100ml_label_html(p):
                                 </div>
                             </div>
                             <div class="info-row">
-                                <span class="sec-lbl">대상축종 :</span>
+                                <span class="sec-lbl">대상동물 :</span>
                                 <span class="sec-val" style="color:{neon}; font-weight:800;">{p["target"]}</span>
                             </div>
                             <div class="info-row" style="align-items:flex-start;">
@@ -1103,7 +1103,7 @@ def render_100ml_label_html(p):
                                 </div>
                             </div>
                             <div class="info-row">
-                                <span class="sec-lbl">대상축종 :</span>
+                                <span class="sec-lbl">대상동물 :</span>
                                 <span class="sec-val" style="color:#0f172a; font-weight:800;">{p["target"]}</span>
                             </div>
                             <div class="info-row" style="align-items:flex-start;">

@@ -953,7 +953,7 @@ html_content = f'''<!DOCTYPE html>
 
                             <div class="sec-row" style="justify-content:space-between;">
                                 <div style="display:flex; align-items:baseline;">
-                                    <span class="sec-label">대상축종:</span>
+                                    <span class="sec-label">대상동물:</span>
                                     <span class="sec-val sec-val-highlight">반려견 · 반려묘</span>
                                 </div>
                                 <div style="display:flex; align-items:baseline;">
@@ -1143,7 +1143,7 @@ html_content = f'''<!DOCTYPE html>
 
                             <div class="sec-row" style="justify-content:space-between;">
                                 <div style="display:flex; align-items:baseline;">
-                                    <span class="sec-label">대상축종:</span>
+                                    <span class="sec-label">대상동물:</span>
                                     <span class="sec-val sec-val-highlight">반려견 · 반려묘</span>
                                 </div>
                                 <div style="display:flex; align-items:baseline;">

@@ -1,5 +1,5 @@
 {
-  "heroBadge": "동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) & 가축 전 축종 장 점막 보호",
+  "heroBadge": "동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) 등 반려동물 장 점막 보호",
   "common": {
     "close": "닫기"
   },
@@ -292,7 +292,29 @@
     "openNewTab": "새 창에서 원본 보기 & Wi-Fi 출력",
     "price": "판매가(선택)",
     "pricePlaceholder": "예) 18,000",
-    "checkPreviewBtn": "알림판 미리보기 확인하기"
+    "checkPreviewBtn": "알림판 미리보기 확인하기",
+    "descV2": "오리지널·헤파맥스·레날 디톡스 3종과 3가지 인쇄 스타일을 선택하고, 병원명·로고·연락처를 넣어 바로 출력하세요.",
+    "selectProduct": "1. 제품 선택 (3종)",
+    "prodOriginal": "오리지널",
+    "prodOriginalSub": "장 건강",
+    "prodHepamax": "헤파맥스",
+    "prodHepamaxSub": "간 해독",
+    "prodRenal": "레날 디톡스",
+    "prodRenalSub": "신장·요독",
+    "selectStyle": "2. 인쇄 스타일 선택",
+    "styleLight": "클린 인쇄형",
+    "styleLightDesc": "잉크젯 밴딩 방지 추천",
+    "styleDark": "프리미엄 컬러",
+    "styleDarkDesc": "다크 라벨 · 레이저용",
+    "styleEmpathy": "보호자 공감형",
+    "styleEmpathyDesc": "실물 사진 · 증상 카드",
+    "hospitalLogo": "병원 로고 이미지 (선택)",
+    "uploadLogoBtn": "병원 로고 PNG/JPG 올리기 (없으면 상호 텍스트 표시)",
+    "removeLogo": "삭제",
+    "priceHint": "비우면 \"데스크 문의\"로 표시",
+    "printAll3Btn": "3종 한 번에 인쇄하기 (오리지널·헤파맥스·레날)",
+    "editInfo": "정보 수정",
+    "printNow": "바로 인쇄하기"
   },
   "label": {
     "header_eyebrow": "제품 상세 정보",
@@ -929,8 +951,8 @@
   "products": {
     "monsmecta": {
       "name": "몬스멕타 (오리지널)",
-      "desc": "동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽)부터 가축까지 전 축종 소화기 케어",
-      "heroBadge": "동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) & 가축 전 축종 장 점막 보호",
+      "desc": "동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) 등 반려동물 소화기 케어",
+      "heroBadge": "동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) 등 반려동물 장 점막 보호",
       "heroBadgeText": "장 건강",
       "valuesTitle": "에스앤제이의 3대 가치 약속",
       "formulaTitle": "독보적인 배합 비율",

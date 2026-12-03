@@ -346,7 +346,7 @@ const MonsmectaSNJLanding = () => {
           <LegalModal legalType={legalType} setLegalType={setLegalType} />
         )}
         {isNoticeModalOpen && (
-          <NoticeGeneratorModal isOpen={isNoticeModalOpen} onClose={() => setIsNoticeModalOpen(false)} />
+          <NoticeGeneratorModal isOpen={isNoticeModalOpen} onClose={() => setIsNoticeModalOpen(false)} activeProduct={activeProduct} />
         )}
         {isVetInquiryModalOpen && (
           <VetInquiryModal isOpen={isVetInquiryModalOpen} onClose={() => setIsVetInquiryModalOpen(false)} />
