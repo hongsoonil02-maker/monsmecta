@@ -67,27 +67,28 @@ const getInitialLanguage = () => {
     return 'ko';
 };
 
-const syncDocumentLanguage = (language) => {
+const syncDocumentLanguage = (rawLanguage) => {
     if (typeof document === 'undefined') return;
-    document.documentElement.lang = language || 'ko';
+    const language = (rawLanguage || 'ko').split('-')[0];
+    document.documentElement.lang = language;
     // RTL support for Arabic
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
 };
 
 const initialLang = getInitialLanguage();
 
-// 언어 변경 시 아직 로드되지 않은 번역을 온디맨드로 가져온다.
-i18n.on('languageChanged', (lng) => {
+// 언어 변경 시 아직 로드되지 않은 번역을 온디맨드로 가져오고 즉시 React 리렌더를 보장한다.
+i18n.on('languageChanged', (rawLng) => {
+    const lng = (rawLng || 'ko').split('-')[0];
     syncDocumentLanguage(lng);
     try {
         localStorage.setItem('monsmecta_user_lang', lng);
     } catch { /* ignore */ }
     if (!loadedLangs.has(lng) && localeLoaders[lng]) {
         loadLanguage(lng).then(() => {
-            // 로드 도중 사용자가 다른 언어로 다시 전환했을 수 있으므로,
-            // 현재 선택이 여전히 이 언어일 때만 리렌더를 유도한다.
-            if (i18n.language === lng) {
-                i18n.changeLanguage(lng);
+            i18n.emit('loaded', { [lng]: true });
+            if ((i18n.language || '').split('-')[0] === lng) {
+                i18n.emit('languageChanged', lng);
             }
         });
     }
@@ -96,9 +97,9 @@ i18n.on('languageChanged', (lng) => {
 // 초기 언어와 fallback(ko) 번들을 로드한 뒤 i18next를 초기화한다.
 // main.jsx 에서 이 Promise를 await 하여 초기 렌더 시 번역이 준비되도록 한다.
 export const i18nReady = (async () => {
-    // 초기 언어 + fallback(ko)의 번들 데이터를 먼저 확보한다.
+    // 초기 언어 + fallback(ko, en)의 번들 데이터를 먼저 확보한다.
     const initialResources = {};
-    const langsToPreload = initialLang === 'ko' ? ['ko'] : ['ko', initialLang];
+    const langsToPreload = Array.from(new Set(['ko', 'en', initialLang]));
     await Promise.all(
         langsToPreload.map(async (lang) => {
             try {
@@ -117,10 +118,19 @@ export const i18nReady = (async () => {
         .init({
             resources: initialResources,
             lng: initialLang,
-            fallbackLng: 'ko',
+            fallbackLng: {
+                ko: ['ko'],
+                default: ['en', 'ko'],
+            },
             supportedLngs: SUPPORTED_LANGS,
+            nonExplicitSupportedLngs: true,
+            load: 'languageOnly',
             interpolation: { escapeValue: false },
             returnNull: false,
+            react: {
+                bindI18n: 'languageChanged loaded',
+                bindI18nStore: 'added',
+            },
             detection: {
                 order: ['querystring', 'localStorage'],
                 lookupQuerystring: 'lang',

@@ -190,9 +190,9 @@ const NoticeGeneratorModal = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={() => setActiveTab('preview')}
-              className="lg:hidden w-full mb-3 py-2.5 bg-emerald-50 text-[#00513b] border border-emerald-300 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-emerald-100 transition-colors"
+              className="lg:hidden w-full mb-3 min-h-[42px] py-2.5 bg-emerald-50 text-[#00513b] border border-emerald-300 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-emerald-100 transition-colors"
             >
-              <span>👁️</span> 알림판 미리보기 확인하기
+              <span aria-hidden="true">👁️</span> {t('notice.checkPreviewBtn', '알림판 미리보기 확인하기')}
             </button>
 
             {/* Print Buttons */}

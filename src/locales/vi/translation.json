@@ -5,16 +5,21 @@
     "clinical": "Dữ liệu lâm sàng",
     "values": "3 Giá trị cốt lõi",
     "order": "Đặt hàng nhanh",
-    "noticeBtn": "알림판 만들기",
-    "skipToContent": "본문 바로가기",
     "lang": "Chọn ngôn ngữ",
-    "menuToggle": "Mở/đóng menu di động"
+    "menuToggle": "Mở/đóng menu di động",
+    "mainNav": "Điều hướng chính",
+    "community": "Cộng đồng & Đánh giá",
+    "vetInquiryBtn": "Liên hệ Phòng khám",
+    "productSelectAria": "Chọn sản phẩm",
+    "noticeBtn": "Tạo bảng thông báo",
+    "skipToContent": "Chuyển đến nội dung chính"
   },
   "hero": {
     "title": "Monsmecta Đơn Thuốc Độc Quyền Dành Cho Bác Sĩ Thú Y",
     "subtitle": "Nôn mửa, đau bụng, tiêu chảy, khó tiêu, chán ăn—Chăm sóc tiêu hóa cho mọi loài động vật! Nano montmorillonite độ tinh khiết cao kê đơn an toàn cho chó, mèo, chim, động vật có vú nhỏ và bò sát.",
     "orderBtn": "Tạo Mẫu Đơn Đặt Hàng Dành Cho Giám Đốc",
-    "specBtn": "📋 Xem Thông Số Kỹ Thuật / Nhãn"
+    "specBtn": "📋 Xem Thông Số Kỹ Thuật / Nhãn",
+    "sampleBtn": "📦 Mẫu thử miễn phí"
   },
   "values": {
     "title": "3 lời hứa cốt lõi của MONSMECTA",
@@ -30,15 +35,9 @@
     "title": "Dữ Liệu Xác Nhận Học Thuật & Thử Nghiệm Lâm Sàng",
     "card1_title": "Sự Khác Biệt Của Công Nghệ Siêu Mịn",
     "card1_desc": "Công nghệ siêu mịn của Monsmecta vượt trội so với các nguyên liệu chống tiêu chảy thông thường.",
-    "table1_col1": "지표",
-    "table1_col2": "몬스멕타 고순도 초미세 나노 몬모릴로나이트",
-    "table1_col3": "약품등급 몬모릴로나이트",
-    "table1_col4": "일반 몬모릴로나이트",
-    "table1_row1_label": "표면적 m²/g",
     "table1_row1_val1": "≥800",
     "table1_row1_val2": "71 *",
     "table1_row1_val3": "≥100",
-    "table1_row2_label": "입자도 (um) D90",
     "table1_row2_val1": "≤6.5",
     "table1_row2_val2": "≥200",
     "table1_row2_val3": "≥325",
@@ -108,33 +107,16 @@
     "won": "KRW",
     "bank_info": "Chuyển khoản ngân hàng: Ngân hàng Kakao 3333-37-2664149 (Chủ tài khoản: Soon-il Hong (S&J Animal Hospital))",
     "deposit_account_value": "3333-37-2664149",
-    "submitting": "주문 접수 중...",
-    "success_title": "주문이 접수되었습니다!",
-    "success_desc": "주문이 정상적으로 접수되었습니다. 아래 계좌로 입금해 주시면 신속히 배송해 드리겠습니다.",
-    "deposit_bank_label": "입금 은행",
-    "deposit_bank_value": "카카오뱅크",
-    "deposit_account_label": "입금 계좌",
-    "deposit_holder_label": "예금주",
     "deposit_holder_value": "Soon-il Hong (S&J Animal Hospital)",
-    "deposit_amount_label": "입금 금액",
-    "success_notice_prefix": "입금 확인 후 ",
-    "success_notice_highlight": "발주가 확정",
-    "success_notice_suffix": "됩니다.",
-    "success_notice_help": "계좌번호가 변경되었습니다. 착오 없으시기 바랍니다.",
     "validationRequired": "Vui lòng nhập đầy đủ thông tin bắt buộc.",
     "validationBizNumber": "Vui lòng nhập mã số đăng ký kinh doanh hợp lệ (10 chữ số).",
     "errorServer": "Đã xảy ra lỗi máy chủ khi xử lý đơn hàng của bạn. Vui lòng thử lại sau.",
     "errorNetwork": "Đơn hàng của bạn chưa được gửi thành công. Vui lòng kiểm tra mạng và thử lại.",
-    "recentSubmit": "방금 발주가 접수되었습니다. 중복 발주를 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 접수된 발주입니다. 중복 발주는 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 발주가 접수된 브라우저입니다.",
-    "alreadyDesc": "브라우저에 발주 기록이 저장되어 있습니다. 새 발주가 필요하면 아래 '다시 발주하기'를 눌러 주세요.",
-    "resubmit": "다시 발주하기",
     "addProduct": "Thêm",
     "emptyProducts": "Chọn sản phẩm ở trên rồi nhấn “Thêm”.",
     "minOrderNotice": "* Số lượng đặt hàng tối thiểu: {{min}} chai",
-    "validationMinQuantity": "Số lượng đặt hàng tối thiểu là {{min}} chai."
+    "validationMinQuantity": "Số lượng đặt hàng tối thiểu là {{min}} chai.",
+    "quickBtn": "Đặt nhanh"
   },
   "infographics": {
     "title": "Kịch bản tư vấn và dữ liệu học thuật chi tiết",
@@ -185,7 +167,6 @@
     "ing5_title": "5) Montmorillonite:",
     "ing5_desc": "Cải thiện tình trạng tiêu chảy và phân mềm, loại bỏ độc tố, cải thiện môi trường đường ruột",
     "reg_no_title": "Số đăng ký thành phần thức ăn",
-    "reg_no": "제XX9UY0145호",
     "type_title": "Loại và tên / Dạng / Mục đích thức ăn",
     "type_val": "Thức ăn bổ sung / Tác nhân vi sinh vật / Bacillus subtilis | Chất lỏng | Dành cho vật nuôi",
     "amount_title": "Thành phần đã đăng ký Số lượng",
@@ -216,9 +197,6 @@
     "print_title": "🖨️ Nhãn có thể in (Độ phân giải cao)",
     "seller_tel": "031-321-6562",
     "maker_tel": "031-458-1240",
-    "header_eyebrow": "제품 상세 정보",
-    "header_title": "몬스멕타 상세 스펙 및 라벨 정보",
-    "product_name": "몬스멕타(MONSMECTA)",
     "print_alt": "Nhãn Monsmecta để in"
   },
   "chat": {
@@ -232,7 +210,8 @@
     "faq2": "Số lượng đặt hàng tối thiểu (MOQ) và giá là bao nhiêu?",
     "faq3": "Thanh toán và vận chuyển diễn ra như thế nào?",
     "openLabel": "Mở chatbot tư vấn AI Monsmecta",
-    "closeLabel": "Đóng chatbot"
+    "closeLabel": "Đóng chatbot",
+    "langNotice": "Đặt câu hỏi bằng tiếng Việt để được trả lời tự động."
   },
   "stickyCta": {
     "title": "Giải Pháp Kê Đơn Bác Sĩ Thú Y MONSMECTA",
@@ -253,45 +232,11 @@
     "close": "Đóng"
   },
   "notice": {
-    "title": "동물병원 알림판 커스텀 출력",
-    "desc": "병원명, 주소, 연락처를 입력하시면 알림판 하단에 자동으로 적용됩니다.",
-    "printBtn": "A4 사이즈로 인쇄하기",
-    "printHelp": "인쇄 창이 뜨면 '머리글 및 바닥글' 옵션을 해제해주세요.",
-    "hospitalName": "동물병원명",
-    "hospitalAddress": "병원주소(선택)",
-    "hospitalTel": "병원전화번호(선택)",
-    "vetTel": "원장님전화번호(선택)",
     "hospitalNamePlaceholder": "ví dụ: Bệnh viện Thú y S&J",
     "hospitalAddressPlaceholder": "ví dụ: Gyeonggi-do, Yongin-si, Cheoin-gu …",
     "hospitalTelPlaceholder": "ví dụ: 031-321-6562",
     "vetTelPlaceholder": "ví dụ: 010-1234-5678",
-    "previewTitle": "Xem trước bảng thông báo",
-    "stickyBtn": "알림판 만들기"
-  },
-  "sampleModal": {
-    "title": "수의사 원장님 전용 샘플 & 처방권 문의",
-    "sub": "동물병원 독점 처방용 몬스멕타(MONSMECTA) 샘플 키트를 보내드립니다.",
-    "hospitalName": "동물병원명 *",
-    "vetName": "원장님 성함 *",
-    "phone": "연락처 *",
-    "address": "샘플 배송 주소 *",
-    "category": "신청 구분",
-    "type1": "무료 샘플 신청 (100g 2개)",
-    "type2": "지역 독점 공급권 및 단가 문의",
-    "type3": "임상 연구 데이터 요청",
-    "submitting": "처리 중...",
-    "submitBtn": "샘플 키트 무료 신청하기",
-    "successTitle": "신청이 완료되었습니다!",
-    "successDesc": "담당 수의사 자문위원이 입력해주신 주소로 몬스멕타 샘플 및 임상 시험 리포트를 신속히 배송해 드리겠습니다.",
-    "confirmBtn": "확인",
-    "error": "신청 처리 중 서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-    "networkError": "신청이 정상 접수되지 않았습니다. 네트워크 상태를 확인한 뒤 다시 시도해 주세요.",
-    "recentSubmit": "방금 신청이 완료되었습니다. 중복 신청을 방지하기 위해 잠시 후 다시 시도해 주세요.",
-    "duplicateError": "이미 신청한 기록이 있어 중복 신청은 접수되지 않습니다.",
-    "timeoutError": "서버 응답이 지연되고 있습니다. 잠시 후 다시 시도해 주세요.",
-    "alreadyTitle": "이미 신청이 완료되었습니다!",
-    "alreadyDesc": "사용하신 브라우저에 신청 기록이 저장되어 있습니다. 담당 수의사 자문위원이 입력하신 주소로 곧 연락드릴 예정입니다.",
-    "resubmit": "다른 병원 정보로 다시 신청하기"
+    "previewTitle": "Xem trước bảng thông báo"
   },
   "lineup": {
     "badge": "Ra mắt chính thức danh mục 10 sản phẩm vào đầu tháng 9",
@@ -299,7 +244,11 @@
     "subtitle": "Giải pháp kê đơn cao cấp phù hợp với triệu chứng và tình trạng của thú cưng",
     "comingSoon": "Sắp ra mắt",
     "comingSoonAlert": "Sản phẩm này sắp ra mắt.",
-    "elabelBtn": "Xem nhãn điện tử"
+    "elabelBtn": "Xem nhãn điện tử",
+    "originalBadge": "Bản Gốc Chủ Lực",
+    "retailPriceLabel": "Giá bán lẻ đề xuất",
+    "currencyUnit": " KRW",
+    "comingSoonShort": "Sắp ra mắt"
   },
   "a11y": {
     "toolbarLabel": "Accessibility Tools",
@@ -315,7 +264,9 @@
     "readAloudOn": "Read Aloud (TTS)",
     "readAloudOff": "Stop Reading",
     "ttsNotSupported": "Speech synthesis is not supported on this browser.",
-    "openMenu": "Open Accessibility Menu"
+    "openMenu": "Open Accessibility Menu",
+    "playing": "Đang phát",
+    "reset": "Đặt lại trợ năng"
   },
   "clinicalCase": {
     "docuBadge": "🎬 2m 54s Full Documentary",
@@ -332,5 +283,18 @@
     "docuTranscriptBtn": "View Full Documentary Transcript",
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
+  },
+  "collab": {
+    "titleBrand": "Bệnh viện Thú y Trực tuyến",
+    "titlePerson": "Park Seonsaeng",
+    "g2Desc": "MONSMECTA {{orig}} KRW / HEPAMAX {{hepa}} KRW / RENAL {{renal}} KRW",
+    "promoApplyBtn": "Áp dụng"
+  },
+  "community": {
+    "filterAll": "Tất cả",
+    "filterDog": "🐶 Chó",
+    "filterCat": "🐱 Mèo",
+    "filterExotic": "🦎 Thú ngoại lai",
+    "helpfulBtn": "Hữu ích"
   }
 }

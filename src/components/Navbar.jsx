@@ -52,8 +52,8 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
             {t('nav.caseStudy', '임상 다큐')}
           </a>
           <a href="#community" className="text-sm font-bold text-teal-800 hover:text-[#00513b] transition-colors flex items-center gap-1">
-            <span>💬</span>
-            <span>커뮤니티 & 후기</span>
+            <span aria-hidden="true">💬</span>
+            <span>{t('nav.community', '커뮤니티 & 후기')}</span>
           </a>
           <a href="#values" className="text-sm font-semibold text-slate-600 hover:text-[#00513b] transition-colors">{t('nav.values')}</a>
         </div>
@@ -65,12 +65,12 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
             <select
               value={activeProduct}
               onChange={(e) => setActiveProduct(e.target.value)}
-              aria-label="제품 선택"
+              aria-label={t('nav.productSelectAria', '제품 선택')}
               className="bg-emerald-50 border border-emerald-300/80 text-[#00513b] text-[11px] sm:text-xs font-bold rounded-full h-10 sm:h-auto px-2 sm:px-3 py-1 sm:py-1.5 focus:outline-none focus:ring-2 focus:ring-[#00513b] cursor-pointer hover:bg-emerald-100 transition-colors shadow-xs max-w-[96px] xs:max-w-[116px] sm:max-w-[190px] truncate"
             >
               {Object.values(PRODUCTS).map(p => (
                 <option key={p.id} value={p.id}>
-                  {p.icon} {getProductDisplayName(p, isKoreanLang)}
+                  {p.icon} {t(`products.${p.id}.name`, { defaultValue: getProductDisplayName(p, isKoreanLang) })}
                 </option>
               ))}
             </select>
@@ -79,7 +79,7 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
           {/* Language Selector - Desktop */}
           <div className="hidden md:flex items-center shrink-0">
             <select
-              value={i18n.language || 'ko'}
+              value={(i18n.language || 'ko').split('-')[0]}
               onChange={(e) => i18n.changeLanguage(e.target.value)}
               aria-label={t('nav.lang')}
               className="bg-slate-100 border border-slate-300 text-[#00513b] text-xs font-bold rounded-full px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#00513b] cursor-pointer hover:bg-slate-200 transition-colors"
@@ -95,7 +95,7 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
           {/* Language Selector - Mobile */}
           <div className="flex md:hidden items-center shrink-0">
             <select
-              value={i18n.language || 'ko'}
+              value={(i18n.language || 'ko').split('-')[0]}
               onChange={(e) => i18n.changeLanguage(e.target.value)}
               aria-label={t('nav.lang')}
               className="bg-slate-100 border border-slate-300 text-[#00513b] text-xs font-bold rounded-full h-10 px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-[#00513b] cursor-pointer shadow-xs active:bg-slate-200"
@@ -113,8 +113,8 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
             onClick={onOpenVetInquiryModal} 
             className="hidden md:inline-flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-300 px-3.5 py-2 rounded-full text-xs font-black shadow-xs hover:bg-amber-100 transition-all duration-200 cursor-pointer"
           >
-            <span>🏥</span>
-            <span>병원 입점 문의</span>
+            <span aria-hidden="true">🏥</span>
+            <span>{t('nav.vetInquiryBtn', '병원 입점 문의')}</span>
           </button>
           <button onClick={onOpenNoticeModal} className="hidden md:inline-block bg-teal-50 text-[#00513b] border border-[#00513b] px-4 py-2.5 rounded-full text-sm font-bold shadow-sm hover:bg-teal-100 transition-all duration-200">
             {t('nav.noticeBtn')}
@@ -152,17 +152,17 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
               className="w-full py-2.5 px-3 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl text-xs font-black flex items-center justify-between shadow-xs"
             >
               <span className="flex items-center gap-1.5">
-                <span>🏥</span>
-                <span>동물병원 원장님 전용 1:1 입점 문의</span>
+                <span aria-hidden="true">🏥</span>
+                <span>{t('nav.mobileVetInquiry', '동물병원 원장님 전용 1:1 입점 문의')}</span>
               </span>
-              <span className="text-[10px] text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">유선 상담 ↗</span>
+              <span className="text-[10px] text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">{t('nav.phoneConsult', '유선 상담 ↗')}</span>
             </button>
           </div>
 
           {/* Quick Product Switcher in Mobile Drawer */}
           <div className="pb-3 border-b border-slate-100">
             <span className="text-[11px] font-bold text-slate-400 mb-2 block">
-              {t('nav.products')} 선택
+              {t('nav.productSelectAria', '제품 선택')}
             </span>
             <div className="grid grid-cols-2 gap-1.5">
               {Object.values(PRODUCTS).slice(0, 4).map(p => (
@@ -172,28 +172,28 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
                     setActiveProduct(p.id);
                     setIsMobileMenuOpen(false);
                   }}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold text-left flex items-center gap-1.5 transition-all ${
+                  className={`min-h-[40px] px-2.5 py-1.5 rounded-lg text-xs font-bold text-left flex items-center gap-1.5 transition-all ${
                     activeProduct === p.id
                       ? 'bg-[#00513b] text-white shadow-sm'
                       : 'bg-slate-50 text-slate-700 hover:bg-emerald-50'
                   }`}
                 >
-                  <span>{p.icon}</span>
-                  <span className="truncate">{getProductDisplayName(p, isKoreanLang)}</span>
+                  <span aria-hidden="true">{p.icon}</span>
+                  <span className="truncate">{t(`products.${p.id}.name`, { defaultValue: getProductDisplayName(p, isKoreanLang) })}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1 transition-colors">{t('nav.products')}</a>
-          <a href="#clinical" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1 transition-colors">{t('nav.clinical')}</a>
-          <a href="#clinical-case-study" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-bold text-emerald-700 hover:text-emerald-900 py-1 transition-colors flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1.5 transition-colors">{t('nav.products')}</a>
+          <a href="#clinical" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1.5 transition-colors">{t('nav.clinical')}</a>
+          <a href="#clinical-case-study" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-bold text-emerald-700 hover:text-emerald-900 py-1.5 transition-colors flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
             {t('nav.caseStudy', '임상 다큐 (55일령 발작 환축)')}
           </a>
-          <a href="#community" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-bold text-teal-800 hover:text-[#00513b] py-1 transition-colors flex items-center gap-2">
-            <span>💬</span>
-            <span>커뮤니티 & 후기 (박선생 Q&A)</span>
+          <a href="#community" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-bold text-teal-800 hover:text-[#00513b] py-1.5 transition-colors flex items-center gap-2">
+            <span aria-hidden="true">💬</span>
+            <span>{t('nav.communityMobile', '커뮤니티 & 후기 (박선생 Q&A)')}</span>
           </a>
           <a href="#values" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1 transition-colors">{t('nav.values')}</a>
           

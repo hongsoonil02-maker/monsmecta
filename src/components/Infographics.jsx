@@ -45,14 +45,17 @@ const Infographics = ({ iframeHeights }) => {
       </div>
 
       {/* 탭 네비게이션 */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4 mb-6">
+      <div role="tablist" aria-label={t('infographics.title')} className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4 mb-6">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`p-3.5 sm:p-4 rounded-2xl text-left border transition-all duration-200 cursor-pointer ${
+              className={`p-3.5 sm:p-4 rounded-2xl text-start border min-h-[48px] transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                 isActive
                   ? 'bg-emerald-50/90 border-emerald-600 shadow-md ring-2 ring-emerald-500/20'
                   : 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-600 hover:border-slate-300'

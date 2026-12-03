@@ -12,13 +12,21 @@
     "noticeBtn": "Make a Notice Board",
     "skipToContent": "Skip to main content",
     "lang": "Select language",
-    "menuToggle": "Toggle mobile menu"
+    "menuToggle": "Toggle mobile menu",
+    "mainNav": "Main navigation",
+    "community": "Community & Reviews",
+    "productSelectAria": "Select product",
+    "vetInquiryBtn": "Clinic Partnership",
+    "mobileVetInquiry": "1:1 Direct Partnership Inquiry for Clinics",
+    "phoneConsult": "Phone Consult ↗",
+    "communityMobile": "Community & Reviews (Dr. Park Q&A)"
   },
   "hero": {
     "title": "The Clinician's Answer, MONSMECTA",
     "subtitle": "A gastrointestinal solution that meets the rigorous standards of on-site veterinary care. Verified and prescribed by Dr. James Hong of S&J Animal Hospital.",
     "orderBtn": "Create an Exclusive Order Form",
-    "specBtn": "📋 View Specs / Label"
+    "specBtn": "📋 View Specs / Label",
+    "sampleBtn": "📦 Free Sample for Vets"
   },
   "values": {
     "title": "MONSMECTA's 3 Core Promises",
@@ -89,14 +97,76 @@
     "card4_quote2_author": "Dr. Sung-Dae Jung (Dongjin Animal Hospital)",
     "card4_quote3": "\"Beyond simple diarrhea treatment, its overwhelming palatability — even for patients with vomiting or abdominal pain — and instant pain relief make it essential as a first-line standby/prescription aid for the entire range of digestive issues.\"",
     "card4_quote3_author": "Dr. Dong-Jun Kim (Director of Sarang Animal Hospital)",
-    "card4_note": "Monsmecta's academic and advisory board consists of veterinary experts including alumni of Seoul National University College of Veterinary Medicine, rigorously validating clinical data and prescription standards."
+    "card4_note": "Monsmecta's academic and advisory board consists of veterinary experts including alumni of Seoul National University College of Veterinary Medicine, rigorously validating clinical data and prescription standards.",
+    "eyebrow": "Veterinarian Sample Distribution & Academic Data",
+    "productTabsAria": "Select product clinical data",
+    "tabHepamax": "MONSMECTA HEPAMAX (Liver 100ml)",
+    "sampleTag": "Prototype Sample",
+    "tabRenal": "MONSMECTA RENAL DETOX (Kidney 100ml)",
+    "tabOriginal": "MONSMECTA ORIGINAL (100ml GI Care)",
+    "scrollHint": "Scroll horizontally to compare all columns",
+    "hepamax": {
+      "c1Title": "Key Liver Health Benefits",
+      "c1Desc": "HEPAMAX is a premium veterinary prescription solution specialized in liver health improvement and disease resistance.",
+      "b1Title": "Support for Hepatobiliary Disorders",
+      "b1Desc": "Supports recovery and improvement in liver dysfunction such as hepatic lipidosis and cholangiohepatitis.",
+      "b2Title": "Detoxification & Hepatocyte Regeneration",
+      "b2Desc": "Mitigates hepatotoxicity from long-term medication and promotes rapid regeneration of damaged liver cells.",
+      "b3Title": "Vitality & Appetite Restoration",
+      "b3Desc": "Relieves anorexia caused by impaired liver function and strongly boosts overall vitality.",
+      "b4Title": "Enhanced Digestion & Nutrient Absorption",
+      "b4Desc": "Promotes normalized bile secretion to markedly improve fat digestion and essential nutrient absorption.",
+      "c2Title": "Core Ingredients & Pharmacology",
+      "c2Desc": "HEPAMAX's proprietary 5-ingredient formula delivers optimal clinical outcomes through powerful synergy.",
+      "i1Desc": "Supports relief of hepatobiliary stasis and toxin excretion by promoting choleretic bile flow.",
+      "i2Desc": "Essential for bile acid conjugation, stabilizing hepatocyte membranes with potent antioxidant protection.",
+      "i3Desc": "A classic lipotropic agent and biosynthetic precursor to glutathione, the liver's master detoxifier.",
+      "i4Desc": "An essential amino acid that supports hepatic protein synthesis and strengthens immune defense.",
+      "i5Desc": "A vital coenzyme depleted during liver injury and chronic GI disease, accelerating hepatocyte regeneration and energy metabolism.",
+      "commentTitle": "📌 S&J Animal Hospital Advisory Comment:",
+      "commentBody": "\"Formulated specifically to lower liver enzyme levels and restore vitality. Co-administration alongside standard therapy delivers noticeable improvements in energy.\""
+    },
+    "renal": {
+      "eyebrow1": "Gut-Kidney Axis Dual Detox Solution",
+      "c1Title": "Core Kidney & Uremic Detox Benefits",
+      "c1Desc": "RENAL DETOX is a veterinarian-exclusive renal support solution combining intestinal uremic-toxin degradation by ultra-high-dose Bifidobacterium longum (1.0 × 10¹¹ CFU/L) with physical adsorption and excretion via nano montmorillonite.",
+      "b1Title": "Direct Gut Uremic Degradation via 100B CFU B. longum",
+      "b1Tag": "Enteric Dialysis Effect",
+      "b1Desc": "Suppresses putrefactive fermentation in CKD patients and metabolically degrades urea and uremic precursors in the gut, cutting blood reabsorption at the source.",
+      "b2Title": "Potent Physical Adsorption of Uremic Toxins (IS, Urea)",
+      "b2Desc": "Nano-layered montmorillonite (>800 m²/g surface area) traps protein-bound indoxyl sulfate and urea in the lumen for rapid fecal excretion.",
+      "b3Title": "BUN/Creatinine Stabilization & Residual Nephron Protection",
+      "b3Desc": "Reduces systemic uremic load to protect remaining nephrons in CKD patients and support stable renal biomarkers.",
+      "b4Title": "Vitamin A, D3 & E Complex (Antioxidant & Metabolic Support)",
+      "b4Desc": "Protects renal/urinary mucosa (Vitamin A 400k IU), regulates calcium-phosphorus metabolism (D3 80k IU), and prevents lipid peroxidation (E 200 IU).",
+      "paperTitle": "💡 B. longum & Montmorillonite Gut-Kidney Axis Validation",
+      "eyebrow2": "Registered Label Composition (per 1L Formula)",
+      "c2Title": "Core Ingredients & 5-Way Synergy",
+      "c2Desc": "Strict label-compliant blend of ultra-high-concentration Bifidobacterium longum and nano montmorillonite.",
+      "i1Sub": "Ultra-high-dose Gut-Kidney Axis strain",
+      "i1Desc": "Restores intestinal tight junctions to block toxin leakage while enzymatically breaking down urea and indoxyl precursors to ease renal workload.",
+      "i2Badge": "Ultra-fine Nano Purified",
+      "i2Sub": "Specific surface area ≥ 800 m²/g",
+      "i2Desc": "Porous layered structure (>800 m²/g) electrostatically traps indoxyl sulfate and urea in the gut for safe fecal elimination.",
+      "i3Desc": "Promotes glomerular and urinary mucosal epithelial recovery and reinforces the mucosal immune barrier.",
+      "i4Desc": "Prevents active vitamin D deficiency common in renal decline and supports calcium-phosphorus balance.",
+      "i5Desc": "Antioxidant protection against lipid peroxidation in renal capillaries and cell membranes, helping slow fibrosis.",
+      "commentTitle": "📌 S&J Animal Hospital Advisory Clinical Comment:",
+      "commentBody": "\"Managing uremia is critical to longevity and quality of life in CKD patients. RENAL DETOX goes beyond simple binders by combining 100B CFU B. longum uremic breakdown with nano montmorillonite adsorption along the Gut-Kidney Axis.\""
+    }
   },
   "infographics": {
     "title": "Detailed Academic Data & Consultation Scenarios",
     "desc": "Detailed materials to support directors in making accurate prescriptions and consultations.",
     "iframe1": "Monsmecta detailed infographic",
     "iframe2": "Monsmecta strategy dashboard",
-    "iframe3": "Monsmecta consultation scenario"
+    "iframe3": "Monsmecta consultation scenario",
+    "tab1": "🔬 Main Technology Infographic",
+    "tab1_sub": "Mechanism of nano montmorillonite and patented process",
+    "tab2": "📊 Comparative Analytics Dashboard",
+    "tab2_sub": "Adsorption capacity & clearance metrics vs. conventional agents",
+    "tab3": "🩺 In-Clinic Prescription Scenarios",
+    "tab3_sub": "Step-by-step dosing guide for acute & chronic GI disorders"
   },
   "letter": {
     "message1": "Dear Director, Monsmecta goes beyond the one-time supply of a probiotic product;",
@@ -111,7 +181,16 @@
     "sub": "Field response call recording with Dr. Dong-Jun Kim (Sarang Animal Hospital)",
     "docName": "Dr. Dong-Jun Kim (Sarang Animal Hospital)",
     "docSub": "Monsmecta field response call recording",
-    "quote": "\"Beyond simple diarrhea treatment, its overwhelming palatability — even for patients with vomiting or abdominal pain — and instant pain relief make it essential as a first-line standby/prescription aid for the entire range of digestive issues.\""
+    "quote": "\"Beyond simple diarrhea treatment, its overwhelming palatability — even for patients with vomiting or abdominal pain — and instant pain relief make it essential as a first-line standby/prescription aid for the entire range of digestive issues.\"",
+    "caseLink": "📋 View 55-Day Puppy Handwritten Chart & Clips",
+    "pauseAria": "Pause audio interview",
+    "playAria": "Play audio interview",
+    "progressAria": "Audio playback progress",
+    "hideTranscript": "Hide Transcript",
+    "showTranscript": "📜 View Accessible Text Transcript",
+    "transcriptHeader": "[Call Recording Transcript - Dr. Dong-Jun Kim]",
+    "transcriptP1": "\"A puppy came into our clinic nearly exhausted from severe vomiting and watery diarrhea. Conventional anti-diarrheals were too hard to administer, but MONSMECTA's palatable syrup was readily accepted via syringe without resistance.\"",
+    "transcriptP2": "\"Within 1–2 hours after the first dose, abdominal distension and pain noticeably subsided, and by the next morning the puppy passed normal formed stool. Co-administered with fluid therapy, it is an essential first-line GI protectant for every clinician.\""
   },
   "order": {
     "title": "Quick Order Form for Animal Hospital Directors",
@@ -161,7 +240,37 @@
     "emptyProducts": "Select a product above and press 'Add' to build your order.",
     "minOrderNotice": "* Minimum order quantity: {{min}} bottles",
     "validationMinQuantity": "The minimum order quantity is {{min}} bottles.",
-    "comingSoonCannotOrder": "This product is coming soon (price TBD) and will be available after official launch."
+    "comingSoonCannotOrder": "This product is coming soon (price TBD) and will be available after official launch.",
+    "vet_name": "Director / Representative Name",
+    "vet_name_placeholder": "e.g., Dr. James Hong",
+    "biz_category": "Business Category",
+    "biz_category_placeholder": "e.g., Veterinary Services",
+    "biz_type": "Business Type",
+    "biz_type_placeholder": "e.g., Animal Hospital",
+    "email": "Invoice Email",
+    "email_placeholder": "e.g., tax@hospital.com",
+    "validationQuantity": "Please select at least 1 bottle to order.",
+    "mineralNotice": "100% Natural High-Purity Clay Mineral Formula (Non-Animal · Non-Steroidal · Zero Liver/Kidney Burden)",
+    "intl_info": "Clinic & Contact Information",
+    "intlNotice": "International veterinary sample requests and distributor orders are welcome. Please provide your clinic name, contact email, and country/shipping address.",
+    "intl_clinic_name": "Clinic or Organization Name",
+    "intl_vet_name": "Veterinarian / Contact Person",
+    "whatsapp": "Phone or WhatsApp",
+    "intl_address": "Country & Shipping Address",
+    "supplyPriceRule": "Hospital Supply Price: 1:1 Direct Phone Consultation",
+    "optgroupAvailable": "✅ Available for Immediate Order",
+    "optSupplyTag": "Supply Price: 1:1 Direct Consult",
+    "optgroupComingSoon": "⏳ Coming Soon (Price TBD)",
+    "comingSoonOptTag": "Coming Soon / Price TBD",
+    "supply_price_label": "Supply Price",
+    "supplyPriceInline": "1:1 Direct Phone Consultation (Custom clinic pricing applied upon submission)",
+    "totalPriceTbd": "Confirmed via 1:1 Phone Consultation",
+    "directConsultBadge": "Direct Vet Consult",
+    "directConsultNote": "* For clinic-specific pricing and tax invoices, please consult directly with the director of S&J Animal Hospital. (Tel: +82-31-321-6562)",
+    "submitConsultBtn": "Submit Order Inquiry (Confirm via Phone)",
+    "directConsultFooter": "* For clinic-specific pricing and tax invoices, please consult directly with the director of S&J Animal Hospital.",
+    "quickBtn": "Quick Order",
+    "moreBottlesNeeded": "Add {{count}} more bottle(s)"
   },
   "notice": {
     "title": "Custom Animal Hospital Notice Board Printing",
@@ -180,7 +289,10 @@
     "stickyBtn": "Make a Notice Board",
     "tabForm": "Input Details",
     "tabPreview": "Poster Preview",
-    "openNewTab": "Open in New Window & Wi-Fi Print"
+    "openNewTab": "Open in New Window & Wi-Fi Print",
+    "price": "Clinic Retail Price (Optional)",
+    "pricePlaceholder": "e.g., 18,000",
+    "checkPreviewBtn": "Check Notice Board Preview"
   },
   "label": {
     "header_eyebrow": "Product Details",
@@ -234,7 +346,10 @@
     "maker_tel": "031-458-1240",
     "print_btn": "🖨️ View Original Label for Printing",
     "print_title": "🖨️ Printable Label (High Resolution)",
-    "print_alt": "Printable Monsmecta label"
+    "print_alt": "Printable Monsmecta label",
+    "photoFront": "Front Photo",
+    "photoBack": "Back (Label Specs)",
+    "realPhotoBadge": "📸 Actual 100ml Prototype Photo"
   },
   "chat": {
     "title": "Monsmecta AI Specialist",
@@ -246,7 +361,10 @@
     "faq2": "What are the minimum order quantity (MOQ) and unit price?",
     "faq3": "How do payment and shipping work?",
     "openLabel": "Open Monsmecta AI consultation chatbot",
-    "closeLabel": "Close chatbot"
+    "closeLabel": "Close chatbot",
+    "send": "Send",
+    "langNotice": "Ask any question — responses are automatically answered in {{lang}}.",
+    "logAria": "Chatbot conversation log"
   },
   "stickyCta": {
     "title": "MONSMECTA Veterinary Prescription Solution",
@@ -269,7 +387,8 @@
     "info2": "Address: 98-8, Seonjang 1-ro, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do",
     "info3": "Contact: 031-321-6562 | Email: Soonilhong@naver.com",
     "bank": "Payment Account: Kakao Bank 3333-37-2664149 (Account Holder: Soon-il Hong (S&J Animal Hospital))",
-    "notice": "※ This site is a confidential document sent exclusively to veterinary directors nationwide."
+    "notice": "※ This site is a confidential document sent exclusively to veterinary directors nationwide.",
+    "copyright": "© 2026 S&J Animal Hospital. All rights reserved."
   },
   "sampleModal": {
     "title": "Sample & Prescription Rights Inquiry for Veterinary Directors",
@@ -294,7 +413,10 @@
     "timeoutError": "The server is taking too long to respond. Please try again later.",
     "alreadyTitle": "Your request has already been submitted!",
     "alreadyDesc": "A request record is saved in this browser. Our veterinary advisory committee will contact you shortly at the address you provided.",
-    "resubmit": "Submit again with different details"
+    "resubmit": "Submit again with different details",
+    "optKit2": "🎁 [New 2-Product Prototype Kit] HEPAMAX 100ml + RENAL DETOX 100ml",
+    "optRenal": "💧 [New] MONSMECTA RENAL DETOX 100ml (Uremic Detox)",
+    "optHepamax": "🧪 [New] MONSMECTA HEPAMAX 100ml (Liver Care)"
   },
   "lineup": {
     "badge": "Official launch of the full 10-product lineup in early September",
@@ -305,38 +427,135 @@
     "available": "Available for Order",
     "priceLabel": "Supply Price",
     "priceTBD": "Coming Soon (Price TBD)",
-    "elabelBtn": "View E-Label"
+    "elabelBtn": "View E-Label",
+    "originalBadge": "Flagship Original",
+    "retailPriceLabel": "MSRP",
+    "currencyUnit": " KRW",
+    "comingSoonShort": "Coming Soon",
+    "notifyBtn": "Notify / Sample Request",
+    "b2bBannerTitle": "Are you a veterinary clinic director? (1:1 Direct Partnership & Bulk Supply)",
+    "b2bBannerDesc": "Please consult directly with the director of S&J Animal Hospital for customized clinic pricing and invoicing.",
+    "b2bBannerBtn": "Request Direct Clinic Consult ↗"
   },
   "products": {
     "hepamax": {
-      "desc": "Liver function & gut health support supplement (100ml)"
+      "desc": "Liver function & gut health support supplement (100ml)",
+      "name": "MONSMECTA HEPAMAX",
+      "heroTitle": "The Clinician's Answer\nHEPAMAX",
+      "heroSubtitle": "A hepatic health solution passing rigorous clinical standards—verified and prescribed by Dr. Soon-il Hong of S&J Animal Hospital.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Liver Care (100ml)",
+      "heroBadgeText": "Liver Care (100ml)",
+      "valuesTitle": "S&J's 3 Core Value Promises",
+      "formulaTitle": "Proprietary Formulation Ratio",
+      "formulaDesc": "Clinically validated ingredient synergy engineered for dependable results in practice."
     },
     "cancercare": {
-      "desc": "Immune support & tumor care supplement"
+      "desc": "Immune support & tumor care supplement",
+      "name": "MONSMECTA CANCERCARE",
+      "heroTitle": "The Clinician's Answer\nCANCERCARE",
+      "heroSubtitle": "An adjunctive immune & oncology care formula combining natural anti-tumor bioactives with MONSMECTA without side effects.",
+      "heroBadge": "Senior B2B Rx · Natural Oncology Support (Coming Soon)",
+      "heroBadgeText": "Immuno-Oncology",
+      "valuesTitle": "A Third Supportive Care Option",
+      "formulaTitle": "Natural Anti-Tumor Complex",
+      "formulaDesc": "Combines beta-glucan, allicin, sulforaphane, and curcumin to activate NK immune cells, ease standard chemo side effects, and help prevent cachexia."
     },
     "coldzero": {
-      "desc": "Respiratory & cold prevention supplement"
+      "desc": "Respiratory & cold prevention supplement",
+      "name": "MONSMECTA COLDZERO",
+      "heroTitle": "The Clinician's Answer\nCOLDZERO",
+      "heroSubtitle": "Blends traditional herbal restorative extracts and respiratory bioactives with MONSMECTA to soothe airway inflammation and early colds.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Respiratory Care (Coming Soon)",
+      "heroBadgeText": "Respiratory Care",
+      "valuesTitle": "Natural Respiratory & Cold Care",
+      "formulaTitle": "Herbal & Airway-Targeted Complex",
+      "formulaDesc": "Combines restorative botanical extracts with quercetin, Ophiopogon, and elm bark to lubricate airways and calm coughing."
     },
     "skincare": {
-      "desc": "Skin & atopy care supplement"
+      "desc": "Skin & atopy care supplement",
+      "name": "MONSMECTA SKINCARE",
+      "heroTitle": "The Clinician's Answer\nSKINCARE",
+      "heroSubtitle": "A premium skin barrier supplement formulated to calm itching, redness, and atopic flare-ups.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Skin & Atopy Care (Coming Soon)",
+      "heroBadgeText": "Skin Health",
+      "valuesTitle": "S&J's 3 Core Value Promises",
+      "formulaTitle": "Skin-Barrier Recovery Blend",
+      "formulaDesc": "Formulated with Omega-3, ceramides, biotin, and zinc to rebuild the skin barrier, ease allergic inflammation, and improve coat quality."
     },
     "heartcare": {
-      "desc": "Heart & circulation health supplement"
+      "desc": "Heart & circulation health supplement",
+      "name": "MONSMECTA HEARTCARE",
+      "heroTitle": "The Clinician's Answer\nHEARTCARE",
+      "heroSubtitle": "Combines CoQ10, hawthorn berry extract, L-carnitine, taurine, and Omega-3 to support myocardial contractility and circulation.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Cardiac Care (Coming Soon)",
+      "heroBadgeText": "Heart Health",
+      "valuesTitle": "Targeted Cardiac & Vascular Care",
+      "formulaTitle": "5-Way Cardiac Specialty Blend",
+      "formulaDesc": "20% CoQ10, 10% each hawthorn berry & L-carnitine, 5% each taurine & Omega-3 to fuel myocardial energy and support healthy blood flow."
     },
     "jointcare": {
-      "desc": "Joint & cartilage health supplement"
+      "desc": "Joint & cartilage health supplement",
+      "name": "MONSMECTA JOINTCARE",
+      "heroTitle": "The Clinician's Answer\nJOINTCARE",
+      "heroSubtitle": "Combines MSM, green-lipped mussel extract, boswellia, chondroitin, and Omega-3 to soothe joint inflammation and nourish cartilage.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Joint & Cartilage Care (Coming Soon)",
+      "heroBadgeText": "Joint Health",
+      "valuesTitle": "S&J's 3 Core Value Promises",
+      "formulaTitle": "5-Way Joint Specialty Blend",
+      "formulaDesc": "20% MSM, 10% each green-lipped mussel & boswellia, 5% each chondroitin & Omega-3 to support cartilage repair and synovial fluid."
     },
     "powerase": {
-      "desc": "Vitality & digestive enzyme supplement"
+      "desc": "Vitality & digestive enzyme supplement",
+      "name": "MONSMECTA POWERASE",
+      "heroTitle": "The Clinician's Answer\nPOWERASE",
+      "heroSubtitle": "High-activity endo-protease, alpha-amylase, and lipase tri-enzyme blend supporting digestion, nutrient uptake, and post-op vitality recovery.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Energy & Digestion Care (Coming Soon)",
+      "heroBadgeText": "Vitality Recovery",
+      "valuesTitle": "S&J's 3 Core Value Promises",
+      "formulaTitle": "High-Activity Tri-Enzyme Complex",
+      "formulaDesc": "High-activity endo-protease (506,000 pu/g), alpha-amylase (770 u/g), and lipase (3,277 u/g) maximize nutrient absorption for post-op recovery."
     },
     "probiotics": {
-      "desc": "Premium probiotics with DuPont Danisco strains"
+      "desc": "Premium probiotics with DuPont Danisco strains",
+      "name": "MONSMECTA PROBIOTICS",
+      "heroTitle": "World-Class Probiotic Heritage, PROBIOTICS",
+      "heroSubtitle": "Specialized gut health supplement powered by globally trusted DuPont Danisco strains.",
+      "heroBadge": "Veterinary B2B Rx Solution · Powered by DuPont Danisco Strains (Coming Soon)",
+      "heroBadgeText": "DuPont Probiotics",
+      "valuesTitle": "S&J's 3 Core Value Promises",
+      "formulaTitle": "Globally Validated Strain Ratio",
+      "formulaDesc": "Clinically proven DuPont Danisco strains with superior gastric survival and intestinal colonization."
     },
     "urinary": {
-      "desc": "Kidney detox & urinary health support supplement"
+      "desc": "Kidney detox & urinary health support supplement",
+      "name": "MONSMECTA RENAL DETOX",
+      "heroTitle": "The Clinician's Answer\nRENAL DETOX",
+      "heroSubtitle": "Dual Gut-Kidney Axis synergy of 100B CFU Bifidobacterium longum & nano montmorillonite—degrading uremic toxins and adsorbing indoxyl sulfate & urea to protect BUN/Cre in CKD patients.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Renal Uremic Detox (100ml)",
+      "heroBadgeText": "Renal Detox (100ml)",
+      "valuesTitle": "Gut-Kidney Axis Dual Detox",
+      "formulaTitle": "100B B. longum & Nano Montmorillonite",
+      "formulaDesc": "Ultra-high-dose B. longum (1.0×10¹¹ CFU/L) breaks down gut uremic toxins while nano montmorillonite adsorbs indoxyl sulfate, paired with antioxidant Vitamins A, D3 & E."
     },
     "vitaplus": {
-      "desc": "Comprehensive vitamin & mineral supplement"
+      "desc": "Comprehensive vitamin & mineral supplement",
+      "name": "MONSMECTA VITAPLUS",
+      "heroTitle": "The Clinician's Answer\nVITAPLUS",
+      "heroSubtitle": "Precision-dosed 10-vitamin complex (A, C, D3, E, K3, and B-group) supporting fatigue recovery, antioxidant defense, and bone health.",
+      "heroBadge": "Veterinary B2B Rx Solution · Premium Multivitamin Care (Coming Soon)",
+      "heroBadgeText": "Multivitamin",
+      "valuesTitle": "S&J's 3 Core Value Promises",
+      "formulaTitle": "High-Potency 10-Vitamin Complex",
+      "formulaDesc": "Standardized 10-vitamin liquid formulation supporting energy recovery, antioxidant protection, immunity, and skeletal health."
+    },
+    "monsmecta": {
+      "name": "MONSMECTA (ORIGINAL)",
+      "desc": "Clinic-exclusive GI care for dogs, cats, birds, small mammals, exotics, and livestock",
+      "heroBadge": "Veterinary Rx Solution · Mucosal Protection for All Companion, Exotic & Livestock Species",
+      "heroBadgeText": "GI Health",
+      "valuesTitle": "S&J's 3 Core Value Promises",
+      "formulaTitle": "Proprietary Formulation Ratio",
+      "formulaDesc": "Clinically validated ingredient synergy engineered for dependable results in practice."
     }
   },
   "a11y": {
@@ -353,7 +572,18 @@
     "readableFontOff": "Default Font Spacing",
     "readAloudOn": "Read Aloud (TTS)",
     "readAloudOff": "Stop Reading",
-    "ttsNotSupported": "Speech synthesis is not supported on this browser."
+    "ttsNotSupported": "Speech synthesis is not supported on this browser.",
+    "resetDone": "Accessibility settings have been reset to defaults.",
+    "contrastOnAnnounce": "High contrast mode turned on.",
+    "contrastOffAnnounce": "High contrast mode turned off.",
+    "largeTextOnAnnounce": "Larger text mode turned on.",
+    "largeTextOffAnnounce": "Default text size restored.",
+    "reduceMotionOnAnnounce": "Reduce motion mode turned on.",
+    "reduceMotionOffAnnounce": "Motion effects enabled.",
+    "readableFontOnAnnounce": "Enhanced readability spacing turned on.",
+    "readableFontOffAnnounce": "Default line spacing restored.",
+    "playing": "Playing",
+    "reset": "Reset Accessibility Settings"
   },
   "clinicalCase": {
     "badge": "🎙️ MONSMECTA Advisory Board Real Clinical Documentary",
@@ -395,6 +625,433 @@
     "docuCopyBtnMobile": "🔗 Share Video Link",
     "docuTranscriptBtn": "View Full Documentary Transcript",
     "docuTranscriptShow": "▼ Expand Transcript",
-    "docuTranscriptHide": "▲ Collapse"
+    "docuTranscriptHide": "▲ Collapse",
+    "exclusiveFactTitle": "Dr. Kim's Key Clinical Proof",
+    "tagFluidZero": "0mL IV Fluid",
+    "tagOtherZero": "Zero Other Medications",
+    "tagMonoOnly": "MONSMECTA Monotherapy Only",
+    "exclusiveHeadline": "\"For the first 48 golden hours after emergency admission, we withheld all IV fluids and other drugs and administered MONSMECTA exclusively.\"",
+    "exclusiveBody": "Even without IV fluid therapy—ordinarily given for severe seizures and dehydration—this strict monotherapy stopped neurological seizures within 48 hours and restored eager voluntary eating of canned food.",
+    "exclusiveSource": "Excerpt from Veterinary Clinical Interview with Dr. Dong-Jun Kim",
+    "exclusiveVerified": "※ Cross-verified with 8 unedited clinic clips & original handwritten charts",
+    "videoLabel": "Clip",
+    "protocol": {
+      "targetLabel": "Indication",
+      "title": "Dr. Kim's 3-Step Clinical Protocol for Acute Pediatric Enteric Collapse",
+      "target": "Young puppies (~55 days old) / Patients unable to swallow tablets / Acute idiopathic enteric toxicosis",
+      "s1Step": "Step 1: Immediate Toxin Adsorption & Mucosal Barrier",
+      "s1Product": "MONSMECTA",
+      "s1Dosage": "1–2 pumps PO directly, 2–4 times daily",
+      "s1Detail": "Administer 1 pump immediately after negative Parvo/Corona screening. Ultra-fine montmorillonite adsorbs endotoxins and coats the intestinal mucosa.",
+      "s2Step": "Step 2: Mucosal Immunity & Electrolyte Balance Boost",
+      "s2Product": "With Beta-Glucan Powder",
+      "s2Dosage": "0.5g per dose mixed",
+      "s2Detail": "Activates beneficial flora and gut immune cells while correcting dehydration and electrolyte imbalance enough for vaccination within 24 hours.",
+      "s3Step": "Step 3: Hepatic Detox & Relapse-Free Discharge",
+      "s3Product": "MONSMECTA + HEPAMAX",
+      "s3Dosage": "1ml MONSMECTA + 1ml HEPAMAX BID PO",
+      "s3Detail": "Clears toxin-stressed hepatocytes with silymarin, milk thistle, and methionine (HEPAMAX) for complete recovery without relapse."
+    },
+    "docuTranscriptAria": "Full documentary transcript text",
+    "transcript": {
+      "p1": "[Prologue 0:00–0:12] Actual clinical treatment log by Dr. Dong-Jun Kim: the 7-day miraculous recovery documentary of a 55-day-old puppy.",
+      "p2": "[STEP 1 Admission 0:12–0:26] Evening of July 28, 2026: a tiny Toy Poodle arrived unable to stand, trembling violently—a critical case where euthanasia was even considered.",
+      "p3": "[STEP 1 Diagnosis 0:26–0:50] Parvo and Corona kit tests were negative. Diagnosed as acute idiopathic enteric toxicosis with GI collapse and neurological seizures.",
+      "p4": "[STEP 1 Emergency Dose 0:50–1:06] First MONSMECTA pump was given immediately upon admission, adsorbing enteric toxins with ultra-fine montmorillonite.",
+      "p5": "[Handwritten Chart 1:06–1:16] Within hours, severe seizures subsided, and by dawn the puppy recovered enough for its first DHPPL vaccination.",
+      "p6": "[STEP 2 Reflex Recovery 1:16–1:40] Day 3 of hospitalization: the puppy stands firmly on all fours with fully restored limb reflexes and gait.",
+      "p7": "[STEP 2 Consciousness 1:40–2:08] Resting comfortably in the kennel while its intestinal mucosa heals—bright, alert eyes looking straight ahead.",
+      "p8": "[STEP 2 Appetite Surge 2:08–2:20] Once completely anorexic, the puppy eagerly devours canned food! GI function has fully returned to normal.",
+      "p9": "[STEP 3 Discharge 2:20–2:43] Day 7: after combined MONSMECTA and HEPAMAX hepatic support, the puppy made a 100% recovery and was discharged.",
+      "p10": "[Epilogue 2:43–2:54] The first-line answer for acute enteric collapse. MONSMECTA—the clinic-exclusive veterinary prescription solution."
+    },
+    "charts": {
+      "phase1": {
+        "title": "0% Fluids/Other Meds — Emergency MONSMECTA Monotherapy",
+        "h1": "7/28 18:50 Confirmed Parvo/Corona 5-disease kit Negative (Neg, Neg) upon arrival",
+        "h2": "★ [Monotherapy] All IV fluids and other medications excluded; MONSMECTA only",
+        "h3": "7/28 18:55 [Filmed] 1st emergency dose: 1 pump MONSMECTA",
+        "h4": "7/28 20:00 [Filmed] Severe seizures subsided after 2nd 1-pump dose",
+        "h5": "7/29 05:50 Rapid recovery within 2 days—fit for 1st DHPPL vaccination"
+      },
+      "phase2": {
+        "title": "Appetite Surge, GI Stabilization & Standing Recovery",
+        "h1": "7/30 19:33 [Filmed] Continued 2 pumps MONSMECTA accelerating toxin clearance",
+        "h2": "7/31 Chart note: 'Mixed low-fat can—appetite↑, intake↑, stool stabilized'",
+        "h3": "7/31 16:20 [Filmed] Eagerly finished entire bowl of canned food",
+        "h4": "8/2 20:57 [Filmed] Standing firmly on all four legs with full postural reflexes"
+      },
+      "phase3": {
+        "title": "MONSMECTA + HEPAMAX Combined Care & Full Discharge",
+        "h1": "8/3 Complete GI normalization aside from mild nasal discharge",
+        "h2": "8/4 Combined 2 pumps MONSMECTA + 2 pumps HEPAMAX (1ml + 1ml BID PO)",
+        "h3": "Confirmed hepatic detox support and final mucosal regeneration",
+        "h4": "Signed off for final [Discharge] by Dr. Dong-Jun Kim"
+      }
+    },
+    "videos": {
+      "v1": {
+        "phase": "STEP 1 (Initial Care)",
+        "badge": "🚨 Acute Seizure on Arrival",
+        "title": "Clip 1: Acute Generalized Seizure on Admission",
+        "desc": "Emergency moment on arrival: 55-day-old puppy seizing on its side. Immediate MONSMECTA care initiated after negative Parvo/Corona test."
+      },
+      "v2": {
+        "phase": "STEP 1 (Initial Care)",
+        "badge": "🩺 Initial Vitals Check",
+        "title": "Clip 2: Initial Exam Table Vitals & Reflex Check",
+        "desc": "Close examination of systemic status, respiration, and pupillary reflexes on the treatment table."
+      },
+      "v3": {
+        "phase": "STEP 1 (Initial Care)",
+        "badge": "💡 Standing Pump Dosing",
+        "title": "Clip 3: One-Touch Pump Dosing on Exam Table",
+        "desc": "Puppy stands up with renewed strength and voluntarily swallows MONSMECTA directly from the pump."
+      },
+      "v4": {
+        "phase": "STEP 2 (Recovery)",
+        "badge": "✨ Gait & Limb Reflex Exam",
+        "title": "Clip 4: Gait & Postural Reflex Normalization Check",
+        "desc": "Standing upright on all four paws with normal limb reflexes, demonstrating clear neurological and muscular recovery."
+      },
+      "v5": {
+        "phase": "STEP 2 (Recovery)",
+        "badge": "⚠️ Intensive Kennel Rest",
+        "title": "Clip 5: Calm Recovery & Rest in Hospital Kennel",
+        "desc": "Monitoring the patient resting steadily inside the hospital kennel as strength and gut mucosa recover."
+      },
+      "v6": {
+        "phase": "STEP 2 (Recovery)",
+        "badge": "🌱 Alert Head & Bright Eyes",
+        "title": "Clip 6: Alert Posture & Bright Eyes Restored",
+        "desc": "Seizures completely gone; puppy holds its head high and gazes steadily forward."
+      },
+      "v7": {
+        "phase": "STEP 2 (Recovery)",
+        "badge": "🔥 Enthusiastic Eating",
+        "title": "Clip 7: Complete Canned Meal After Anorexia",
+        "desc": "Miraculous return of appetite—licking the bowl clean and confirming full GI functional recovery."
+      },
+      "v8": {
+        "phase": "STEP 3 (Discharged)",
+        "badge": "🎉 Final Dose Before Discharge",
+        "title": "Clip 8: Final MONSMECTA Dose & Healthy Discharge",
+        "desc": "Final oral dose right before discharge—a 100% miraculous recovery from the brink of euthanasia."
+      }
+    },
+    "timelineNavAria": "Clinical Progress Timeline",
+    "videoNotSupported": "Your browser does not support video playback.",
+    "docuDuration": "2m 54s"
+  },
+  "community": {
+    "eyebrow1": "MONSMECTA CAFE & CASE LOUNGE",
+    "eyebrow2": "Pet Guardian Community",
+    "titlePrefix": "MONSMECTA",
+    "titleCase": "Case Lounge",
+    "titlePark": "Dr. Park's Q&A",
+    "subtitle": "Real pet guardian Fecal Score improvement logs and 1:1 guidance from Park Seonsaeng of Online Animal Hospital.",
+    "writeReviewBtn": "Write Feeding Review",
+    "askParkBtn": "Ask Park Seonsaeng 1:1",
+    "tablistAria": "Community board tabs",
+    "tabReview": "Real Feeding Reviews (Fecal Score)",
+    "tabQna": "Park Seonsaeng 1:1 Q&A",
+    "petFilterAria": "Species filter",
+    "petFilterLabel": "Species:",
+    "filterAll": "All",
+    "filterDog": "🐶 Dog",
+    "filterCat": "🐱 Cat",
+    "filterExotic": "🦎 Exotic",
+    "fecalChangeLabel": "Fecal Score Change:",
+    "officialAnswerBadge": "Official Reply",
+    "helpfulBtn": "Helpful",
+    "cafeBannerTitle": "Together with 100,000+ pet parents at Naver Cafe 'Online Animal Hospital'",
+    "cafeBannerDesc": "Request real-time stool consultations on the cafe board or apply code (vettalk) for free shipping and bonus sample pouches.",
+    "cafeBannerBtn": "Visit Online Animal Hospital Cafe ↗",
+    "scoreBad": "Score {{score}} (Watery)",
+    "scoreSoft": "Score {{score}} (Soft)",
+    "scoreGood": "Score {{score}} (Normal)",
+    "parkAuthor": "Park Seonsaeng (Online Animal Hospital)",
+    "posts": {
+      "rev_1": {
+        "author": "Pomi's Mom",
+        "petInfo": "Pomeranian, 8 mo (3.1kg)",
+        "productType": "MONSMECTA (Original)",
+        "feedDays": "Day 2",
+        "title": "After 3 days of watery diarrhea from a food switch, firm healthy stools in just 2 days!",
+        "content": "My pup had shapeless mucus diarrhea after switching to an allergy diet. Our vet recommended 1ml MONSMECTA twice daily, and by Day 2 the stool firmed up naturally without harsh drugs.",
+        "commentText": "Rapid diet changes often irritate intestinal epithelial cells. MONSMECTA's high-purity nano montmorillonite coats the mucosa immediately to prevent excess fluid loss. Great care!"
+      },
+      "rev_2": {
+        "author": "Dalkong Butler",
+        "petInfo": "Korean Shorthair, 4 yr (4.5kg)",
+        "productType": "MONSMECTA RENAL DETOX",
+        "feedDays": "Day 5",
+        "title": "Early CKD cat with loose stools—less odor and much healthier stools in 5 days",
+        "content": "As kidney values crept up, digestion suffered and stools stayed loose. After 5 days on RENAL DETOX (100B CFU B. longum), stools are firm and strong odor dropped markedly.",
+        "commentText": "RENAL DETOX adsorbs and eliminates nitrogenous toxins along the Gut-Kidney Axis, supporting both bowel health and reduced renal filtration burden."
+      },
+      "rev_3": {
+        "author": "Bichon Maru Mom",
+        "petInfo": "Bichon Frise, 1 yr (5.2kg)",
+        "productType": "MONSMECTA (Original)",
+        "feedDays": "Day 1 (Same-day relief)",
+        "title": "Ate something on a walk and had gurgling watery diarrhea—worked immediately!",
+        "content": "After 2 sudden bouts of watery diarrhea, I gave 1 pump of MONSMECTA I kept on hand. Stool formed by evening and was back to normal the next morning.",
+        "commentText": "When foreign material or bacterial exotoxins enter the gut, MONSMECTA's >800 m²/g surface area physically traps and clears the offenders quickly."
+      },
+      "qna_1": {
+        "author": "Mong's Mom",
+        "petInfo": "Maltipoo, 3 mo (900g)",
+        "productType": "MONSMECTA (Original)",
+        "title": "What is the dosage for a tiny 3-month-old 900g puppy?",
+        "content": "We brought our puppy home a week ago and stools are slightly soft from stress. Is MONSMECTA safe under 1kg and how much should we give?",
+        "commentText": "For puppies under 1kg, gently press half a pump (~0.5ml) alone between morning and evening meals. It is not absorbed systemically and exits safely in stool. Seek vet care if vomiting or anorexia appears."
+      },
+      "qna_2": {
+        "author": "Lovely Cat",
+        "petInfo": "Russian Blue, 5 yr (4kg)",
+        "productType": "MONSMECTA (Original)",
+        "title": "Can I give it together with daily probiotic powder, or space them apart?",
+        "content": "I mix probiotics into treats every morning. Should I mix MONSMECTA too or wait between doses?",
+        "commentText": "Because MONSMECTA has strong adsorption and mucosal coating action, space it at least 1–2 hours apart from probiotics, supplements, or medications for best synergy."
+      },
+      "qna_3": {
+        "author": "Goldie Papa",
+        "petInfo": "Golden Retriever, 6 yr (32kg)",
+        "productType": "MONSMECTA HEPAMAX",
+        "title": "For a large dog with mildly elevated liver ALT, how is HEPAMAX dosed?",
+        "content": "Our checkup showed borderline high ALT. How long does a 100ml bottle last for a 32kg dog, and is long-term use safe for the liver?",
+        "commentText": "HEPAMAX combines silymarin, L-methionine, and gut-liver toxin binders to support glutathione synthesis. For a 30kg dog, 4–5ml twice daily is recommended with near-zero hepatic metabolic burden."
+      }
+    }
+  },
+  "communityModal": {
+    "validationError": "Please enter your nickname, title, and content.",
+    "guardianSuffix": "Guardian",
+    "justNow": "Just now",
+    "titleReview": "✍️ Write MONSMECTA Feeding Review",
+    "titleQna": "🙋 Ask Park Seonsaeng 1:1 Health Question",
+    "subtitle": "Quick guardian lounge—no registration required, just a nickname.",
+    "tabReview": "💩 Stool Improvement Review",
+    "tabQna": "💬 1:1 Question to Park Seonsaeng",
+    "authorLabel": "Nickname *",
+    "authorPlaceholder": "e.g., ChocoMom",
+    "petTypeLabel": "Pet Species *",
+    "petExoticOpt": "🦎 Exotic / Bird",
+    "petInfoLabel": "Breed & Age",
+    "petInfoPlaceholder": "e.g., Pomeranian, 2 yrs",
+    "productLabel": "Product Used *",
+    "prodOrig": "MONSMECTA (Original 100ml)",
+    "prodHepa": "MONSMECTA HEPAMAX (100ml)",
+    "prodRenal": "MONSMECTA RENAL DETOX (100ml)",
+    "feedDaysLabel": "Feeding Duration *",
+    "day1": "Day 1 (Immediate relief)",
+    "day2": "Day 2",
+    "day3": "Day 3",
+    "day5": "Day 5",
+    "day7": "7+ Days (Ongoing care)",
+    "fecalHeading": "Fecal Score (1–7 Stool Consistency Change)",
+    "fecalIdealNote": "Score 5 = Ideal firm banana stool",
+    "beforeLabel": "Before:",
+    "afterLabel": "After:",
+    "score1": "1: Pure watery diarrhea",
+    "score2": "2: Shapeless muddy/mucus stool",
+    "score3": "3: Soft, hard to pick up",
+    "score4": "4: Formed but slightly soft",
+    "score5": "5: Moist, ideal firm stool (Normal)",
+    "score6": "6: Slightly dry and firm",
+    "score7": "7: Very dry and hard",
+    "titleReviewLabel": "Review Title *",
+    "titleQnaLabel": "Question Title *",
+    "titleReviewPh": "e.g., Loose stools after switching food stabilized in 2 days!",
+    "titleQnaPh": "e.g., Daily dosage for a 3-month-old 1kg puppy?",
+    "contentReviewLabel": "Detailed Feeding Experience *",
+    "contentQnaLabel": "Pet Condition & Specific Question *",
+    "contentReviewPh": "Share your pet's condition before feeding, how you gave it, and how quickly stools improved.",
+    "contentQnaPh": "Include stool color/consistency, accompanying symptoms, and current supplements or meds for more accurate advice.",
+    "legalGuideTitle": "Feed Control Act Expression Guide",
+    "legalGuideDesc": "MONSMECTA is a supplementary feed that physically coats and protects the gut mucosa rather than a drug. Using phrases like 'stool improvement' or 'mucosal support' instead of 'cure' keeps reviews compliant.",
+    "pinLabel": "4-Digit Edit/Delete PIN",
+    "pinPh": "4 digits",
+    "submitReviewBtn": "Post Review ✨",
+    "submitQnaBtn": "Submit Question 🚀"
+  },
+  "emergCase": {
+    "t1Time": "Day 0 (0h)",
+    "t1State": "Severe Collapse & Seizures",
+    "t1Detail": "55-day-old Toy Poodle (♂), hypothermia, near-unconscious seizures. Vascular collapse made IV catheterization too risky.",
+    "t2Time": "Day 1 (24h)",
+    "t2State": "Oral Monotherapy (0mL IV Fluid)",
+    "t2Detail": "All IV fluids withheld; 1ml MONSMECTA given orally 3 times. Seizure frequency plunged as mucosal coating took hold.",
+    "t3Time": "Day 2 (48h)",
+    "t3State": "Seizures Gone & Voluntary Swallowing",
+    "t3Detail": "Convulsions ceased completely; puppy began lapping water and gruel voluntarily as temperature and electrolytes normalized.",
+    "t4Time": "Day 7 (Cured)",
+    "t4State": "100% Clinical Recovery & Vaccination",
+    "t4Detail": "Watery diarrhea resolved into normal formed stool. Discharged at 100% vitality after DHPPL vaccination.",
+    "badge1": "🚨 Emergency Clinical Case",
+    "badge2": "S&J Animal Hospital Joint Case",
+    "badge3": "0mL IV Fluid Oral Monotherapy",
+    "title": "Life-Saving Recovery from Acute Pediatric Collapse & Seizures\nProven via Oral Monotherapy Without IV Fluids",
+    "subtitle": "Official clinical chart record of a tiny collapsed patient where IV therapy was withheld, achieving dramatic vital-sign recovery solely through mucosal coating and electrolyte buffering.",
+    "spec1Label": "Patient Info",
+    "spec1Title": "55-day Toy Poodle (♂, 0.65kg)",
+    "spec1Sub": "Suspected acute CPV, hypoglycemic/hypothermic seizures",
+    "spec2Label": "Protocol",
+    "spec2Title": "0mL IV Fluid + MONSMECTA Only",
+    "spec2Sub": "1ml ultra-fine nano gel PO 3–4 times daily",
+    "spec3Label": "Final Outcome",
+    "spec3Title": "Stabilized in 48h, 100% Cured Day 7",
+    "spec3Sub": "0% neurological sequelae, vaccinated & discharged",
+    "timelineHeading": "7-Day Clinical Timeline"
+  },
+  "lineup3": {
+    "original": {
+      "title": "MONSMECTA (Original)",
+      "subTitle": "Ultra-Fine Nano Mucosal Shield & Electrolyte Balance",
+      "desc": "Emergency GI formula for acute viral enteritis (CPV/CCoV) and toxin-induced watery diarrhea & vomiting.",
+      "ing1Label": "High-Purity Nano Montmorillonite",
+      "ing1Val": "D90 ≤ 3μm, surface area > 800m²/g, CEC ≥ 130 mmol/100g",
+      "ing2Label": "DNG1000",
+      "ing2Val": "High-purity complex with 1-DNJ ≥ 1,000 mg/kg",
+      "ing3Label": "Organic Acid Buffer System",
+      "ing3Val": "Stabilized gastric acid buffering at pH 4.5–5.5",
+      "clin1": "Immediate mucosal coating in acute Parvo (CPV) & Corona (CCoV) enteritis",
+      "clin2": "99.998% Salmonella & 99.4% E. coli clearance/adsorption within 20 min",
+      "clin3": "Inhibits PEDV replication with IC50 = 57.76 μM"
+    },
+    "hepamax": {
+      "title": "MONSMECTA HEPAMAX",
+      "subTitle": "Portal Toxin Blockade & Hepatocyte Antioxidant Defense",
+      "desc": "Liver-specialized formula combining enterohepatic toxin adsorption with hepatocyte glutathione (GSH) synthesis.",
+      "ing1Label": "Original Nano Formula",
+      "ing1Val": "Nano Montmorillonite + 1-DNJ base complex",
+      "ing2Label": "Silymarin",
+      "ing2Val": "Concentrated Milk Thistle active extract",
+      "ing3Label": "L-Methionine",
+      "ing3Val": "Hepatic detox enzyme & antioxidant precursor",
+      "clin1": "Protects against aflatoxin B1 mycotoxicosis and drug-induced liver injury",
+      "clin2": "Blocks portal endotoxins and activates hepatocyte glutathione (GSH)",
+      "clin3": "Boosts live-vaccine seroconversion in immunocompromised pups from 33% to 90%"
+    },
+    "renal": {
+      "title": "MONSMECTA RENAL DETOX",
+      "subTitle": "Uremic Toxin Clearance & Metabolic Acidosis Buffering",
+      "desc": "Adsorbs intestinal uremic precursors in CKD patients for 0% added renal filtration burden.",
+      "ing1Label": "Original Nano Formula",
+      "ing1Val": "Electrostatic nano montmorillonite adsorption base",
+      "ing2Label": "Acetate / Propionate",
+      "ing2Val": "Extrahepatic ACS metabolism generating immediate HCO3-",
+      "ing3Label": "Vitamin B12 (Cyanocobalamin)",
+      "ing3Val": "Erythropoiesis support and neurological energy recovery",
+      "clin1": "Formulated for CKD and end-stage renal disease (ESRD) uremia",
+      "clin2": "Electrostatically traps indoxyl sulfate in the gut for fecal excretion",
+      "clin3": "Expands Treg cells and significantly reduces inflammatory CRP by 48.3%"
+    },
+    "eyebrow": "Patented 3-Axis Specialty Lineup",
+    "title": "Veterinary 3-Axis Prescription Lineup (Gut–Liver–Kidney)",
+    "subtitle": "Veterinary pharmacologically engineered beyond basic gut relief—from mucosal coating to portal toxin blockade and renal uremic clearance.",
+    "versionBadge": "Veterinary Rx v3.0",
+    "ingredientsHeading": "Core Actives & Pharmacological Specs",
+    "clinicalHeading": "Key Indications & Validated Data",
+    "burdenLabel": "Hepatic/Renal Metabolic Load",
+    "burdenValue": "0% (Fecal Excretion)"
+  },
+  "moa": {
+    "m1": {
+      "title": "Electrostatic Magnetic Trap (Nano Montmorillonite)",
+      "sub": "Pathogen capture by T-O-T 3-layer clay platelets",
+      "desc": "Localized positive (+) edges on silicate platelets powerfully capture negatively (-) charged viral capsids and bacterial adhesins (CS31A) like a magnet.",
+      "met1Label": "Minimum Inhibitory Conc. (MIC)",
+      "met1Val": "0.05% (0.5 g/L)",
+      "met2Label": "Beneficial Lactobacillus Loss",
+      "met2Val": "0% (Preserved)",
+      "met3Label": "Salmonella / E. coli Clearance",
+      "met3Val": "99.9% within 15–20 min"
+    },
+    "m2": {
+      "title": "Viral Envelope Synthesis Blockade (DNG1000 1-DNJ)",
+      "sub": "Disabling viral replication via α-Glucosidase inhibition",
+      "desc": "1-Deoxynojirimycin (1-DNJ) blocks proper N-linked glycosylation of viral envelope glycoproteins, eliminating host cell entry capability.",
+      "met1Label": "PEDV Virus IC50",
+      "met1Val": "57.76 μM",
+      "met2Label": "1-DNJ Content",
+      "met2Val": "≥ 1,000 mg/kg",
+      "met3Label": "Mechanism",
+      "met3Val": "Competitive α-Glucosidase I/II inhibition"
+    },
+    "m3": {
+      "title": "Acidosis Correction & Electrolyte Buffer (Acetate + Propionate)",
+      "sub": "Immediate HCO3- generation via extrahepatic metabolism",
+      "desc": "Even in liver-impaired patients, acetyl-CoA synthetase (ACS) rapidly releases HCO3- to correct acute metabolic acidosis from vomiting and diarrhea in 15 minutes.",
+      "met1Label": "Gastric Buffering Range",
+      "met1Val": "pH 4.5 ~ 5.5",
+      "met2Label": "IV Fluid Synergy",
+      "met2Val": "Synergistic with Acetated Ringer's",
+      "met3Label": "Inflammatory Marker (CRP)",
+      "met3Val": "48.3% Significant Reduction"
+    },
+    "eyebrow": "Veterinary Pharmacological Quantitative Data",
+    "title": "Patent-Pending 3-Pillar Nano Mechanism of Action (MOA)",
+    "subtitle": "Unlike systemic chemicals that burden liver and kidneys, electrostatic nano-trapping and enzymatic control isolate and expel pathogens physically.",
+    "metricsHeading": "Quantitative Validation Metrics"
+  },
+  "printModal": {
+    "specBadge": "100ml Official Size (110×75mm)",
+    "subDesc": "Supports standard A4 printers (with trim marks & 50mm scale ruler) and 110×75mm label printers",
+    "printActualBtn": "Print 1:1 Actual Size",
+    "openNewTabTitle": "Open original in new window",
+    "newTabBtn": "New Tab",
+    "scaleTipTitle": "💡 1:1 Scale Print Guide:",
+    "scaleTipBody": "Set [Scale: 100% (Actual Size)] and [Margins: None] in your print dialog for exact 110mm × 75mm output.",
+    "rulerBadge": "50mm Calibration Ruler Included"
+  },
+  "collab": {
+    "promoError": "Please enter a valid cafe partnership promo code (e.g., vettalk).",
+    "eyebrow": "OFFICIAL VET PARTNERSHIP",
+    "titleBrand": "Online Animal Hospital",
+    "titlePerson": "Park Seonsaeng",
+    "titleSub": "Official Partnership with Naver's 100K-Member Cafe 'Online Animal Hospital'",
+    "desc": "Partnering with Park Seonsaeng of 'Online Animal Hospital', trusted mentor to 100,000+ pet parents—guaranteeing authentic supply without price dumping plus exclusive member benefits.",
+    "badge1": "🏥 Official Clinical Advisory Partner",
+    "badge2": "💬 Operator of 100K-Member Naver Cafe 'Online Animal Hospital'",
+    "profileDesc": "Operator of Korea's leading pet community 'Online Animal Hospital' · Digestive & Renal Care Advisor",
+    "partnerPill": "💬 Official 100K-Member Cafe Partner",
+    "partnerRole": "Official Collaboration Partner",
+    "quote": "\"Across chronic loose stools, parvo/corona enteritis, and hepatorenal cases, MONSMECTA delivers reliable results via electrostatic toxin trapping and rapid mucosal coating. For our 100,000 cafe families worrying through late-night diarrhea, we guarantee authentic vet-verified supply with free shipping and bonus gifts instead of illegal dumping.\"",
+    "g1Title": "✓ Authentic 100ml Specification",
+    "g1Desc": "Identical 100ml genuine clinic prescription standard across all products",
+    "g2Title": "✓ MSRP Price Protection",
+    "g2Desc": "MONSMECTA {{orig}} KRW / HEPAMAX {{hepa}} KRW / RENAL {{renal}} KRW",
+    "g3Title": "✓ Exclusive Cafe Member Perks",
+    "g3Desc": "Free shipping + complimentary trial pouch with secret promo code",
+    "voucherBadge": "🎁 Secret Benefit Voucher",
+    "voucherTitle": "Exclusive Secret Promotion for Online Animal Hospital Cafe Members",
+    "voucherDesc": "Enter the secret code shared on the cafe board to automatically receive [Free Shipping on All Orders] + [MONSMECTA Trial Sample Pouch] with your order.",
+    "promoAppliedTitle": "Cafe Partner Member Verification Complete!",
+    "promoAppliedDesc": "Code: {{code}} | Active Perks: Free Shipping + Complimentary Trial Pouch",
+    "promoOrderBtn": "Order Now with Benefits",
+    "promoPlaceholder": "Cafe secret code (e.g., vettalk)",
+    "promoApplyBtn": "Apply Code"
+  },
+  "vetInquiry": {
+    "validationError": "Please enter your clinic name and phone number.",
+    "title": "Direct Clinic Partnership & Wholesale Consultation",
+    "subtitle": "1:1 VIP Desk for Animal Hospital Directors Nationwide",
+    "bannerTitle": "Clinic Consultation & Tax Invoice Guide",
+    "bannerDesc": "For customized hospital supply pricing and tax invoices, please consult directly with the director of S&J Animal Hospital.",
+    "successTitle": "Your consultation request has been received!",
+    "successDesc": "We will promptly contact {{hospitalName}} directly regarding custom supply pricing and starter sample shipping.",
+    "callBtn": "Call Direct Line Now",
+    "clinicShort": "S&J",
+    "orDivider": "Or leave a quick callback request",
+    "hospitalLabel": "Animal Hospital Name *",
+    "hospitalPlaceholder": "e.g., S&J Animal Hospital",
+    "vetLabel": "Director's Name",
+    "vetPlaceholder": "e.g., Dr. Soon-il Hong",
+    "phoneLabel": "Phone Number *",
+    "memoLabel": "Inquiry / Desired Lineup",
+    "memoPlaceholder": "Starter samples, MOQ, payment terms, etc.",
+    "submitBtn": "Request Partnership & Supply Pricing 🚀"
   }
 }

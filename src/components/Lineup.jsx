@@ -32,14 +32,14 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
         {PRODUCTS.monsmecta && (
           <div className="mb-5 sm:mb-6 bg-white border-2 border-emerald-500/80 rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-md hover:shadow-xl transition-all">
             <div className="flex items-start sm:items-center gap-3.5 sm:gap-4">
-              <div className="text-3xl sm:text-4xl shrink-0">{PRODUCTS.monsmecta.icon}</div>
+              <div className="text-3xl sm:text-4xl shrink-0" aria-hidden="true">{PRODUCTS.monsmecta.icon}</div>
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">
-                    대표 오리지널
+                    {t('lineup.originalBadge', '대표 오리지널')}
                   </span>
                   <h3 className="text-base sm:text-lg font-black text-slate-900">
-                    {getProductDisplayName(PRODUCTS.monsmecta, isKoreanLang)}
+                    {t('products.monsmecta.name', { defaultValue: getProductDisplayName(PRODUCTS.monsmecta, isKoreanLang) })}
                   </h3>
                   {PRODUCTS.monsmecta.volume && (
                     <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
@@ -47,7 +47,7 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
                     </span>
                   )}
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
                     {t('lineup.available', '공식 처방 가능')}
                   </span>
                 </div>
@@ -62,7 +62,7 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
               <div className="flex items-baseline gap-2">
                 <span className="text-xs text-slate-500 font-semibold">{t('lineup.retailPriceLabel', '권장소비자가')}</span>
                 <span className="text-lg sm:text-xl font-black text-emerald-800 tracking-tight">
-                  {PRODUCTS.monsmecta.retail_price.toLocaleString()}원
+                  {PRODUCTS.monsmecta.retail_price.toLocaleString()}{t('lineup.currencyUnit', '원')}
                 </span>
               </div>
               <button
@@ -70,9 +70,9 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
                   setActiveProduct('monsmecta');
                   setIsLabelModalOpen(true);
                 }}
-                className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                className="min-h-[42px] px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
               >
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
                 {t('lineup.elabelBtn', 'E-Label 확인')}
               </button>
             </div>
@@ -84,10 +84,10 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
             const product = PRODUCTS[id];
             return (
               <div key={id} className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 flex flex-col hover:border-emerald-500 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group shadow-sm">
-                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4 transform group-hover:scale-110 transition-transform origin-left">{product.icon}</div>
+                <div className="text-3xl sm:text-4xl mb-3 sm:mb-4 transform group-hover:scale-110 transition-transform origin-left" aria-hidden="true">{product.icon}</div>
                 <div className="mb-4 flex-1">
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors">{getProductDisplayName(product, isKoreanLang)}</h3>
+                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors">{t(`products.${product.id}.name`, { defaultValue: getProductDisplayName(product, isKoreanLang) })}</h3>
                     {product.volume && (
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 shrink-0">{product.volume}</span>
                     )}
@@ -96,15 +96,15 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
                   <p className="text-xs text-slate-600 leading-relaxed break-keep">{t(`products.${product.id}.desc`, { defaultValue: product.desc })}</p>
                   
                   {/* 소비자 권장가격 표기 */}
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
                     <span className="text-[11px] text-slate-500 font-semibold">{t('lineup.retailPriceLabel', '권장소비자가')}</span>
                     {product.retail_price ? (
                       <span className="text-sm font-black text-emerald-800 tracking-tight">
-                        {product.retail_price.toLocaleString()}원
+                        {product.retail_price.toLocaleString()}{t('lineup.currencyUnit', '원')}
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 select-none">
-                        <span>출시 예정</span>
+                        <span>{t('lineup.comingSoonShort', '출시 예정')}</span>
                       </span>
                     )}
                   </div>
@@ -150,17 +150,17 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
         {/* B2B 병원 직통 안내 배너 */}
         <div className="mt-10 bg-emerald-900/90 text-white rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg border border-emerald-700/60">
           <div className="flex items-center gap-3 text-center sm:text-left">
-            <span className="text-2xl sm:text-3xl">🏥</span>
+            <span className="text-2xl sm:text-3xl" aria-hidden="true">🏥</span>
             <div>
-              <p className="font-extrabold text-sm sm:text-base">동물병원 원장님이신가요? (입점 및 대량 납품 1:1 직통 상담)</p>
-              <p className="text-xs text-emerald-200 mt-0.5">동물병원 맞춤 단가 및 계산서 관련은 에스앤제이 동물병원 원장과 직접 상의하시기 바랍니다.</p>
+              <p className="font-extrabold text-sm sm:text-base">{t('lineup.b2bBannerTitle', '동물병원 원장님이신가요? (입점 및 대량 납품 1:1 직통 상담)')}</p>
+              <p className="text-xs text-emerald-200 mt-0.5">{t('lineup.b2bBannerDesc', '동물병원 맞춤 단가 및 계산서 관련은 에스앤제이 동물병원 원장과 직접 상의하시기 바랍니다.')}</p>
             </div>
           </div>
           <button
             onClick={() => onOpenSampleModal && onOpenSampleModal()}
-            className="px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition-all shrink-0 cursor-pointer"
+            className="min-h-[44px] px-5 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm rounded-xl shadow-md transition-all shrink-0 cursor-pointer"
           >
-            병원 직통 상담 신청 ↗
+            {t('lineup.b2bBannerBtn', '병원 직통 상담 신청 ↗')}
           </button>
         </div>
 

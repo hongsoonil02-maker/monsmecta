@@ -19,12 +19,18 @@ const Hero = ({ setIsLabelModalOpen, onOpenSampleModal, activeProduct }) => {
   const pData = PRODUCTS[activeProduct] || PRODUCTS['monsmecta'];
   
   const current = {
-    title: pData.hero?.titleKey ? t(pData.hero.titleKey) : (pData.hero?.title || pData.name_ko),
-    subtitle: pData.hero?.subtitleKey ? t(pData.hero.subtitleKey) : (pData.hero?.subtitle || pData.desc),
-    badge: pData.hero?.badge || t('heroBadge', '동물병원 전용 B2B 처방 솔루션'),
+    title: pData.hero?.titleKey
+      ? t(pData.hero.titleKey)
+      : t(`products.${pData.id}.heroTitle`, { defaultValue: pData.hero?.title || pData.name_ko }),
+    subtitle: pData.hero?.subtitleKey
+      ? t(pData.hero.subtitleKey)
+      : t(`products.${pData.id}.heroSubtitle`, { defaultValue: pData.hero?.subtitle || pData.desc }),
+    badge: pData.id === 'monsmecta'
+      ? t('heroBadge', pData.hero?.badge || '동물병원 전용 B2B 처방 솔루션')
+      : t(`products.${pData.id}.heroBadge`, { defaultValue: pData.hero?.badge || t('heroBadge', '동물병원 전용 B2B 처방 솔루션') }),
     imgSrc: `${import.meta.env.BASE_URL}assets/${activeProduct === 'monsmecta' ? 'bottle' : activeProduct}_mockup.png`,
     badgeColor: pData.hero?.badgeColor || `bg-${pData.color}-600`,
-    badgeText: pData.hero?.badgeText || '건강 케어',
+    badgeText: t(`products.${pData.id}.heroBadgeText`, { defaultValue: pData.hero?.badgeText || '건강 케어' }),
     borderColor: pData.hero?.borderColor || `border-${pData.color}-100`,
     bgColor: pData.hero?.bgColor || `bg-${pData.color}-50`,
     poster: activeProduct === 'monsmecta' ? `${import.meta.env.BASE_URL}assets/bottle_mockup_2.png` : `${import.meta.env.BASE_URL}assets/${activeProduct}_mockup.png`,
@@ -45,7 +51,7 @@ const Hero = ({ setIsLabelModalOpen, onOpenSampleModal, activeProduct }) => {
       <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-emerald-400 via-transparent to-transparent mix-blend-overlay"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
-        <div className="md:w-1/2 space-y-4 sm:space-y-6 md:space-y-8 text-center md:text-left">
+        <div className="md:w-1/2 space-y-4 sm:space-y-6 md:space-y-8 text-center md:text-start">
           <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/10 text-[11px] sm:text-sm font-medium border border-white/20 backdrop-blur-sm shadow-xl max-w-full text-balance">
             <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-green-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)] shrink-0"></span>
             <span className="truncate max-w-[280px] xs:max-w-[340px] sm:max-w-none">{current.badge}</span>
@@ -57,13 +63,13 @@ const Hero = ({ setIsLabelModalOpen, onOpenSampleModal, activeProduct }) => {
             {current.subtitle}
           </p>
           <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full max-w-md mx-auto md:mx-0 justify-center md:justify-start">
-            <button onClick={handleOrderClick} className="w-full sm:w-auto text-center bg-gradient-to-r from-yellow-400 to-yellow-500 text-[#00513b] text-sm sm:text-base md:text-lg font-black px-5 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-[0_10px_30px_rgba(250,204,21,0.3)] hover:shadow-[0_15px_40px_rgba(250,204,21,0.5)] transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center">
+            <button type="button" onClick={handleOrderClick} className="w-full sm:w-auto min-h-[44px] text-center bg-gradient-to-r from-yellow-400 to-yellow-500 text-[#00513b] text-sm sm:text-base md:text-lg font-black px-5 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-[0_10px_30px_rgba(250,204,21,0.3)] hover:shadow-[0_15px_40px_rgba(250,204,21,0.5)] transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-200 cursor-pointer">
               {t('hero.orderBtn')}
             </button>
-            <button onClick={onOpenSampleModal} className="w-full sm:w-auto text-center bg-emerald-500/80 hover:bg-emerald-500 text-white text-sm sm:text-base md:text-lg font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-full border border-emerald-300/60 shadow-lg hover:shadow-emerald-500/40 transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center">
+            <button type="button" onClick={onOpenSampleModal} className="w-full sm:w-auto min-h-[44px] text-center bg-emerald-500/80 hover:bg-emerald-500 text-white text-sm sm:text-base md:text-lg font-bold px-5 sm:px-7 py-3 sm:py-3.5 rounded-full border border-emerald-300/60 shadow-lg hover:shadow-emerald-500/40 transform hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-200 cursor-pointer">
               {t('hero.sampleBtn', '📦 원장님 무료 샘플')}
             </button>
-            <button onClick={() => setIsLabelModalOpen(true)} className="w-full sm:w-auto text-center bg-white/10 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-full hover:bg-white/20 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center justify-center">
+            <button type="button" onClick={() => setIsLabelModalOpen(true)} className="w-full sm:w-auto min-h-[44px] text-center bg-white/10 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 sm:py-3 rounded-full hover:bg-white/20 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-300 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer">
               {t('hero.specBtn')}
             </button>
           </div>
@@ -95,9 +101,9 @@ const Hero = ({ setIsLabelModalOpen, onOpenSampleModal, activeProduct }) => {
             </div>
 
             {/* Overlaid Product Badge/Thumbnail */}
-            <div className="absolute -bottom-6 -right-2 w-24 sm:-bottom-10 sm:-right-6 sm:w-36 h-auto drop-shadow-2xl hover:scale-110 transition-transform duration-500 z-30">
+            <div className="absolute -bottom-6 -end-2 w-24 sm:-bottom-10 sm:-end-6 sm:w-36 h-auto drop-shadow-2xl hover:scale-110 transition-transform duration-500 z-30">
               <div className={`${current.badgeColor} text-white text-[10px] sm:text-xs font-bold px-2 py-1 rounded-t-lg text-center shadow-lg`}>{current.badgeText}</div>
-              <img src={current.imgSrc} alt="Product Thumbnail" className={`w-full h-auto object-contain rounded-b-2xl border-4 ${current.borderColor} shadow-xl ${current.bgColor}`} />
+              <img src={current.imgSrc} alt={current.title} className={`w-full h-auto object-contain rounded-b-2xl border-4 ${current.borderColor} shadow-xl ${current.bgColor}`} />
             </div>
           </div>
         </div>

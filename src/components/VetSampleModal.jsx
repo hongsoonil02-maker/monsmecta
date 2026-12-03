@@ -136,11 +136,11 @@ export default function VetSampleModal({ isOpen, onClose }) {
       aria-labelledby="modal-title"
       onClick={(e) => handleBackdropClick(e, onClose)}
     >
-      <div ref={panelRef} tabIndex={-1} className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative border border-blue-100 focus:outline-none">
+      <div ref={panelRef} tabIndex={-1} className="bg-white rounded-2xl max-w-lg w-full max-h-[92dvh] overflow-y-auto p-5 sm:p-6 shadow-2xl relative border border-blue-100 focus:outline-none">
         <button
           onClick={onClose}
           aria-label={t('common.close')}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl font-bold w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none"
+          className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 text-2xl font-bold min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer"
         >
           &times;
         </button>
@@ -210,85 +210,95 @@ export default function VetSampleModal({ isOpen, onClose }) {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3 text-left">
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="sample-hospital" className="block text-xs font-bold text-gray-700 mb-1">
                 {t('sampleModal.hospitalName', '동물병원명 *')}
               </label>
               <input
+                id="sample-hospital"
                 type="text"
+                autoComplete="organization"
                 required
                 value={form.hospitalName}
                 onChange={(e) => setForm({ ...form, hospitalName: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label htmlFor="sample-vet" className="block text-xs font-bold text-gray-700 mb-1">
                   {t('sampleModal.vetName', '원장님 성함 *')}
                 </label>
                 <input
+                  id="sample-vet"
                   type="text"
+                  autoComplete="name"
                   required
                   value={form.vetName}
                   onChange={(e) => setForm({ ...form, vetName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label htmlFor="sample-phone" className="block text-xs font-bold text-gray-700 mb-1">
                   {t('sampleModal.phone', '연락처 *')}
                 </label>
                 <input
+                  id="sample-phone"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   required
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                  className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="sample-address" className="block text-xs font-bold text-gray-700 mb-1">
                 {t('sampleModal.address', '샘플 배송 주소 *')}
               </label>
               <input
+                id="sample-address"
                 type="text"
+                autoComplete="street-address"
                 required
                 value={form.address}
                 onChange={(e) => setForm({ ...form, address: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label htmlFor="sample-category" className="block text-xs font-bold text-gray-700 mb-1">
                 {t('sampleModal.category', '신청 구분')}
               </label>
               <select
+                id="sample-category"
                 value={form.requestType}
                 onChange={(e) => setForm({ ...form, requestType: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white font-medium"
+                className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white font-medium"
               >
                 <option value="신제품 시제품 2종 키트 (헤파맥스 100ml + 레날디톡스 100ml)">
-                  🎁 [신제품 시제품 2종 키트] 헤파맥스 100ml + 레날디톡스 100ml
+                  {t('sampleModal.optKit2', '🎁 [신제품 시제품 2종 키트] 헤파맥스 100ml + 레날디톡스 100ml')}
                 </option>
                 <option value="몬스멕타 레날디톡스 100ml 시제품 (B.longum 1,000억 CFU)">
-                  💧 [신제품] 몬스멕타 레날디톡스 100ml (신장 요독 디톡스)
+                  {t('sampleModal.optRenal', '💧 [신제품] 몬스멕타 레날디톡스 100ml (신장 요독 디톡스)')}
                 </option>
                 <option value="몬스멕타 헤파맥스 100ml 시제품 (간 기능 개선)">
-                  🧪 [신제품] 몬스멕타 헤파맥스 100ml (간 기능 개선)
+                  {t('sampleModal.optHepamax', '🧪 [신제품] 몬스멕타 헤파맥스 100ml (간 기능 개선)')}
                 </option>
                 <option value="몬스멕타 오리지널 무료 샘플 (100g 2개)">
-                  🌿 몬스멕타 오리지널 무료 샘플 (100g 2개)
+                  {t('sampleModal.type1', '🌿 몬스멕타 오리지널 무료 샘플 (100g 2개)')}
                 </option>
                 <option value="지역 독점 공급권 및 단가 문의">
-                  🔒 병원 공급 단가 및 지역 독점 처방권 문의
+                  {t('sampleModal.type2', '🔒 병원 공급 단가 및 지역 독점 처방권 문의')}
                 </option>
                 <option value="임상 연구 데이터 및 학술 자료 요청">
-                  📚 임상 연구 데이터 및 학술 자료 요청
+                  {t('sampleModal.type3', '📚 임상 연구 데이터 및 학술 자료 요청')}
                 </option>
               </select>
             </div>
@@ -296,7 +306,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg hover:shadow-blue-600/30 transition-all text-sm mt-2 focus:ring-2 focus:ring-blue-500 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+              className="w-full min-h-[44px] py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg hover:shadow-blue-600/30 transition-all text-sm mt-2 focus:ring-2 focus:ring-blue-500 flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
             >
               {isSubmitting ? (
                 <>

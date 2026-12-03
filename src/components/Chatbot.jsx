@@ -122,7 +122,7 @@ export default function Chatbot() {
               <p className="text-[11px] text-[#a3e6cd] leading-tight mt-0.5">{t('chat.subtitle', '수의사 학술·임상 전용 어시스턴트')}</p>
             </div>
           </div>
-          <button onClick={toggleChat} aria-label={t('chat.closeLabel', '챗봇 닫기')} className="text-white/80 hover:text-white min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
+          <button onClick={toggleChat} aria-label={t('chat.closeLabel', '챗봇 닫기')} className="text-white/80 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-400 cursor-pointer">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -133,12 +133,12 @@ export default function Chatbot() {
         <div className="bg-emerald-900/90 text-emerald-100 text-[11px] px-3 py-1.5 border-b border-emerald-800 flex items-center justify-between">
           <span className="flex items-center gap-1">
             <span aria-hidden="true">🌐</span>
-            <span>{t('chat.langNotice', `질문하시면 ${currentLangLabel}로 자동 답변드립니다.`)}</span>
+            <span>{t('chat.langNotice', { lang: currentLangLabel, defaultValue: `질문하시면 ${currentLangLabel}로 자동 답변드립니다.` })}</span>
           </span>
         </div>
 
         {/* 메시지 영역 */}
-        <div role="log" aria-live="polite" aria-label="챗봇 대화 내용" className="flex-1 p-4 overflow-y-auto bg-slate-50 space-y-4">
+        <div role="log" aria-live="polite" aria-label={t('chat.logAria', '챗봇 대화 내용')} className="flex-1 p-4 overflow-y-auto bg-slate-50 space-y-4">
           <div className="flex justify-start">
             <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed bg-white text-slate-800 border border-slate-200 shadow-sm ${isRtl ? 'rounded-br-none' : 'rounded-bl-none'} whitespace-pre-wrap`}>
               {t('chat.greeting', '반갑습니다! 몬스멕타 학술·임상 AI 어시스턴트입니다. 성분, 임상 투여 프로토콜, 타 약물 병용에 대해 무엇이든 질문하세요.')}
