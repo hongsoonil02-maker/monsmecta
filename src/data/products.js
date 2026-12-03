@@ -64,7 +64,7 @@ export const PRODUCTS = {
     name_ko: '몬스멕타 레날 디톡스',
     name_en: 'MONSMECTA RENAL DETOX',
     volume: '100ml',
-    desc: 'B. longum 1,000억 CFU & 나노 몬모릴로나이트 장-신장 축 요독 디톡스 보조제 (100ml)',
+    desc: 'B. longum 1,000억 CFU & 나노 몬모릴로나이트 장-신장 요독 디톡스 보조제 (100ml)',
     icon: '💧',
     color: 'indigo',
     bg: 'hover:bg-indigo-900',
