@@ -52,7 +52,7 @@ for f in sorted(files):
     if raw_m: raw_mat = re.sub(r'<[^>]+>', '', raw_m.group(1)).strip()
     
     target = "반려견 · 반려묘"
-    target_m = re.search(r'대상축종.*?<div[^>]*>(.*?)</div>', c, re.S)
+    target_m = re.search(r'대상동물.*?<div[^>]*>(.*?)</div>', c, re.S)
     if target_m: target = re.sub(r'<[^>]+>', '', target_m.group(1)).strip()
     
     dosage = ""
