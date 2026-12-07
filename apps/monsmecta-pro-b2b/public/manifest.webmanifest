@@ -1,0 +1,16 @@
+{
+  "name": "몬스멕타 프로 (동물병원 파트너스)",
+  "short_name": "몬스멕타 프로",
+  "description": "동물병원 원장님 및 수의사 대상 MONSMECTA B2B 영업·학술 리드 관리 및 AI 맞춤 팔로업 앱",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A192F",
+  "theme_color": "#0A192F",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

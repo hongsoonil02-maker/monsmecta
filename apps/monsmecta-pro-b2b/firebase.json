@@ -1,0 +1,32 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "MONSMECTA Pro Partners",
+        "supportEmail": "hongsoonil02@gmail.com",
+        "authorizedRedirectUris": [
+          "https://monsmecta-pro-b2b.firebaseapp.com/__/auth/handler",
+          "https://monsmecta-pro-b2b.web.app/__/auth/handler",
+          "http://localhost:5175",
+          "http://localhost:5173"
+        ]
+      }
+    }
+  }
+}
