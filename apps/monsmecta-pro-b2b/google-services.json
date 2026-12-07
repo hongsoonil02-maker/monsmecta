@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "188229246863",
+    "project_id": "monsmecta-pro-b2b",
+    "storage_bucket": "monsmecta-pro-b2b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:188229246863:android:7d7fa01ab8c8ee1779b5fa",
+        "android_client_info": {
+          "package_name": "kr.monsmecta.pro"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7K574cREzy68w2_1t4-IJ8UIPCC-GUsg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
