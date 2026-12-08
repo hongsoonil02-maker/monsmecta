@@ -4,7 +4,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
   const { t } = useTranslation();
 
   return (
-    <section id="clinical" className="py-10 sm:py-14 md:py-[68px] bg-slate-100 border-y border-slate-200">
+    <section id="clinical" className="w-full overflow-x-clip py-10 sm:py-14 md:py-[68px] bg-slate-100 border-y border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-6 sm:mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold mb-3 shadow-sm">
@@ -70,11 +70,11 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
         </div>
 
         {activeProduct === 'monsmecta' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
 
           {/* Card 1: LIQI Technology Comparison Table */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-[#00513b] text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
                 <span>{t('clinical.card1_title', '초미세공정 기술 차별성')}</span>
@@ -82,39 +82,34 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
               <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal">
                 {t('clinical.card1_desc', '몬스멕타의 핵심 기술인 올트라파인 초미세공정이 기존 정장지사제 원료와 비교하여 압도적인 성능을 입증합니다.')}
               </p>
-              <div className="flex items-center justify-between gap-2 mb-2 sm:hidden">
-                <span className="text-[11px] text-emerald-700 font-bold flex items-center gap-1 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  <span>👉</span> {t('clinical.scrollHint', '좌우로 스크롤하여 전체 비교')}
-                </span>
-              </div>
-              <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6 scrollbar-hide">
-                <table className="w-full min-w-[400px] sm:min-w-0 text-sm border-collapse table-fixed">
+              <div className="w-full max-w-full overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6">
+                <table className="w-full text-xs sm:text-sm border-collapse table-fixed">
                   <colgroup>
-                    <col style={{width: '28%'}} />
-                    <col style={{width: '28%'}} />
-                    <col style={{width: '22%'}} />
-                    <col style={{width: '22%'}} />
+                    <col style={{width: '23%'}} />
+                    <col style={{width: '31%'}} />
+                    <col style={{width: '23%'}} />
+                    <col style={{width: '23%'}} />
                   </colgroup>
                   <thead>
                     <tr className="bg-[#00513b] text-white">
-                      <th className="px-2 py-3.5 text-center font-bold text-xs break-keep">{t('clinical.table1_col1', '지표')}</th>
-                      <th className="px-2 py-3.5 text-center font-bold text-xs bg-[#003d2b] break-keep">{t('clinical.table1_col2', '몬스멕타 고순도 초미세 나노 몬모릴로나이트')}</th>
-                      <th className="px-2 py-3.5 text-center font-bold text-xs break-keep">{t('clinical.table1_col3', '약품등급 몬모릴로나이트')}</th>
-                      <th className="px-2 py-3.5 text-center font-bold text-xs break-keep">{t('clinical.table1_col4', '일반 몬모릴로나이트')}</th>
+                      <th className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs leading-tight break-words sm:break-keep">{t('clinical.table1_col1', '지표')}</th>
+                      <th className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs leading-tight bg-[#003d2b] break-words sm:break-keep">{t('clinical.table1_col2', '몬스멕타 고순도 초미세 나노 몬모릴로나이트')}</th>
+                      <th className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs leading-tight break-words sm:break-keep">{t('clinical.table1_col3', '약품등급 몬모릴로나이트')}</th>
+                      <th className="px-1 sm:px-2 py-2.5 sm:py-3.5 text-center font-bold text-[10px] sm:text-xs leading-tight break-words sm:break-keep">{t('clinical.table1_col4', '일반 몬모릴로나이트')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr className="border-b border-slate-100 hover:bg-emerald-50/50 transition-colors">
-                      <td className="px-2 py-4 text-center font-bold text-slate-700 text-xs break-words sm:break-keep">{t('clinical.table1_row1_label', '표면적 m²/g')}</td>
-                      <td className="px-2 py-4 text-center font-black text-[#00513b] text-sm bg-emerald-50/80 break-all">{t('clinical.table1_row1_val1', '≥800')}</td>
-                      <td className="px-2 py-4 text-center text-slate-500 text-xs break-all">{t('clinical.table1_row1_val2', '71 *')}</td>
-                      <td className="px-2 py-4 text-center text-slate-500 text-xs break-all">{t('clinical.table1_row1_val3', '≥100')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center font-bold text-slate-700 text-[11px] sm:text-xs break-words sm:break-keep">{t('clinical.table1_row1_label', '표면적 m²/g')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center font-black text-[#00513b] text-xs sm:text-sm bg-emerald-50/80 break-all">{t('clinical.table1_row1_val1', '≥800')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center text-slate-500 text-[11px] sm:text-xs break-all">{t('clinical.table1_row1_val2', '71 *')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center text-slate-500 text-[11px] sm:text-xs break-all">{t('clinical.table1_row1_val3', '≥100')}</td>
                     </tr>
                     <tr className="hover:bg-emerald-50/50 transition-colors">
-                      <td className="px-2 py-4 text-center font-bold text-slate-700 text-xs break-words sm:break-keep">{t('clinical.table1_row2_label', '입자도 (um) D90')}</td>
-                      <td className="px-2 py-4 text-center font-black text-red-600 text-sm bg-emerald-50/80 break-all">{t('clinical.table1_row2_val1', '≤6.5')}</td>
-                      <td className="px-2 py-4 text-center text-slate-500 text-xs break-all">{t('clinical.table1_row2_val2', '≥200')}</td>
-                      <td className="px-2 py-4 text-center text-slate-500 text-xs break-all">{t('clinical.table1_row2_val3', '≥325')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center font-bold text-slate-700 text-[11px] sm:text-xs break-words sm:break-keep">{t('clinical.table1_row2_label', '입자도 (um) D90')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center font-black text-red-600 text-xs sm:text-sm bg-emerald-50/80 break-all">{t('clinical.table1_row2_val1', '≤6.5')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center text-slate-500 text-[11px] sm:text-xs break-all">{t('clinical.table1_row2_val2', '≥200')}</td>
+                      <td className="px-1 sm:px-2 py-3 sm:py-4 text-center text-slate-500 text-[11px] sm:text-xs break-all">{t('clinical.table1_row2_val3', '≥325')}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -149,8 +144,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Card 2: Clinical Efficacy Test Data */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-[#00513b] text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>{t('clinical.card2_title', '임상 효능 시험 데이터')}</span>
@@ -160,7 +155,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
               </p>
               <div className="space-y-3.5">
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 hover:border-emerald-300 transition-colors shadow-sm">
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
                     <span className="font-bold text-slate-800 text-sm break-keep">{t('clinical.table2_row1_label', '곰팡이 독소 (AFB1)')}</span>
                     <span className="text-[#00513b] font-black text-lg">98.5%</span>
                   </div>
@@ -168,7 +163,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                   <p className="text-xs font-bold text-emerald-700">{t('clinical.table2_row1_result', '98.5% 흡착 제거')}</p>
                 </div>
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 hover:border-emerald-300 transition-colors shadow-sm">
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
                     <span className="font-bold text-slate-800 text-sm break-keep">{t('clinical.table2_row2_label', '위내 산도 완충')}</span>
                     <span className="text-[#00513b] font-black text-lg">pH 4.5~5.5</span>
                   </div>
@@ -176,7 +171,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                   <p className="text-xs font-bold text-emerald-700">{t('clinical.table2_row2_result', 'pH 4.5~5.5 유지')}</p>
                 </div>
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 hover:border-emerald-300 transition-colors shadow-sm">
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
                     <span className="font-bold text-slate-800 text-sm break-keep">{t('clinical.table2_row3_label', '임상 회복 속도')}</span>
                     <span className="text-[#00513b] font-black text-base">{t('clinical.table2_row3_value', '회복 단축 보조')}</span>
                   </div>
@@ -184,7 +179,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                   <p className="text-xs font-bold text-emerald-700">{t('clinical.table2_row3_result', '증상 회복 기간 단축에 도움')}</p>
                 </div>
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-200 hover:border-emerald-300 transition-colors shadow-sm">
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="flex items-center justify-between gap-2 flex-wrap mb-1">
                     <span className="font-bold text-slate-800 text-sm break-keep">{t('clinical.table2_row4_label', '바이러스 증식 억제')}</span>
                     <span className="text-[#00513b] font-black text-base">{t('clinical.table2_row4_value', '증식 억제')}</span>
                   </div>
@@ -196,8 +191,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Card 3: Antiviral Effects Table */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-[#00513b] text-white flex items-center justify-center text-sm font-bold shadow-md">3</span>
                 <span>{t('clinical.card3_title', '항바이러스 효과 (바실러스 서브틸리스)')}</span>
@@ -205,45 +200,45 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
               <p className="text-slate-600 mb-6 leading-relaxed text-sm md:text-base font-normal">
                 {t('clinical.card3_desc', 'DNG-1000의 핵심 균주인 Bacillus subtilis MORI가 생산하는 DNJ 성분의 바이러스 계통별 억제 효과입니다.')}
               </p>
-              <div className="w-full overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6">
-                <table className="w-full min-w-[420px] sm:min-w-0 text-sm border-collapse table-fixed">
+              <div className="w-full max-w-full overflow-x-auto rounded-2xl border border-slate-200 shadow-sm mb-6">
+                <table className="w-full text-xs sm:text-sm border-collapse table-fixed">
                   <colgroup>
-                    <col style={{width: '32%'}} />
-                    <col style={{width: '48%'}} />
-                    <col style={{width: '20%'}} />
+                    <col style={{width: '34%'}} />
+                    <col style={{width: '44%'}} />
+                    <col style={{width: '22%'}} />
                   </colgroup>
                   <thead>
                     <tr className="bg-[#00513b] text-white">
-                      <th className="px-1 py-3 text-center font-bold text-xs">{t('clinical.table3_col1', '바이러스 계통')}</th>
-                      <th className="px-1 py-3 text-center font-bold text-xs">{t('clinical.table3_header', '대상 바이러스')}</th>
-                      <th className="px-1 py-3 text-center font-bold text-xs">{t('clinical.table3_col3', '효과')}</th>
+                      <th className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-center font-bold text-[11px] sm:text-xs">{t('clinical.table3_col1', '바이러스 계통')}</th>
+                      <th className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-center font-bold text-[11px] sm:text-xs">{t('clinical.table3_header', '대상 바이러스')}</th>
+                      <th className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-center font-bold text-[11px] sm:text-xs">{t('clinical.table3_col3', '효과')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr className="border-b border-slate-100 hover:bg-emerald-50/50 transition-colors">
-                      <td className="px-1 py-3 text-xs text-slate-500 break-words font-medium">Arteriviridae</td>
-                      <td className="px-1 py-3 text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row1', 'PRRSV (돼지생식기호흡기증후군)')}</td>
-                      <td className="px-1 py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[10px] sm:text-xs text-slate-500 break-words font-medium">Arteriviridae</td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row1', 'PRRSV (돼지생식기호흡기증후군)')}</td>
+                      <td className="px-1 sm:px-2 py-2.5 sm:py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
                     </tr>
                     <tr className="border-b border-slate-100 hover:bg-emerald-50/50 transition-colors">
-                      <td className="px-1 py-3 text-xs text-slate-500 break-words font-medium">Orthomyxoviridae</td>
-                      <td className="px-1 py-3 text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row2', '조류독감 A (AIV)')}</td>
-                      <td className="px-1 py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[10px] sm:text-xs text-slate-500 break-words font-medium">Orthomyxoviridae</td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row2', '조류독감 A (AIV)')}</td>
+                      <td className="px-1 sm:px-2 py-2.5 sm:py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
                     </tr>
                     <tr className="border-b border-slate-100 hover:bg-emerald-50/50 transition-colors">
-                      <td className="px-1 py-3 text-xs text-slate-500 break-words font-medium">Flaviviridae</td>
-                      <td className="px-1 py-3 text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row3', '소 바이러스성 설사병 (BVDV)')}</td>
-                      <td className="px-1 py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[10px] sm:text-xs text-slate-500 break-words font-medium">Flaviviridae</td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row3', '소 바이러스성 설사병 (BVDV)')}</td>
+                      <td className="px-1 sm:px-2 py-2.5 sm:py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
                     </tr>
                     <tr className="border-b border-slate-100 hover:bg-emerald-50/50 transition-colors">
-                      <td className="px-1 py-3 text-xs text-slate-500 break-words font-medium">Peribunyaviridae</td>
-                      <td className="px-1 py-3 text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row4', '아카바네, 아이노 바이러스')}</td>
-                      <td className="px-1 py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[10px] sm:text-xs text-slate-500 break-words font-medium">Peribunyaviridae</td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row4', '아카바네, 아이노 바이러스')}</td>
+                      <td className="px-1 sm:px-2 py-2.5 sm:py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
                     </tr>
                     <tr className="hover:bg-emerald-50/50 transition-colors">
-                      <td className="px-1 py-3 text-xs text-slate-500 break-words font-medium">Rhabdoviridae</td>
-                      <td className="px-1 py-3 text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row5', '소유행열 바이러스 (BEF)')}</td>
-                      <td className="px-1 py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[10px] sm:text-xs text-slate-500 break-words font-medium">Rhabdoviridae</td>
+                      <td className="px-1.5 sm:px-2 py-2.5 sm:py-3 text-[11px] sm:text-xs font-medium text-slate-700 break-words sm:break-keep">{t('clinical.table3_row5', '소유행열 바이러스 (BEF)')}</td>
+                      <td className="px-1 sm:px-2 py-2.5 sm:py-3 text-center"><span className="inline-block bg-emerald-100 text-emerald-800 text-[10px] sm:text-xs font-bold px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap">{t('clinical.table3_effect', '효과 확인')}</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -278,8 +273,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Card 4: Expert Review Meeting Feedback */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-[#00513b] text-white flex items-center justify-center text-sm font-bold shadow-md">4</span>
                 <span>{t('clinical.card4_title', '전문가 리뷰 미팅 피드백')}</span>
@@ -310,10 +305,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
 
         </div>
         ) : activeProduct === 'hepamax' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
           {/* Hepamax Card 1: Key Benefits */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-amber-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
                 <span>{t('clinical.hepamax.c1Title', '간 건강 핵심 효능')}</span>
@@ -355,8 +350,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Hepamax Card 2: Ingredients */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-amber-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>{t('clinical.hepamax.c2Title', '핵심 성분 및 약리기전')}</span>
@@ -425,10 +420,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
         </div>
         ) : activeProduct === 'urinary' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
           {/* Urinary Card 1: Key Benefits */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-3">
                 <span aria-hidden="true">🔬</span>
                 <span>{t('clinical.renal.eyebrow1', '장-신장 축 (Gut-Kidney Axis) 듀얼 디톡스 솔루션')}</span>
@@ -508,8 +503,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Urinary Card 2: Ingredients */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-black mb-3">
                 <span aria-hidden="true">📋</span>
                 <span>{t('clinical.renal.eyebrow2', '라벨 등록 성분량 (1L 기준 공식 포뮬러)')}</span>
@@ -604,10 +599,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
         </div>
         ) : activeProduct === 'probiotics' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
           {/* Probiotics Card 1: Key Benefits */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-blue-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
                 <span>장 건강 핵심 효능</span>
@@ -642,8 +637,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Probiotics Card 2: Ingredients */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-blue-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>핵심 성분 및 약리기전</span>
@@ -682,10 +677,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
         </div>
         ) : activeProduct === 'heartcare' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
           {/* Heartcare Card 1: Key Benefits */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-red-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
                 <span>심장 및 혈행 핵심 효능</span>
@@ -727,8 +722,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Heartcare Card 2: Ingredients */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-red-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>핵심 성분 및 약리기전</span>
@@ -797,10 +792,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
         </div>
         ) : activeProduct === 'jointcare' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
           {/* Jointcare Card 1: Key Benefits */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-blue-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
                 <span>관절 및 연골 핵심 효능</span>
@@ -842,8 +837,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Jointcare Card 2: Ingredients */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-blue-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>핵심 성분 및 약리기전</span>
@@ -912,10 +907,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
         </div>
         ) : activeProduct === 'powerase' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
           {/* Powerase Card 1: Key Benefits */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-orange-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
                 <span>기력·활력 핵심 효능</span>
@@ -957,8 +952,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Powerase Card 2: Ingredients */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-orange-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>핵심 성분 및 약리기전</span>
@@ -1007,10 +1002,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
         </div>
         ) : activeProduct === 'vitaplus' ? (
-        <div className="grid lg:grid-cols-2 gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-10 animate-in fade-in zoom-in-95 duration-300">
           {/* Vitaplus Card 1: Key Benefits */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-yellow-700 text-white flex items-center justify-center text-sm font-bold shadow-md">1</span>
                 <span>종합 비타민 핵심 효능</span>
@@ -1045,8 +1040,8 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           </div>
 
           {/* Vitaplus Card 2: Ingredients */}
-          <div className="bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
-            <div>
+          <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+            <div className="min-w-0">
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-yellow-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>핵심 성분 및 함량 (1L 환산)</span>

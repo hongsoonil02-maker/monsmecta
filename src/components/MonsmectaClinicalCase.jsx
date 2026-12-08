@@ -55,7 +55,7 @@ export default function MonsmectaClinicalCase() {
       </div>
 
       {/* 환축 스펙 & 프로토콜 요약 */}
-      <div className="grid sm:grid-cols-3 gap-4 relative">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 relative">
         <div className="bg-[#002217]/90 p-4 rounded-2xl border border-emerald-900/80 space-y-1">
           <span className="text-[11px] text-emerald-300/80 font-bold uppercase">{t('emergCase.spec1Label', '환축 정보')}</span>
           <p className="text-sm font-bold text-white">{t('emergCase.spec1Title', '55일령 토이푸들 (♂, 0.65kg)')}</p>
@@ -76,7 +76,7 @@ export default function MonsmectaClinicalCase() {
       {/* 4단계 타임라인 */}
       <div className="space-y-4 pt-2 relative">
         <h3 className="text-xs font-bold text-emerald-400 uppercase tracking-wider">{t('emergCase.timelineHeading', '7일 임상 경과 타임라인 (Timeline)')}</h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {timeline.map((step, idx) => (
             <div key={idx} className="bg-[#002217]/90 rounded-2xl p-4 border border-emerald-900/80 space-y-2 relative">
               <div className="flex items-center justify-between">

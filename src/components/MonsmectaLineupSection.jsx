@@ -100,11 +100,11 @@ export default function MonsmectaLineupSection() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-3 gap-6 relative">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
         {lineups.map((item) => (
           <div
             key={item.id}
-            className={`rounded-2xl border ${item.borderColor} bg-gradient-to-b ${item.accentGradient} p-6 flex flex-col justify-between hover:scale-[1.01] transition-transform duration-300 shadow-xl backdrop-blur-sm`}
+            className={`min-w-0 rounded-2xl border ${item.borderColor} bg-gradient-to-b ${item.accentGradient} p-6 flex flex-col justify-between hover:scale-[1.01] transition-transform duration-300 shadow-xl backdrop-blur-sm`}
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
