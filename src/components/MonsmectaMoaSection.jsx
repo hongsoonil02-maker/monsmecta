@@ -69,11 +69,11 @@ export default function MonsmectaMoaSection() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6 relative">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
         {moaModules.map((m) => (
           <div
             key={m.id}
-            className={`rounded-2xl border ${m.border} bg-gradient-to-b ${m.gradient} p-6 flex flex-col justify-between space-y-4 shadow-lg backdrop-blur-sm`}
+            className={`min-w-0 rounded-2xl border ${m.border} bg-gradient-to-b ${m.gradient} p-6 flex flex-col justify-between space-y-4 shadow-lg backdrop-blur-sm`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">

@@ -155,7 +155,7 @@ const OrderForm = ({
                     </span>
                   </div>
                 )}
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label htmlFor="order-hospital-name" className="block text-sm font-bold text-slate-700 mb-2">
                       {isKoreanLang ? t('order.hospital_name') : t('order.intl_clinic_name', '동물병원명 / 기관명 (Clinic or Organization Name)')} <span className="text-red-500">*</span>
@@ -189,7 +189,7 @@ const OrderForm = ({
                 </div>
                 {isKoreanLang ? (
                   <>
-                    <div className="grid md:grid-cols-2 gap-6 mb-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <label htmlFor="order-biz-number" className="block text-sm font-bold text-slate-700">{t('order.biz_number')} <span className="text-red-500">*</span></label>
@@ -230,7 +230,7 @@ const OrderForm = ({
                         />
                       </div>
                     </div>
-                    <div className="grid md:grid-cols-2 gap-6 mb-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                       <div>
                         <label htmlFor="order-biz-category" className="block text-sm font-bold text-slate-700 mb-2">{t('order.biz_category')} <span className="text-red-500">*</span></label>
                         <input
@@ -258,7 +258,7 @@ const OrderForm = ({
                     </div>
                   </>
                 ) : (
-                  <div className="grid md:grid-cols-2 gap-6 mb-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
                       <label htmlFor="order-intl-email" className="block text-sm font-bold text-slate-700 mb-2">
                         {t('order.email', '이메일 (Email)')} <span className="text-red-500">*</span>

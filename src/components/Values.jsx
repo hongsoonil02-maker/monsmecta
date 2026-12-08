@@ -17,7 +17,7 @@ const Values = ({ activeProduct }) => {
           <p className="text-slate-500 text-sm sm:text-base md:text-lg mt-4 sm:mt-6 font-medium max-w-2xl mx-auto leading-relaxed break-keep">{t('values.desc')}</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           <div className="bg-slate-50 p-6 sm:p-8 md:p-10 rounded-3xl border border-slate-100 shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group">
             <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#00513b] text-white rounded-2xl flex items-center justify-center mb-6 text-2xl sm:text-3xl shadow-md group-hover:scale-110 transition-transform">🔒</div>
             <h4 className="text-lg sm:text-xl font-black text-slate-900 mb-3 sm:mb-4 break-keep">{t('values.online')}</h4>
