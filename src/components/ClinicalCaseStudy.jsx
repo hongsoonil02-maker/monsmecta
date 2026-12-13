@@ -461,14 +461,6 @@ export default function ClinicalCaseStudy() {
                 {t('clinicalCase.protocol.targetLabel', '적용 대상')}: {t('clinicalCase.protocol.target', { defaultValue: CLINICAL_CASE_DATA.protocol.target })}
               </p>
             </div>
-
-            <a
-              href="#audio-testimonial"
-              className="min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition-colors shrink-0 shadow-md flex items-center gap-2 border border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 active:scale-95"
-            >
-              <span>{t('clinicalCase.listenCall', '🎙️ 김동준 원장 통화 육성 인터뷰 듣기')}</span>
-              <span className="rtl:rotate-180" aria-hidden="true">↓</span>
-            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 text-start">

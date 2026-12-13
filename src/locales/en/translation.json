@@ -414,15 +414,14 @@
   },
   "sampleModal": {
     "title": "Sample & Prescription Rights Inquiry for Veterinary Directors",
-    "sub": "We will send you a Monsmecta (MONSMECTA) sample kit for exclusive hospital prescription.",
+    "sub": "We will send you a Monsmecta (MONSMECTA) 3-product sample kit (Original, HEPAMAX, RENAL DETOX - 1 bottle each) for exclusive hospital prescription.",
     "hospitalName": "Animal Hospital Name *",
     "vetName": "Director's Name *",
     "phone": "Phone Number *",
     "address": "Sample Delivery Address *",
     "category": "Request Type",
-    "type1": "Free Sample Request (100g x 2)",
     "type2": "Regional Exclusive Supply & Unit Price Inquiry",
-    "type3": "Clinical Research Data Request",
+    "type3": "Clinical Research Data & Academic Materials Request",
     "submitting": "Processing...",
     "submitBtn": "Request a Free Sample Kit",
     "successTitle": "Your request has been submitted!",
@@ -436,9 +435,7 @@
     "alreadyTitle": "Your request has already been submitted!",
     "alreadyDesc": "A request record is saved in this browser. Our veterinary advisory committee will contact you shortly at the address you provided.",
     "resubmit": "Submit again with different details",
-    "optKit2": "🎁 [New 2-Product Prototype Kit] HEPAMAX 100ml + RENAL DETOX 100ml",
-    "optRenal": "💧 [New] MONSMECTA RENAL DETOX 100ml (Uremic Detox)",
-    "optHepamax": "🧪 [New] MONSMECTA HEPAMAX 100ml (Liver Care)"
+    "opt3pack": "🎁 [Free 3-Product Sample Kit] Original + HEPAMAX + RENAL DETOX (1 bottle each)"
   },
   "lineup": {
     "badge": "Official launch of the full 10-product lineup in early September",
@@ -630,7 +627,6 @@
     "archiveTitle": "📹 Sarang Animal Hospital 8 Live Clips Archive",
     "archiveSubtitle": "Raw clinical videos recorded vertically on smartphone. (Click to play in high quality)",
     "protocolSub": "Veterinary Clinical Protocol",
-    "listenCall": "🎙️ Listen to Dr. Kim's Voice Call Interview",
     "videoClose": "Close Video",
     "chartClose": "Close Chart",
     "mineralSafe": "🌿 100% Natural Clay Mineral Formulation (Non-Animal Origin · Halal-Friendly · Zero Steroids · Zero Liver/Kidney Burden)",

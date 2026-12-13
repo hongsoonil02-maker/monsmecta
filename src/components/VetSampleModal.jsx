@@ -1,6 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useModalBehavior, handleBackdropClick } from '../hooks/useModalBehavior';
+import { trackEvent, appendTrackingFields } from '../lib/analytics';
+
+// 기본(대표) 샘플: 오리지널 + 헤파맥스 + 레날디톡스 각 1병 3종 키트
+const DEFAULT_REQUEST_TYPE = '몬스멕타 무료 샘플 3종 키트 (오리지널 + 헤파맥스 + 레날디톡스 각 1병)';
 
 const SUBMISSION_KEY = 'monsmecta_sample_done_v1';
 const LAST_KEY = 'monsmecta_sample_last_v1';
@@ -25,7 +29,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
     vetName: '',
     phone: '',
     address: '',
-    requestType: '신제품 시제품 2종 키트 (헤파맥스 100ml + 레날디톡스 100ml)',
+    requestType: DEFAULT_REQUEST_TYPE,
   });
 
   // 모달 공통 동작 (ESC 닫기, 스크롤 잠금, 포커스 관리)
@@ -35,6 +39,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return;
     requestIdRef.current = genId();
+    trackEvent('sample_modal_open', { request_type: DEFAULT_REQUEST_TYPE });
     const timer = setTimeout(() => {
       let done = null;
       try {
@@ -83,6 +88,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
       formData.append('배송지 주소', form.address);
       formData.append('신청 구분', form.requestType);
       formData.append('접수일시', new Date().toLocaleString('ko-KR'));
+      appendTrackingFields(formData);
 
       const response = await fetch(scriptURL, {
         method: 'POST',
@@ -112,6 +118,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
         localStorage.setItem(SUBMISSION_KEY, JSON.stringify({ hospital: form.hospitalName, phone: normPhone, ts: Date.now() }));
         localStorage.setItem(LAST_KEY, JSON.stringify({ phone: normPhone, ts: Date.now() }));
       } catch { /* ignore */ }
+      trackEvent('sample_request_submit', { request_type: form.requestType });
       setAlreadySubmitted(true);
       setSubmitted(true);
     } catch (error) {
@@ -152,7 +159,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
               {t('sampleModal.title', '수의사 원장님 전용 샘플 & 처방권 문의')}
             </h3>
             <p className="text-xs text-gray-500 mt-1 leading-relaxed break-keep text-center sm:text-start">
-              {t('sampleModal.sub', '동물병원 독점 처방용 몬스멕타(MONSMECTA) 샘플 키트를 보내드립니다.')}
+              {t('sampleModal.sub', '동물병원 독점 처방용 몬스멕타(MONSMECTA) 3종 샘플 키트(오리지널·헤파맥스·레날디톡스 각 1병)를 보내드립니다.')}
             </p>
           </div>
         </div>
@@ -282,17 +289,8 @@ export default function VetSampleModal({ isOpen, onClose }) {
                 onChange={(e) => setForm({ ...form, requestType: e.target.value })}
                 className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white font-medium"
               >
-                <option value="신제품 시제품 2종 키트 (헤파맥스 100ml + 레날디톡스 100ml)">
-                  {t('sampleModal.optKit2', '🎁 [신제품 시제품 2종 키트] 헤파맥스 100ml + 레날디톡스 100ml')}
-                </option>
-                <option value="몬스멕타 레날디톡스 100ml 시제품 (B.longum 1,000억 CFU)">
-                  {t('sampleModal.optRenal', '💧 [신제품] 몬스멕타 레날디톡스 100ml (신장 요독 디톡스)')}
-                </option>
-                <option value="몬스멕타 헤파맥스 100ml 시제품 (간 기능 개선)">
-                  {t('sampleModal.optHepamax', '🧪 [신제품] 몬스멕타 헤파맥스 100ml (간 기능 개선)')}
-                </option>
-                <option value="몬스멕타 오리지널 무료 샘플 (100g 2개)">
-                  {t('sampleModal.type1', '🌿 몬스멕타 오리지널 무료 샘플 (100g 2개)')}
+                <option value={DEFAULT_REQUEST_TYPE}>
+                  {t('sampleModal.opt3pack', '🎁 [무료 샘플 3종 키트] 오리지널 + 헤파맥스 + 레날디톡스 각 1병')}
                 </option>
                 <option value="지역 독점 공급권 및 단가 문의">
                   {t('sampleModal.type2', '🔒 병원 공급 단가 및 지역 독점 처방권 문의')}
