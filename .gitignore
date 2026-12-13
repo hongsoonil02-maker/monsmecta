@@ -32,3 +32,19 @@ public/KakaoTalk_*.jpg
 *.sln
 *.sw?
 __pycache__/
+
+# 개인정보·내부 기밀 자료 (공개 저장소 반입 금지)
+# 병원 연락처 DB·명단
+전국_동물병원_연락처DB*
+몬스멕타_전국 소동물병원*
+대한수의사회_*
+hospital_fax_*sample*
+output/**/00_*연락처*
+# 원장 개인정보가 담긴 주문·샘플 내역
+public/몬스멕타 주문내역.xlsx
+public/샘플신청_라벨인쇄용.xlsx
+# 통화 녹음 원본
+통화 녹음*
+public/assets/kimdongjun-call.m4a
+# 제품 배합비(영업비밀)
+몬스멕타(Monsmecta) 배합비*

@@ -2,6 +2,11 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useModalBehavior, handleBackdropClick } from '../hooks/useModalBehavior';
 
+// 오리지널 배치 품질 이슈로 정상품(2026-12-15 생산) 준비 전까지 오리지널 샘플 신청을 일시 중단한다.
+// 재개 시 ORIGINAL_SAMPLE_PAUSED 를 false 로 되돌린다.
+const ORIGINAL_SAMPLE_PAUSED = true;
+const ORIGINAL_SAMPLE_VALUE = '몬스멕타 오리지널 무료 샘플 (100g 2개)';
+
 const SUBMISSION_KEY = 'monsmecta_sample_done_v1';
 const LAST_KEY = 'monsmecta_sample_last_v1';
 const DONE_TTL = 30 * 24 * 60 * 60 * 1000;
@@ -49,6 +54,11 @@ export default function VetSampleModal({ isOpen, onClose }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // 오리지널 샘플 일시 중단 기간에는 어떤 경로로도 오리지널 샘플 주문이 접수되지 않도록 막는다.
+    if (ORIGINAL_SAMPLE_PAUSED && form.requestType === ORIGINAL_SAMPLE_VALUE) {
+      alert(t('sampleModal.type1Blocked', '오리지널 샘플은 현재 신청이 일시 중단되었습니다. 신제품 시제품 키트(헤파맥스·레날디톡스)로 신청해 주세요.'));
+      return;
+    }
     if (submittingRef.current || isSubmitting) return;
     submittingRef.current = true;
     setIsSubmitting(true);
@@ -291,8 +301,8 @@ export default function VetSampleModal({ isOpen, onClose }) {
                 <option value="몬스멕타 헤파맥스 100ml 시제품 (간 기능 개선)">
                   {t('sampleModal.optHepamax', '🧪 [신제품] 몬스멕타 헤파맥스 100ml (간 기능 개선)')}
                 </option>
-                <option value="몬스멕타 오리지널 무료 샘플 (100g 2개)">
-                  {t('sampleModal.type1', '🌿 몬스멕타 오리지널 무료 샘플 (100g 2개)')}
+                <option value={ORIGINAL_SAMPLE_VALUE} disabled={ORIGINAL_SAMPLE_PAUSED}>
+                  {t('sampleModal.type1paused', '🌿 몬스멕타 오리지널 무료 샘플 (100g 2개) — 신청 일시 중단')}
                 </option>
                 <option value="지역 독점 공급권 및 단가 문의">
                   {t('sampleModal.type2', '🔒 병원 공급 단가 및 지역 독점 처방권 문의')}
@@ -301,6 +311,14 @@ export default function VetSampleModal({ isOpen, onClose }) {
                   {t('sampleModal.type3', '📚 임상 연구 데이터 및 학술 자료 요청')}
                 </option>
               </select>
+              {ORIGINAL_SAMPLE_PAUSED && (
+                <p className="mt-2 text-[11px] sm:text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 leading-relaxed break-keep" role="note">
+                  {t(
+                    'sampleModal.type1Notice',
+                    '리뉴얼·품질 개선으로 오리지널 샘플(100g 2개) 신청이 일시 중단되었습니다. 신제품 시제품 키트(헤파맥스·레날디톡스)로 신청해 주시면 확인 후 발송해 드리겠습니다.'
+                  )}
+                </p>
+              )}
             </div>
 
             <button
