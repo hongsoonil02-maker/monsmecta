@@ -13,6 +13,7 @@ import OrderForm from './components/OrderForm';
 import Footer from './components/Footer';
 import StickyBottomCTA from './components/StickyBottomCTA';
 import useIframeHeight from './hooks/useIframeHeight';
+import { trackEvent, appendTrackingFields } from './lib/analytics';
 import A11yToolbar from './components/A11yToolbar';
 import MonsmectaLineupSection from './components/MonsmectaLineupSection';
 import MonsmectaMoaSection from './components/MonsmectaMoaSection';
@@ -194,6 +195,7 @@ const MonsmectaSNJLanding = () => {
       });
       formData.append('총 결제금액', totalPrice > 0 ? `${totalPrice.toLocaleString()}원` : '1:1 유선 협의');
       formData.append('접수일시', new Date().toLocaleString('ko-KR'));
+      appendTrackingFields(formData);
 
       const response = await fetch(scriptURL, {
         method: 'POST',
@@ -227,6 +229,10 @@ const MonsmectaSNJLanding = () => {
         }));
       } catch { /* ignore */ }
       setIsOrderComplete(true);
+      trackEvent('order_submit', {
+        quantity: totalQuantity,
+        ...(totalPrice > 0 ? { currency: 'KRW', value: totalPrice } : {})
+      });
     } catch (error) {
       console.error('Error!', error.message);
       if (error.name === 'AbortError') {
