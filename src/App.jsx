@@ -9,7 +9,6 @@ import ClinicalEvidence from './components/ClinicalEvidence';
 import ClinicalCaseStudy from './components/ClinicalCaseStudy';
 import Infographics from './components/Infographics';
 import Letter from './components/Letter';
-import AudioTestimonial from './components/AudioTestimonial';
 import OrderForm from './components/OrderForm';
 import Footer from './components/Footer';
 import StickyBottomCTA from './components/StickyBottomCTA';
@@ -289,7 +288,6 @@ const MonsmectaSNJLanding = () => {
         <MonsmectaClinicalCase />
         <Infographics iframeHeights={iframeHeights} />
         <Letter />
-        <AudioTestimonial />
         <OrderForm
           isOrderComplete={isOrderComplete}
           setIsOrderComplete={setIsOrderComplete}
