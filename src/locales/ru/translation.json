@@ -306,12 +306,6 @@
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
   },
-  "collab": {
-    "titleBrand": "Онлайн-ветклиника",
-    "titlePerson": "Пак Сонсэн",
-    "g2Desc": "MONSMECTA {{orig}} вон / HEPAMAX {{hepa}} вон / RENAL {{renal}} вон",
-    "promoApplyBtn": "Применить"
-  },
   "community": {
     "filterAll": "Все",
     "filterDog": "🐶 Собаки",

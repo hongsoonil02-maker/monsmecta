@@ -306,12 +306,6 @@
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
   },
-  "collab": {
-    "titleBrand": "Rumah Sakit Hewan Online",
-    "titlePerson": "Park Seonsaeng",
-    "g2Desc": "MONSMECTA {{orig}} KRW / HEPAMAX {{hepa}} KRW / RENAL {{renal}} KRW",
-    "promoApplyBtn": "Terapkan"
-  },
   "community": {
     "filterAll": "Semua",
     "filterDog": "🐶 Anjing",

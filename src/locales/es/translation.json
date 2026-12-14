@@ -184,18 +184,6 @@
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
   },
-  "collab": {
-    "titleBrand": "Hospital Veterinario Online",
-    "titlePerson": "Park Seonsaeng",
-    "titleSub": "Colaboración Oficial con el Café Naver de 100.000 miembros",
-    "desc": "En colaboración con Park Seonsaeng, mentor de confianza para más de 100.000 tutores, garantizando suministro auténtico y beneficios exclusivos.",
-    "g1Title": "✓ Estándar Auténtico 100ml",
-    "g2Title": "✓ Protección de Precio Recomendado",
-    "g2Desc": "MONSMECTA {{orig}} KRW / HEPAMAX {{hepa}} KRW / RENAL {{renal}} KRW",
-    "g3Title": "✓ Beneficios Exclusivos del Café",
-    "promoPlaceholder": "Código secreto (ej. vettalk)",
-    "promoApplyBtn": "Aplicar"
-  },
   "community": {
     "titlePrefix": "MONSMECTA",
     "titleCase": "Sala de Casos",
