@@ -99,7 +99,7 @@ const A11yToolbar = () => {
       t('hero.title', '임상수의사의 해답, MONSMECTA'),
       t('hero.subtitle', '현장 진료의 까다로운 기준을 통과한 위장관 솔루션.'),
       t('clinicalCase.title', '55일령 발작 환축의 7일간의 기적'),
-      t('clinicalCase.subtitle', '온라인동물병원 박선생 공식 협업 및 실제 임상 치료 일지입니다.')
+      t('clinicalCase.subtitle', '실제 임상 치료 일지입니다.')
     ].join('. ');
 
     const utterance = new SpeechSynthesisUtterance(textToRead);

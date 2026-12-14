@@ -183,12 +183,6 @@
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
   },
-  "collab": {
-    "titleBrand": "Hôpital Vétérinaire en Ligne",
-    "titlePerson": "Park Seonsaeng",
-    "g2Desc": "MONSMECTA {{orig}} KRW / HEPAMAX {{hepa}} KRW / RENAL {{renal}} KRW",
-    "promoApplyBtn": "Appliquer"
-  },
   "community": {
     "titleCase": "Salon des Cas",
     "titlePark": "Conseil Park Seonsaeng",

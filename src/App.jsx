@@ -18,7 +18,6 @@ import A11yToolbar from './components/A11yToolbar';
 import MonsmectaLineupSection from './components/MonsmectaLineupSection';
 import MonsmectaMoaSection from './components/MonsmectaMoaSection';
 import MonsmectaClinicalCase from './components/MonsmectaClinicalCase';
-import VetCollaborationSection from './components/VetCollaborationSection';
 import CommunitySection from './components/CommunitySection';
 
 // 상호작용 이후에만 필요한 컴포넌트는 지연 로딩하여 초기 번들을 줄인다.
@@ -283,7 +282,6 @@ const MonsmectaSNJLanding = () => {
       <Navbar isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} onOpenNoticeModal={() => setIsNoticeModalOpen(true)} onOpenVetInquiryModal={() => setIsVetInquiryModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
       <main id="main-content">
         <Hero setIsLabelModalOpen={setIsLabelModalOpen} onOpenSampleModal={() => setIsSampleModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
-        <VetCollaborationSection />
         <CommunitySection />
         <Lineup setIsLabelModalOpen={setIsLabelModalOpen} onOpenSampleModal={() => setIsSampleModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
         <Values activeProduct={activeProduct} />

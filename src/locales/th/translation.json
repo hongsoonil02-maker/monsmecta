@@ -321,12 +321,6 @@
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
   },
-  "collab": {
-    "titleBrand": "โรงพยาบาลสัตว์ออนไลน์",
-    "titlePerson": "อาจารย์พัค",
-    "g2Desc": "MONSMECTA {{orig}} วอน / HEPAMAX {{hepa}} วอน / RENAL {{renal}} วอน",
-    "promoApplyBtn": "ใช้โค้ด"
-  },
   "community": {
     "filterAll": "ทั้งหมด",
     "filterDog": "🐶 สุนัข",

@@ -338,12 +338,6 @@
     "docuTranscriptShow": "▼ Expand Transcript",
     "docuTranscriptHide": "▲ Collapse"
   },
-  "collab": {
-    "titleBrand": "المستشفى البيطري الإلكتروني",
-    "titlePerson": "بارك سونسينغ",
-    "g2Desc": "MONSMECTA {{orig}} وون / HEPAMAX {{hepa}} وون / RENAL {{renal}} وون",
-    "promoApplyBtn": "تطبيق"
-  },
   "community": {
     "filterAll": "الكل",
     "filterDog": "🐶 كلاب",
