@@ -185,9 +185,9 @@
   },
   "community": {
     "titleCase": "Salon des Cas",
-    "titlePark": "Conseil Park Seonsaeng",
+    "titleExpert": "Conseils d'experts",
     "writeReviewBtn": "Laisser un Avis",
-    "askParkBtn": "Question 1:1",
+    "askExpertBtn": "Question 1:1",
     "tabReview": "Avis Réels (Fecal Score)",
     "tabQna": "Q&R 1:1",
     "filterAll": "Tous",
