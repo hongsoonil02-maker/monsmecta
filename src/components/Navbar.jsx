@@ -193,7 +193,7 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
           </a>
           <a href="#community" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-bold text-teal-800 hover:text-[#00513b] py-1.5 transition-colors flex items-center gap-2">
             <span aria-hidden="true">💬</span>
-            <span>{t('nav.communityMobile', '커뮤니티 & 후기 (박선생 Q&A)')}</span>
+            <span>{t('nav.communityMobile', t('nav.community', '커뮤니티 & 후기'))}</span>
           </a>
           <a href="#values" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1 transition-colors">{t('nav.values')}</a>
           

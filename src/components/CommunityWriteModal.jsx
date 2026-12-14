@@ -84,7 +84,7 @@ const CommunityWriteModal = ({ isOpen, onClose, onAddPost, initialType = 'review
             <h3 id="community-write-modal-title" className="font-black text-base sm:text-xl tracking-tight">
               {postType === 'review'
                 ? t('communityModal.titleReview', '✍️ 몬스멕타 분변 케어 후기 작성')
-                : t('communityModal.titleQna', '🙋 박선생 1:1 건강 상담 질문하기')}
+                : t('communityModal.titleQna', '🙋 1:1 건강 상담 질문하기')}
             </h3>
             <p className="text-xs text-emerald-200 mt-0.5">
               {t('communityModal.subtitle', '회원가입 없이 닉네임으로 간편하게 참여하는 몬스멕타 보호자 라운지')}
@@ -128,7 +128,7 @@ const CommunityWriteModal = ({ isOpen, onClose, onAddPost, initialType = 'review
                   : 'text-slate-500 hover:text-slate-800'
               }`}
             >
-              {t('communityModal.tabQna', '💬 박선생 1:1 상담 질문')}
+              {t('communityModal.tabQna', '💬 1:1 상담 질문')}
             </button>
           </div>
 
@@ -276,7 +276,7 @@ const CommunityWriteModal = ({ isOpen, onClose, onAddPost, initialType = 'review
               placeholder={
                 postType === 'review'
                   ? t('communityModal.contentReviewPh', '급여 전 아이의 상태, 급여 방법, 며칠 만에 변 상태가 어떻게 달라졌는지 솔직한 경험을 공유해 주세요.')
-                  : t('communityModal.contentQnaPh', '아이의 현재 분변 상태(색상, 묽기), 동반 증상, 복용 중인 다른 영양제나 처방약을 함께 적어주시면 박선생님께서 더욱 정확하게 상담해 드립니다.')
+                  : t('communityModal.contentQnaPh', '아이의 현재 분변 상태(색상, 묽기), 동반 증상, 복용 중인 다른 영양제나 처방약을 함께 적어주시면 더욱 정확하게 안내해 드립니다.')
               }
               className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-emerald-600 focus:bg-white outline-none leading-relaxed resize-none"
             />
