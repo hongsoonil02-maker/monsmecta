@@ -37,8 +37,10 @@ export default function MonsmectaLineupSection() {
       description: t('lineup3.hepamax.desc', '장-간 순환계 독소 흡착과 간세포 글루타치온(GSH) 합성을 동시 촉진하는 간 기능 특화 처방'),
       coreIngredients: [
         { label: t('lineup3.hepamax.ing1Label', '오리지널 나노 포뮬러'), val: t('lineup3.hepamax.ing1Val', '나노 몬모릴로나이트 + 1-DNJ 복합 베이스') },
-        { label: t('lineup3.hepamax.ing2Label', '실리마린 (Silymarin)'), val: t('lineup3.hepamax.ing2Val', '밀크씨슬 고농축 유효 추출물') },
-        { label: t('lineup3.hepamax.ing3Label', 'L-메치오닌 (L-Methionine)'), val: t('lineup3.hepamax.ing3Val', '간세포 해독 효소 및 항산화 전구체') }
+        { label: t('lineup3.hepamax.ing2Label', '타우린 (Taurine)'), val: t('lineup3.hepamax.ing2Val', '간 해독 작용 및 항산화 방어') },
+        { label: t('lineup3.hepamax.ing3Label', 'D-소르비톨 (D-Sorbitol)'), val: t('lineup3.hepamax.ing3Val', '지방간 개선 및 대사 에너지 공급') },
+        { label: t('lineup3.hepamax.ing4Label', 'L-메치오닌 · L-라이신'), val: t('lineup3.hepamax.ing4Val', '필수 아미노산 · 간세포 글루타치온 합성 촉진') },
+        { label: t('lineup3.hepamax.ing5Label', '비타민 B12 (Vitamin B12)'), val: t('lineup3.hepamax.ing5Val', '대사 활성화 및 간·신경계 건강 유지') }
       ],
       clinicalData: [
         t('lineup3.hepamax.clin1', '곰팡이독소(아플라톡신 B1) 중독 및 약물성 간 손상 방어'),
