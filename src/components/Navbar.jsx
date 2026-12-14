@@ -46,6 +46,7 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex space-x-8">
           <a href="#about" className="text-sm font-semibold text-slate-600 hover:text-[#00513b] transition-colors">{t('nav.products')}</a>
+          <a href="#values" className="text-sm font-semibold text-slate-600 hover:text-[#00513b] transition-colors">{t('nav.values')}</a>
           <a href="#clinical" className="text-sm font-semibold text-slate-600 hover:text-[#00513b] transition-colors">{t('nav.clinical')}</a>
           <a href="#clinical-case-study" className="text-sm font-bold text-emerald-700 hover:text-emerald-900 transition-colors flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping shrink-0" />
@@ -55,7 +56,6 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
             <span aria-hidden="true">💬</span>
             <span>{t('nav.community', '커뮤니티 & 후기')}</span>
           </a>
-          <a href="#values" className="text-sm font-semibold text-slate-600 hover:text-[#00513b] transition-colors">{t('nav.values')}</a>
         </div>
 
         {/* Right Controls */}
@@ -186,6 +186,7 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
           </div>
 
           <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1.5 transition-colors">{t('nav.products')}</a>
+          <a href="#values" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1.5 transition-colors">{t('nav.values')}</a>
           <a href="#clinical" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1.5 transition-colors">{t('nav.clinical')}</a>
           <a href="#clinical-case-study" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-bold text-emerald-700 hover:text-emerald-900 py-1.5 transition-colors flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true" />
@@ -195,7 +196,6 @@ const Navbar = ({ isMobileMenuOpen, setIsMobileMenuOpen, onOpenNoticeModal, onOp
             <span aria-hidden="true">💬</span>
             <span>{t('nav.communityMobile', t('nav.community', '커뮤니티 & 후기'))}</span>
           </a>
-          <a href="#values" onClick={() => setIsMobileMenuOpen(false)} className="block text-base font-semibold text-slate-700 hover:text-[#00513b] py-1 transition-colors">{t('nav.values')}</a>
           
           <div className="pt-2 space-y-2 border-t border-slate-100">
             <a href="#order" onClick={() => setIsMobileMenuOpen(false)} className="block w-full text-center bg-[#00513b] text-white px-6 py-3 rounded-xl text-sm font-bold shadow-md hover:bg-[#003d2b] transition-all">

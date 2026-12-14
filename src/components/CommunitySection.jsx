@@ -2,6 +2,17 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import CommunityWriteModal from './CommunityWriteModal';
 
+const POSTS_STORAGE_KEY = 'monsmecta_community_posts_v1';
+
+// likes가 빠져 있거나(undefined), NaN·음수·문자열로 저장돼 있어도 항상 안전한 숫자로 복원한다.
+const toSafeLikes = (value) => {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return Math.floor(n);
+};
+
+const withSafeLikes = (post) => ({ ...post, likes: toSafeLikes(post?.likes) });
+
 const INITIAL_REVIEWS = [
   {
     id: 'rev_1',
@@ -76,6 +87,7 @@ const INITIAL_QNA = [
     title: '생후 3개월 된 900g 초소형 아기 강아지인데 급여량이 어떻게 되나요?',
     content: '분양받아 온 지 1주일 되었는데 환경 변화 때문인지 약간 무른변을 봅니다. 1kg도 안 나가는 어린 강아지에게 몬스멕타를 먹여도 안전한지, 하루에 몇 번 얼마나 펌핑해서 먹여야 하는지 알고 싶습니다.',
     createdAt: '2026.11.01',
+    likes: 0,
     comment: {
       author: '몬스멕타 학술팀',
       text: '1kg 미만의 어린 자견은 1회 급여 시 펌프를 반만 살짝 눌러 약 0.5ml를 아침/저녁 식간에 단독으로 급여해 주시면 안전합니다. 몬스멕타는 체내에 흡수되지 않고 물리적으로 점막만 코팅 후 대변으로 배출되므로 어린 자견에게도 매우 안전합니다. 단, 구토나 식욕부진이 동반된다면 단순 식이성이 아닐 수 있으니 내원 진료를 권장합니다.'
@@ -91,6 +103,7 @@ const INITIAL_QNA = [
     title: '평소 먹이는 유산균 영양제와 함께 먹여도 되나요? 시간 간격이 필요한가요?',
     content: '매일 아침 유산균 파우더를 츄르에 섞어주고 있습니다. 몬스멕타도 츄르에 함께 섞어서 먹여도 되는지, 아니면 따로 시간을 띄워서 먹여야 흡수나 효과에 방해가 안 되는지 궁금합니다.',
     createdAt: '2026.10.28',
+    likes: 0,
     comment: {
       author: '몬스멕타 학술팀',
       text: '몬스멕타는 강력한 흡착력과 점막 코팅 능력이 있으므로, 유산균이나 다른 영양제, 처방약과는 최소 1~2시간 이상 시간 간격을 두고 단독 급여하시는 것이 가장 이상적입니다. 예를 들어 유산균은 아침 식사와 함께, 몬스멕타는 식간 공복이나 취침 전에 급여하시면 최상의 시너지를 얻을 수 있습니다.'
@@ -106,6 +119,7 @@ const INITIAL_QNA = [
     title: '대형견 간수치가 경미하게 높은 편인데 헤파맥스 급여 주기와 효과가 궁금합니다.',
     content: '건강검진에서 ALT 수치가 정상 범위 상단에 걸쳐 있어 간보호제를 찾던 중 헤파맥스를 보게 되었습니다. 대형견의 경우 100ml 한 병으로 며칠이나 급여 가능한지, 장기 급여해도 간에 부담이 없는지 여쭙니다.',
     createdAt: '2026.10.22',
+    likes: 0,
     comment: {
       author: '몬스멕타 학술팀',
       text: '헤파맥스는 실리마린, L-메치오닌 및 장-간 순환계 독소 흡착 성분이 복합되어 간세포 항산화와 글루타치온 생성을 돕습니다. 30kg 대형견 기준 1회 4~5ml씩 1일 2회 급여를 권장하며, 체내 대사 부산물 없이 장에서 독소만 끌고 배출되므로 간 대사 부담이 0%에 가깝습니다. 1~2개월 지속 급여 후 혈액검사 재측정을 추천드립니다.'
@@ -121,22 +135,23 @@ const CommunitySection = () => {
   const [likedIds, setLikedIds] = useState([]);
   const [posts, setPosts] = useState(() => {
     try {
-      const saved = localStorage.getItem('monsmecta_community_posts_v1');
+      const saved = localStorage.getItem(POSTS_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
-          return parsed;
+          // 예전 버전이 likes 없이 저장한 글도 숫자로 복원해 NaN 표시를 막는다.
+          return parsed.filter((p) => p && typeof p === 'object').map(withSafeLikes);
         }
       }
     } catch { /* ignore */ }
-    return [...INITIAL_REVIEWS, ...INITIAL_QNA];
+    return [...INITIAL_REVIEWS, ...INITIAL_QNA].map(withSafeLikes);
   });
 
   const handleAddPost = (newPost) => {
-    const updated = [newPost, ...posts];
+    const updated = [withSafeLikes(newPost), ...posts];
     setPosts(updated);
     try {
-      localStorage.setItem('monsmecta_community_posts_v1', JSON.stringify(updated));
+      localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(updated));
     } catch { /* ignore */ }
   };
 
@@ -151,7 +166,7 @@ const CommunitySection = () => {
     .filter((p) => (filterPet === 'all' ? true : p.petType === filterPet));
 
   return (
-    <section id="community" aria-labelledby="community-heading" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <section id="community" aria-labelledby="community-heading" className="py-14 sm:py-20 bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -362,7 +377,7 @@ const CommunitySection = () => {
                 >
                   <span aria-hidden="true">👍</span>
                   <span>{t('community.helpfulBtn', '도움돼요')}</span>
-                  <span>{post.likes + (likedIds.includes(post.id) ? 1 : 0)}</span>
+                  <span>{toSafeLikes(post.likes) + (likedIds.includes(post.id) ? 1 : 0)}</span>
                 </button>
               </div>
             </div>

@@ -282,7 +282,6 @@ const MonsmectaSNJLanding = () => {
       <Navbar isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} onOpenNoticeModal={() => setIsNoticeModalOpen(true)} onOpenVetInquiryModal={() => setIsVetInquiryModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
       <main id="main-content">
         <Hero setIsLabelModalOpen={setIsLabelModalOpen} onOpenSampleModal={() => setIsSampleModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
-        <CommunitySection />
         <Lineup setIsLabelModalOpen={setIsLabelModalOpen} onOpenSampleModal={() => setIsSampleModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
         <Values activeProduct={activeProduct} />
         <ClinicalEvidence activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
@@ -319,6 +318,7 @@ const MonsmectaSNJLanding = () => {
           onResetOrder={handleResetOrder}
           handleCheckout={handleCheckout}
         />
+        <CommunitySection />
         <Footer setLegalType={setLegalType} />
       </main>
 
