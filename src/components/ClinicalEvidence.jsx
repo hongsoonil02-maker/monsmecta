@@ -352,6 +352,10 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
           {/* Hepamax Card 2: Ingredients */}
           <div className="min-w-0 w-full bg-white p-4 sm:p-6 md:p-9 rounded-3xl border border-slate-200 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
             <div className="min-w-0">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black mb-3">
+                <span aria-hidden="true">📋</span>
+                <span>{t('clinical.hepamax.eyebrow2', '라벨 등록 성분량 (본제 1L 기준)')}</span>
+              </div>
               <h3 className="text-xl md:text-2xl font-black text-slate-800 mb-4 flex items-center gap-3 break-keep">
                 <span className="w-9 h-9 rounded-full shrink-0 bg-amber-700 text-white flex items-center justify-center text-sm font-bold shadow-md">2</span>
                 <span>{t('clinical.hepamax.c2Title', '핵심 성분 및 약리기전')}</span>
@@ -364,7 +368,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">D-Sorbitol <span className="text-amber-700 block text-xs">45g</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">D-Sorbitol <span className="text-amber-700 block text-xs">45g<span className="text-slate-400 font-medium"> / 1L</span></span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
                     {t('clinical.hepamax.i1Desc', '담즙 분비 촉진(Choleretic)을 통해 간/담도계 울체 해소 및 체내 독성 물질 배출을 지원합니다.')}
@@ -374,7 +378,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">Taurine <span className="text-amber-700 block text-xs">2,000mg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">Taurine <span className="text-amber-700 block text-xs">2,000mg<span className="text-slate-400 font-medium"> / 1L</span></span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
                     {t('clinical.hepamax.i2Desc', '담즙산 포합(Bile acid conjugation)의 필수 요소로, 간세포막 안정화 및 강력한 항산화·세포 보호 작용을 합니다.')}
@@ -384,7 +388,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">L-methionine <span className="text-amber-700 block text-xs">300mg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">L-methionine <span className="text-amber-700 block text-xs">300mg<span className="text-slate-400 font-medium"> / 1L</span></span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
                     {t('clinical.hepamax.i3Desc', '대표적 항지방간(Lipotropic) 물질이자, 강력한 간 해독 물질인 글루타치온(Glutathione)의 생합성 전구체입니다.')}
@@ -394,7 +398,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">L-lysine HCl <span className="text-amber-700 block text-xs">300mg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">L-lysine HCl <span className="text-amber-700 block text-xs">300mg<span className="text-slate-400 font-medium"> / 1L</span></span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
                     {t('clinical.hepamax.i4Desc', '간내 단백질 합성을 보조하고 면역 체계를 강하게 지원하는 필수 아미노산입니다.')}
@@ -404,7 +408,7 @@ const ClinicalEvidence = ({ activeProduct, setActiveProduct }) => {
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-white hover:border-amber-300 transition-colors">
                   <div className="shrink-0 flex items-center gap-2 sm:w-1/3">
                     <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <h5 className="font-bold text-slate-800 text-sm">Vitamin B12 <span className="text-amber-700 block text-xs">1,000μg</span></h5>
+                    <h5 className="font-bold text-slate-800 text-sm">Vitamin B12 <span className="text-amber-700 block text-xs">1,000μg<span className="text-slate-400 font-medium"> / 1L</span></span></h5>
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed sm:w-2/3 border-l-0 sm:border-l border-slate-200 sm:pl-3">
                     {t('clinical.hepamax.i5Desc', '간 손상 및 만성 소화기 질환 시 고갈되는 조효소로, 간세포 재생 및 에너지 대사를 촉진합니다.')}
