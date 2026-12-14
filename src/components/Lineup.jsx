@@ -58,13 +58,7 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
               </div>
             </div>
 
-            <div className="flex sm:flex-row md:flex-col items-center md:items-end justify-between gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 shrink-0 md:min-w-[180px]">
-              <div className="flex items-baseline gap-2">
-                <span className="text-xs text-slate-500 font-semibold">{t('lineup.retailPriceLabel', '권장소비자가')}</span>
-                <span className="text-lg sm:text-xl font-black text-emerald-800 tracking-tight">
-                  {PRODUCTS.monsmecta.retail_price.toLocaleString()}{t('lineup.currencyUnit', '원')}
-                </span>
-              </div>
+            <div className="flex items-center justify-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 shrink-0 md:min-w-[180px]">
               <button
                 onClick={() => {
                   setActiveProduct('monsmecta');
@@ -94,20 +88,6 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
                   </div>
                   <p className="text-[10px] text-slate-400 mb-2 font-mono uppercase tracking-wider">{product.name_en}</p>
                   <p className="text-xs text-slate-600 leading-relaxed break-keep">{t(`products.${product.id}.desc`, { defaultValue: product.desc })}</p>
-                  
-                  {/* 소비자 권장가격 표기 */}
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
-                    <span className="text-[11px] text-slate-500 font-semibold">{t('lineup.retailPriceLabel', '권장소비자가')}</span>
-                    {product.retail_price ? (
-                      <span className="text-sm font-black text-emerald-800 tracking-tight">
-                        {product.retail_price.toLocaleString()}{t('lineup.currencyUnit', '원')}
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 select-none">
-                        <span>{t('lineup.comingSoonShort', '출시 예정')}</span>
-                      </span>
-                    )}
-                  </div>
                 </div>
                 <div className="space-y-2 mt-auto">
                   {product.isComingSoon ? (

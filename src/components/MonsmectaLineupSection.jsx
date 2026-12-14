@@ -1,6 +1,5 @@
 
 import { useTranslation } from 'react-i18next';
-import { PRODUCTS } from '../data/products';
 
 export default function MonsmectaLineupSection() {
   const { t } = useTranslation();
@@ -148,14 +147,6 @@ export default function MonsmectaLineupSection() {
             </div>
 
             <div className="pt-5 border-t border-emerald-800/60 mt-6 space-y-2">
-              {PRODUCTS[item.productKey]?.retail_price && (
-                <div className="text-[11px] text-emerald-200/90 flex items-center justify-between">
-                  <span>{t('lineup.retailPriceLabel', '권장소비자가')}</span>
-                  <strong className="text-amber-300 font-black text-sm">
-                    {PRODUCTS[item.productKey].retail_price.toLocaleString()}{t('lineup.currencyUnit', '원')}
-                  </strong>
-                </div>
-              )}
               <div className="text-[11px] text-emerald-200/80 flex items-center justify-between">
                 <span>{t('lineup3.burdenLabel', '간·신장 대사 부담')}</span>
                 <strong className="text-emerald-300 font-black text-xs">{t('lineup3.burdenValue', '0% (체외 배출)')}</strong>
