@@ -14,7 +14,7 @@ const Lineup = ({ setIsLabelModalOpen, setActiveProduct, onOpenSampleModal }) =>
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
             </span>
-            {t('lineup.badge', '9월 초 10종 라인업 공식 런칭 예정')}
+            {t('lineup.badge', '3종 정식 처방 중 · 신제품 순차 출시')}
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 mb-4 tracking-tight">
             <Trans
