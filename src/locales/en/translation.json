@@ -668,7 +668,7 @@
       "s3Step": "Step 3: Hepatic Detox & Relapse-Free Discharge",
       "s3Product": "MONSMECTA + HEPAMAX",
       "s3Dosage": "1ml MONSMECTA + 1ml HEPAMAX BID PO",
-      "s3Detail": "Clears toxin-stressed hepatocytes with silymarin, milk thistle, and methionine (HEPAMAX) for complete recovery without relapse."
+      "s3Detail": "Clears toxin-stressed hepatocytes with a taurine, D-sorbitol, L-methionine, and nano-montmorillonite complex (HEPAMAX) for complete recovery without relapse."
     },
     "docuTranscriptAria": "Full documentary transcript text",
     "transcript": {
@@ -836,7 +836,7 @@
         "productType": "MONSMECTA HEPAMAX",
         "title": "For a large dog with mildly elevated liver ALT, how is HEPAMAX dosed?",
         "content": "Our checkup showed borderline high ALT. How long does a 100ml bottle last for a 32kg dog, and is long-term use safe for the liver?",
-        "commentText": "HEPAMAX combines silymarin, L-methionine, and gut-liver toxin binders to support glutathione synthesis. For a 30kg dog, 4–5ml twice daily is recommended with near-zero hepatic metabolic burden."
+        "commentText": "HEPAMAX combines taurine, D-sorbitol, L-methionine, L-lysine, vitamin B12, and gut-liver toxin binders to support hepatocyte antioxidant defense and glutathione synthesis. For a 30kg dog, 4–5ml twice daily is recommended with near-zero hepatic metabolic burden."
       }
     }
   },
@@ -941,10 +941,14 @@
       "desc": "Liver-specialized formula combining enterohepatic toxin adsorption with hepatocyte glutathione (GSH) synthesis.",
       "ing1Label": "Original Nano Formula",
       "ing1Val": "Nano Montmorillonite + 1-DNJ base complex",
-      "ing2Label": "Silymarin",
-      "ing2Val": "Concentrated Milk Thistle active extract",
-      "ing3Label": "L-Methionine",
-      "ing3Val": "Hepatic detox enzyme & antioxidant precursor",
+      "ing2Label": "Taurine",
+      "ing2Val": "Hepatic detoxification & antioxidant defense",
+      "ing3Label": "D-Sorbitol",
+      "ing3Val": "Fatty liver improvement & metabolic energy supply",
+      "ing4Label": "L-Methionine · L-Lysine",
+      "ing4Val": "Essential amino acids · promotes hepatocyte glutathione synthesis",
+      "ing5Label": "Vitamin B12",
+      "ing5Val": "Metabolic activation & liver/nerve health support",
       "clin1": "Protects against aflatoxin B1 mycotoxicosis and drug-induced liver injury",
       "clin2": "Blocks portal endotoxins and activates hepatocyte glutathione (GSH)",
       "clin3": "Boosts live-vaccine seroconversion in immunocompromised pups from 33% to 90%"
