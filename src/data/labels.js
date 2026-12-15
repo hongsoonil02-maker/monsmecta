@@ -4,7 +4,7 @@ export const LABEL_DATA = {
     trademark_app_no: "50/041,096",
     desc: "연변 시 장 기능 개선 및 정장 작용에 뛰어난",
     feed1: "1일 두당 2~4ml",
-    feed2: "5~7일간 경구 급여",
+    feed2: "5~7일간 경구 급여 · 고점도 전용 펌프 1펌핑 ≒ 약 2ml",
     feed3: "개, 고양이, 반려동물",
     ingredients_title: "성분(5가지 복합체)",
     ingredients: [
@@ -36,7 +36,7 @@ export const LABEL_DATA = {
     product_name: "몬스멕타 헤파맥스(HEPAMAX)",
     desc: "간 기능 개선 및 항병 보조제",
     feed1: "1일 두당 2~4ml (체중에 따라 조절)",
-    feed2: "식후 경구 급여 권장",
+    feed2: "식후 경구 급여 권장 · 고점도 전용 펌프 1펌핑 ≒ 약 2ml",
     feed3: "개, 고양이 등 반려동물 적용",
     ingredients_title: "핵심 5가지 복합 성분",
     ingredients: [
@@ -100,7 +100,7 @@ export const LABEL_DATA = {
     product_name: "몬스멕타 레날디톡스(RENAL DETOX)",
     desc: "신장 요독 흡착 및 비피도박테리움 롱검 장-신장 축 디톡스 보조제",
     feed1: "1일 2회 급여 (체중에 맞춰 적정량 급여)",
-    feed2: "음수량을 늘려주며 사료 또는 직접 경구 급여 권장",
+    feed2: "음수량을 늘려주며 경구 급여 권장 · 고점도 전용 펌프 1펌핑 ≒ 약 2ml",
     feed3: "개, 고양이 등 반려동물 적용",
     ingredients_title: "핵심 5대 장-신장 축 복합 포뮬러 (1L 기준)",
     ingredients: [

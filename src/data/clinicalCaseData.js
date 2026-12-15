@@ -182,7 +182,7 @@ export const CLINICAL_CASE_DATA = {
       {
         step: "1단계 : 즉각적 장내 독소 흡착 & 장벽 보호",
         product: "몬스멕타 (MONSMECTA)",
-        dosage: "1회 1~2 pump 경구 직투여 (하루 2~4회)",
+        dosage: "1회 1~2ml 경구 직투여 (하루 2~4회 · 고점도 전용 펌프 1펌핑 ≒ 약 2ml)",
         detail: "내원 즉시 파보·코로나 감별 후 1pump 직투여. 초미세 몬모릴로나이트가 장내 세균 독소(Endotoxin)를 즉각 흡착 배출하고 장점막에 보호막 형성."
       },
       {

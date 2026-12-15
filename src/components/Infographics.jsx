@@ -29,7 +29,7 @@ const Infographics = ({ iframeHeights }) => {
       id: 'scenario',
       title: t('infographics.tab3', '🩺 원내 임상 처방 시나리오'),
       sub: t('infographics.tab3_sub', '급·만성 소화기 질환별 단계적 투약 가이드'),
-      iframeSrc: `${import.meta.env.BASE_URL}assets/monsmecta_scenario_${lang}.html?v=8.3`,
+      iframeSrc: `${import.meta.env.BASE_URL}assets/monsmecta_scenario_${lang}.html?v=8.4`,
       titleAttr: t('infographics.iframe3'),
       height: iframeHeights.scenario ? `${iframeHeights.scenario}px` : '1800px'
     }

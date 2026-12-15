@@ -323,7 +323,7 @@
     "product_name": "Monsmecta (MONSMECTA)",
     "desc": "Improves bowel function and intestinal health",
     "feed1": "✅ 2~4ml per animal per day",
-    "feed2": "✅ Oral administration for 5~7 days",
+    "feed2": "✅ Oral administration for 5~7 days · high-viscosity pump: 1 pump ≒ approx. 2ml",
     "feed3": "✅ Applicable to all animal species including dogs, cats, birds, small mammals, and reptiles",
     "ingredients_title": "5 Key Compound Ingredients",
     "ing1_title": "1) Bacillus subtilis:",
@@ -415,7 +415,8 @@
   },
   "sampleModal": {
     "title": "Sample & Prescription Rights Inquiry for Veterinary Directors",
-    "sub": "We will send you a Monsmecta (MONSMECTA) 3-product sample kit (Original, HEPAMAX, RENAL DETOX - 1 bottle each) for exclusive hospital prescription.",
+    "sub": "We will send you 2 bottles of Monsmecta Original (MONSMECTA ORIGINAL, 100ml) free of charge for exclusive hospital prescription.",
+    "pumpNote": "※ Original · HepaMax · Renal Detox all use the high-viscosity pump: 1 pump ≒ approx. 2ml. Spare 1ml pumps may still be shipped alongside, so a label can read 1 pump = 1ml — please confirm dosing in ml.",
     "hospitalName": "Animal Hospital Name *",
     "vetName": "Director's Name *",
     "phone": "Phone Number *",
@@ -424,7 +425,7 @@
     "type2": "Regional Exclusive Supply & Unit Price Inquiry",
     "type3": "Clinical Research Data & Academic Materials Request",
     "submitting": "Processing...",
-    "submitBtn": "Request a Free Sample Kit",
+    "submitBtn": "Request a Free Sample",
     "successTitle": "Your request has been submitted!",
     "successDesc": "Our veterinary advisory committee will promptly ship the Monsmecta sample and clinical trial report to the address you provided.",
     "confirmBtn": "OK",
@@ -436,7 +437,7 @@
     "alreadyTitle": "Your request has already been submitted!",
     "alreadyDesc": "A request record is saved in this browser. Our veterinary advisory committee will contact you shortly at the address you provided.",
     "resubmit": "Submit again with different details",
-    "opt3pack": "🎁 [Free 3-Product Sample Kit] Original + HEPAMAX + RENAL DETOX (1 bottle each)"
+    "optOriginal": "🎁 [Free Sample] Monsmecta Original (100ml) × 2 bottles"
   },
   "lineup": {
     "badge": "3 products now available · new products rolling out",
@@ -660,7 +661,7 @@
       "target": "Young puppies (~55 days old) / Patients unable to swallow tablets / Acute idiopathic enteric toxicosis",
       "s1Step": "Step 1: Immediate Toxin Adsorption & Mucosal Barrier",
       "s1Product": "MONSMECTA",
-      "s1Dosage": "1–2 pumps PO directly, 2–4 times daily",
+      "s1Dosage": "1–2ml PO directly, 2–4 times daily (high-viscosity pump: 1 pump ≒ approx. 2ml)",
       "s1Detail": "Administer 1 pump immediately after negative Parvo/Corona screening. Ultra-fine montmorillonite adsorbs endotoxins and coats the intestinal mucosa.",
       "s2Step": "Step 2: Mucosal Immunity & Electrolyte Balance Boost",
       "s2Product": "With Beta-Glucan Powder",
@@ -672,6 +673,7 @@
       "s3Detail": "Clears toxin-stressed hepatocytes with a taurine, D-sorbitol, L-methionine, and nano-montmorillonite complex (HEPAMAX) for complete recovery without relapse."
     },
     "docuTranscriptAria": "Full documentary transcript text",
+    "pumpNote": "※ Dosage records in the handwritten charts and videos were made in July–August 2026 with the previous 1ml pump. Current shipments use a high-viscosity pump delivering ≒ 2ml per pump, so please confirm dosing in ml.",
     "transcript": {
       "p1": "[Prologue 0:00–0:12] Actual clinical treatment log by Dr. Dong-Jun Kim: the 7-day miraculous recovery documentary of a 55-day-old puppy.",
       "p2": "[STEP 1 Admission 0:12–0:26] Evening of July 28, 2026: a tiny Toy Poodle arrived unable to stand, trembling violently—a critical case where euthanasia was even considered.",
@@ -821,7 +823,7 @@
         "productType": "MONSMECTA (Original)",
         "title": "What is the dosage for a tiny 3-month-old 900g puppy?",
         "content": "We brought our puppy home a week ago and stools are slightly soft from stress. Is MONSMECTA safe under 1kg and how much should we give?",
-        "commentText": "For puppies under 1kg, gently press half a pump (~0.5ml) alone between morning and evening meals. It is not absorbed systemically and exits safely in stool. Seek vet care if vomiting or anorexia appears."
+        "commentText": "For puppies under 1kg, give about 0.5ml alone between morning and evening meals (a quarter press, since the high-viscosity pump delivers ≒ 2ml per pump). It is not absorbed systemically and exits safely in stool. Seek vet care if vomiting or anorexia appears."
       },
       "qna_2": {
         "author": "Lovely Cat",

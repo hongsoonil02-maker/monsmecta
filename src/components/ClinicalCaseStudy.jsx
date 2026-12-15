@@ -479,6 +479,10 @@ export default function ClinicalCaseStudy() {
               </div>
             ))}
           </div>
+
+          <p className="mt-4 sm:mt-5 text-[11px] sm:text-xs text-slate-500 leading-relaxed break-keep text-start">
+            {t('clinicalCase.pumpNote', '※ 자필 차트와 직캠 속 투약 기록은 2026년 7~8월 기존 1ml 펌프로 처방된 기록입니다. 현재 출하 제품은 고점도 전용 펌프가 적용되어 1펌핑 ≒ 약 2ml가 토출되므로, 급여량은 ml 기준으로 확인해 주세요.')}
+          </p>
         </section>
 
       </div>

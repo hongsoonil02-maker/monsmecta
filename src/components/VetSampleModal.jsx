@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useModalBehavior, handleBackdropClick } from '../hooks/useModalBehavior';
 import { trackEvent, appendTrackingFields } from '../lib/analytics';
 
-// 기본(대표) 샘플: 오리지널 + 헤파맥스 + 레날디톡스 각 1병 3종 키트
-const DEFAULT_REQUEST_TYPE = '몬스멕타 무료 샘플 3종 키트 (오리지널 + 헤파맥스 + 레날디톡스 각 1병)';
+// 기본(대표) 샘플: 2026-12-15부터 몬스멕타 오리지널(100ml) 2병으로 변경
+const DEFAULT_REQUEST_TYPE = '몬스멕타 무료 샘플 - 오리지널(100ml) 2병';
 
 const SUBMISSION_KEY = 'monsmecta_sample_done_v1';
 const LAST_KEY = 'monsmecta_sample_last_v1';
@@ -159,7 +159,10 @@ export default function VetSampleModal({ isOpen, onClose }) {
               {t('sampleModal.title', '수의사 원장님 전용 샘플 & 처방권 문의')}
             </h3>
             <p className="text-xs text-gray-500 mt-1 leading-relaxed break-keep text-center sm:text-start">
-              {t('sampleModal.sub', '동물병원 독점 처방용 몬스멕타(MONSMECTA) 3종 샘플 키트(오리지널·헤파맥스·레날디톡스 각 1병)를 보내드립니다.')}
+              {t('sampleModal.sub', '동물병원 독점 처방용 몬스멕타 오리지널(MONSMECTA ORIGINAL, 100ml) 2병을 무료로 보내드립니다.')}
+            </p>
+            <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1.5 leading-relaxed break-keep text-center sm:text-start">
+              {t('sampleModal.pumpNote', '※ 오리지널·헤파맥스·레날디톡스 모두 고점도 전용 펌프 적용으로 1펌핑 ≒ 약 2ml 토출됩니다. 기존 1ml 펌프 여분이 병행 출하되면 라벨 표기(1펌프 = 1ml)와 다를 수 있으니 급여량은 ml 기준으로 확인해 주세요.')}
             </p>
           </div>
         </div>
@@ -290,7 +293,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
                 className="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white font-medium"
               >
                 <option value={DEFAULT_REQUEST_TYPE}>
-                  {t('sampleModal.opt3pack', '🎁 [무료 샘플 3종 키트] 오리지널 + 헤파맥스 + 레날디톡스 각 1병')}
+                  {t('sampleModal.optOriginal', '🎁 [무료 샘플] 몬스멕타 오리지널(100ml) 2병')}
                 </option>
                 <option value="지역 독점 공급권 및 단가 문의">
                   {t('sampleModal.type2', '🔒 병원 공급 단가 및 지역 독점 처방권 문의')}
