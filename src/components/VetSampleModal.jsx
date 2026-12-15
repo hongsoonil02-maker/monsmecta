@@ -162,7 +162,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
               {t('sampleModal.sub', '동물병원 독점 처방용 몬스멕타 오리지널(MONSMECTA ORIGINAL, 100ml) 2병을 무료로 보내드립니다.')}
             </p>
             <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1.5 leading-relaxed break-keep text-center sm:text-start">
-              {t('sampleModal.pumpNote', '※ 고점도 전용 펌프 적용으로 1펌핑 ≒ 약 2ml 토출됩니다. 라벨 표기(1펌프 = 1ml)와 다르니 급여량은 ml 기준으로 확인해 주세요.')}
+              {t('sampleModal.pumpNote', '※ 오리지널·헤파맥스·레날디톡스 모두 고점도 전용 펌프 적용으로 1펌핑 ≒ 약 2ml 토출됩니다. 기존 1ml 펌프 여분이 병행 출하되면 라벨 표기(1펌프 = 1ml)와 다를 수 있으니 급여량은 ml 기준으로 확인해 주세요.')}
             </p>
           </div>
         </div>
