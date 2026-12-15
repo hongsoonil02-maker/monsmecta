@@ -19,6 +19,7 @@ import MonsmectaLineupSection from './components/MonsmectaLineupSection';
 import MonsmectaMoaSection from './components/MonsmectaMoaSection';
 import MonsmectaClinicalCase from './components/MonsmectaClinicalCase';
 import CommunitySection from './components/CommunitySection';
+import FAQSection from './components/FAQSection';
 
 // 상호작용 이후에만 필요한 컴포넌트는 지연 로딩하여 초기 번들을 줄인다.
 const Chatbot = lazy(() => import('./components/Chatbot'));
@@ -318,6 +319,7 @@ const MonsmectaSNJLanding = () => {
           onResetOrder={handleResetOrder}
           handleCheckout={handleCheckout}
         />
+        <FAQSection />
         <CommunitySection />
         <Footer setLegalType={setLegalType} />
       </main>

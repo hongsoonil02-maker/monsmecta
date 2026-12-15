@@ -2,3 +2,31 @@ User-agent: *
 Allow: /
 
 Sitemap: https://monsmecta.kr/sitemap.xml
+
+# 생성형 검색(AI) 크롤러 명시 허용 — 사이트 정본 요약은 https://monsmecta.kr/llms.txt
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /

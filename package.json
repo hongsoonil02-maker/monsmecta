@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/check-encoding.cjs && vite build",
+    "build": "node scripts/check-encoding.cjs && vite build && node scripts/prerender_home.js",
     "lint": "eslint src",
     "check:encoding": "node scripts/check-encoding.cjs",
     "preview": "vite preview",
