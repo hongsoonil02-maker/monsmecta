@@ -35,66 +35,177 @@
   <meta name="twitter:description" content="서울대 수의대 자문단 검증 고순도 나노 몬모릴로나이트 장 점막 케어 솔루션 · 동물병원 전용 B2B 처방 보조제." />
   <meta name="twitter:image" content="https://monsmecta.kr/assets/og_image.jpg?v=20261117" />
 
-  <!-- 구조화 데이터 (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "name": "에스앤제이 동물병원",
-        "url": "https://monsmecta.kr/",
-        "logo": "https://monsmecta.kr/assets/sj_logo.png"
-      },
-      {
-        "@type": "Product",
-        "name": "몬스멕타 (MONSMECTA)",
-        "description": "동물병원 전용 B2B 처방 솔루션. 장 점막 보호 및 소화기 케어 보조제.",
-        "brand": {
-          "@type": "Brand",
-          "name": "MONSMECTA"
-        },
-        "category": "동물병원 전용 처방 보조제",
-        "url": "https://monsmecta.kr/"
+  <!-- 구조화 데이터 (JSON-LD)
+       정본 엔티티: (주)한국아그로 = https://monsmecta.kr/#organization (제조·브랜드 운영)
+       에스앤제이 동물병원 = https://snj-vet.com/#hospital (임상·처방 거점, @id 참조로 정본화)
+       FAQPage는 화면 FAQ(src/data/faqs.js)와 1:1 — scripts/prerender_home.js가 빌드 시 주입 -->
+  <script id="entity-schema" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://monsmecta.kr/#organization",
+      "name": "(주)한국아그로",
+      "url": "https://monsmecta.kr/",
+      "logo": "https://monsmecta.kr/assets/sj_logo.png",
+      "sameAs": [
+        "https://www.agrokorea.net/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+82-2-6949-5708",
+        "contactType": "customer service",
+        "areaServed": "KR",
+        "availableLanguage": [
+          "Korean"
+        ]
       }
-    ]
-  }
+    },
+    {
+      "@type": "VeterinaryCare",
+      "@id": "https://snj-vet.com/#hospital",
+      "name": "에스앤제이 동물병원",
+      "alternateName": "Dr. S&J Animal Hospital",
+      "url": "https://snj-vet.com/",
+      "telephone": "+82-31-321-6562",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "선장1로 98-8 포곡읍",
+        "addressLocality": "용인시",
+        "addressRegion": "경기도",
+        "addressCountry": "KR"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://monsmecta.kr/#product",
+      "name": "몬스멕타 (MONSMECTA)",
+      "alternateName": [
+        "Monsmecta",
+        "몬스멕타 오리지널"
+      ],
+      "description": "동물병원 전용 B2B 처방 솔루션. 고순도 초미세 나노 몬모릴로나이트와 특허 균주(Bacillus subtilis MORI) DNJ 복합 배합으로 장 점막 보호 및 소화기 케어를 돕는 반려동물용 보조사료.",
+      "image": [
+        "https://monsmecta.kr/assets/og_image.jpg"
+      ],
+      "brand": {
+        "@type": "Brand",
+        "name": "MONSMECTA"
+      },
+      "manufacturer": {
+        "@id": "https://monsmecta.kr/#organization"
+      },
+      "category": "동물병원 전용 처방 보조사료",
+      "url": "https://monsmecta.kr/",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "동물병원 수의사 (B2B 처방·공급)"
+      },
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "사료성분등록번호",
+          "value": "제XX9UY0145호"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "제품 유형",
+          "value": "보조사료 / 미생물제 / 액상 / 반려동물용"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "급여 방법",
+          "value": "1일 두당 2~4ml, 5~7일간 경구 급여"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "펌프 용량",
+          "value": "고점도 전용 펌프 1펌핑 ≒ 약 2ml"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "유통 원칙",
+          "value": "동물병원 전용 — 온라인·오픈마켓·펫샵 유통 배제"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "유통기한",
+          "value": "제조일로부터 18개월"
+        }
+      ],
+      "hasVariant": [
+        {
+          "@type": "Product",
+          "name": "몬스멕타 오리지널 (MONSMECTA ORIGINAL)",
+          "sku": "MONSMECTA-ORIGINAL-100ML",
+          "size": "100ml",
+          "description": "장 점막 보호·정장 작용. 파보·로타·코로나 등 장 질환 저항력 향상에 도움.",
+          "manufacturer": {
+            "@id": "https://monsmecta.kr/#organization"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "몬스멕타 헤파맥스 (MONSMECTA HEPAMAX)",
+          "sku": "MONSMECTA-HEPAMAX-100ML",
+          "size": "100ml",
+          "description": "간 기능 개선·간세포 재생 보조. 몬모릴로나이트·타우린·D-소르비톨·L-라이신·L-메티오닌·비타민B12 복합.",
+          "manufacturer": {
+            "@id": "https://monsmecta.kr/#organization"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "몬스멕타 레날디톡스 (MONSMECTA RENAL DETOX)",
+          "sku": "MONSMECTA-RENAL-100ML",
+          "size": "100ml",
+          "description": "장-신장 축 요독 디톡스. 비피도박테리움 롱검 1,000억 CFU와 나노 몬모릴로나이트 복합.",
+          "manufacturer": {
+            "@id": "https://monsmecta.kr/#organization"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://monsmecta.kr/#website",
+      "url": "https://monsmecta.kr/",
+      "name": "몬스멕타 공식 홈페이지",
+      "publisher": {
+        "@id": "https://monsmecta.kr/#organization"
+      },
+      "inLanguage": "ko-KR"
+    }
+  ]
+}
   </script>
   <script id="geo-weekly-ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
+  "@id": "https://monsmecta.kr/#clinical-guide",
+  "url": "https://monsmecta.kr/",
   "headline": "동물병원 처방용 나노 몬모릴로나이트 — 몬스멕타 (Monsmecta) 수의학 임상 가이드",
+  "inLanguage": "ko-KR",
   "author": {
     "@type": "Person",
-    "name": "홍순일 원장 (에스앤제이동물병원)"
+    "name": "홍순일 원장 (에스앤제이 동물병원)"
   },
   "reviewedBy": {
-    "@type": "VeterinaryCare",
-    "@id": "https://monsmecta.kr/#hospital",
-    "name": "에스앤제이동물병원"
+    "@id": "https://snj-vet.com/#hospital"
   },
   "publisher": {
-    "@type": "Organization",
-    "@id": "https://monsmecta.kr/#organization",
-    "name": "에스앤제이동물병원",
-    "url": "https://monsmecta.kr/"
+    "@id": "https://monsmecta.kr/#organization"
+  },
+  "isPartOf": {
+    "@id": "https://monsmecta.kr/#website"
   },
   "mainEntity": {
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "동물병원 처방용 나노 몬모릴로나이트 발생 시 1차 응급 대처 요령은?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "체온을 보온하고 사람 지사제 투여를 금하며, 체내 흡수율 0%의 초미세 나노 몬모릴로나이트 겔로 장 점막을 코팅해 독소를 물리적으로 흡착 배출한 뒤 수의사 진료를 병행합니다."
-        }
-      }
-    ]
+    "@id": "https://monsmecta.kr/#product"
   }
 }
-</script>
+  </script>
 </head>
 
 <body>
