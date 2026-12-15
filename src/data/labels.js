@@ -4,7 +4,7 @@ export const LABEL_DATA = {
     trademark_app_no: "50/041,096",
     desc: "연변 시 장 기능 개선 및 정장 작용에 뛰어난",
     feed1: "1일 두당 2~4ml",
-    feed2: "5~7일간 경구 급여",
+    feed2: "5~7일간 경구 급여 · 고점도 전용 펌프 1펌핑 ≒ 약 2ml",
     feed3: "개, 고양이, 반려동물",
     ingredients_title: "성분(5가지 복합체)",
     ingredients: [
