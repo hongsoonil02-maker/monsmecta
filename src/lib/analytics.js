@@ -15,7 +15,10 @@ const GA_ID_PATTERN = /^G-[A-Z0-9]{4,}$/;
 
 // GA4 측정 ID를 여기에 붙여넣으면 코드 배포만으로 수집이 시작된다. (예: 'G-ABC1234DEF')
 // 비워두면 `import.meta.env.VITE_GA_MEASUREMENT_ID` 를 사용한다.
-const HARDCODED_GA_MEASUREMENT_ID = '';
+//
+// 몬스멕타 전용 속성(parvogel.kr 의 G-TCS7K95KBC 와 분리). index.html <head> 의 gtag 태그와
+// 같은 ID 이며, 그 태그가 이미 있으면 initAnalytics() 는 중복 주입을 건너뛰고 이벤트만 보낸다.
+const HARDCODED_GA_MEASUREMENT_ID = 'G-E05C8HBQB8';
 
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 
