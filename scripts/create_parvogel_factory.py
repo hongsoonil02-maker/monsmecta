@@ -10,9 +10,8 @@ const path = require('path');
 
 // 파보겔 실시간 구매 링크
 const STORE_LINKS = {
-  naver: 'https://smartstore.naver.com/petschury/products/13718496355',
-  naver_profile: 'https://smartstore.naver.com/petschury/profile',
   coupang: 'https://www.coupang.com/vp/products/9690739565?itemId=28983118193&vendorItemId=95912261090',
+  gmarket: 'https://item.gmarket.co.kr/Item?goodscode=4876751217',
   landing: 'https://parvogel.kr'
 };
 
@@ -33,7 +32,7 @@ const shortsScripts = [
 자막: "바이러스 장염으로 인한 장 점막 붕괴와 내독소 쇼크 위기."
 [00:06 - 00:09] (영상: 집중 케어 프로토콜 안내)
 자막: "골든타임을 지켜낸 7일간의 기록. 프로필 링크에서 확인하세요."
-🔗 댓글 고정: "쿠팡 로켓배송 / 네이버 스마트스토어에서 [파보겔] 검색"
+🔗 댓글 고정: "쿠팡 로켓배송 / G마켓에서 [파보겔] 검색"
 #강아지장염 #파보장염 #강아지설사 #파보겔 #반려견응급`
   },
   {
@@ -51,8 +50,8 @@ const shortsScripts = [
 자막: "원터치 펌프를 입안에 대고 살짝 펌핑! 꿀꺽 삼키는 놀라운 기호성."
 [00:08 - 00:13] (영상: 혓바닥으로 낼름거리며 만족스럽게 삼키고 턱을 토닥여주는 장면)
 자막: "특허 원터치 용기로 초보 집사도 1초 만에 급여 완료!"
-🔗 구매처: 쿠팡·네이버 [파보겔] 100ml / 500ml
-#파보겔 #강아지약먹이기 #강아지장영양제 #스마트스토어펫츄리 #쿠팡로켓`
+🔗 구매처: 쿠팡·G마켓 [파보겔] 100ml / 500ml
+#파보겔 #강아지약먹이기 #강아지장영양제 #G마켓 #쿠팡로켓`
   },
   {
     ep: 3,
@@ -67,7 +66,7 @@ const shortsScripts = [
 자막: "3일 동안 곡기를 끊었던 아이가 맞나요...?"
 [00:03 - 00:07] (영상: 밥그릇 바닥까지 싹싹 핥아먹는 기적의 컷)
 자막: "장 환경이 살아나면 식욕은 저절로 폭발합니다."
-🔗 구매 링크: 네이버 스마트스토어 펫츄리 (프로필 링크)
+🔗 구매 링크: 공식 홈페이지 (프로필 링크)
 #강아지먹방 #강아지식욕부진 #장염극복 #파보겔`
   },
   {
@@ -93,20 +92,20 @@ const shortsScripts = [
 // 2. 네이버 블로그 체험단 & 찐후기 작성 가이드라인 원고
 const blogReviewGuide = {
   title: '[체험단/구매평 이벤트] 파보겔 내돈내산 & 찐후기 작성 시 N포인트 100% 페이백 가이드',
-  target: '네이버 블로그 인플루언서 / 스마트스토어 구매자',
+  target: '네이버 블로그 인플루언서 / 온라인 구매자',
   content: `[블로그 필수 키워드]
-#파보겔 #강아지파보장염 #강아지물설사 #초소형견약먹이기 #펫츄리 #강아지장영양제
+#파보겔 #강아지파보장염 #강아지물설사 #초소형견약먹이기 #G마켓 #강아지장영양제
 
 [작성 가이드라인]
 1. [도입부]: 갑작스러운 묽은 변/설사 증상과 주사기 급여의 어려움 언급 (주사기 거부감, 흘림 등)
 2. [제품 특장점]:
    - 일반 가루약과 달리 '원터치 펌프형'이라 입가에 대고 살짝 누르면 1초 만에 꿀꺽!
    - 바이러스 및 유해 독소 흡착 배출 성분 함유
-   - 네이버 스마트스토어 '펫츄리' 또는 쿠팡 로켓배송으로 다음 날 바로 수령
+   - G마켓 또는 쿠팡 로켓배송으로 다음 날 바로 수령
 3. [급여 사진/영상 필수]:
    - 펌핑하는 사진 또는 강아지가 거부감 없이 핥아먹는 영상 1컷 이상
 4. [구매 링크 삽입]:
-   - 네이버 스마트스토어: ${STORE_LINKS.naver}
+   - G마켓 공식몰: ${STORE_LINKS.gmarket}
    - 쿠팡: ${STORE_LINKS.coupang}`
 };
 
@@ -147,7 +146,7 @@ fs.writeFileSync(path.join(outDir, 'mobio_sales_brief.json'), JSON.stringify(mob
 // 사람이 바로 복사해서 쓸 수 있는 통합 텍스트 파일
 const combinedTxt = `========================================================
   PARVOGEL 마케팅 컨텐츠 및 자동 배포 원고
-  (스마트스토어 펫츄리 / 쿠팡 / 엠오바이오 대리점)
+  (G마켓 / 쿠팡 / 엠오바이오 대리점)
 ========================================================
 
 [1] 유튜브 쇼츠 / 인스타그램 릴스 4대 숏폼 대본
@@ -222,7 +221,7 @@ class ParvogelMarketingMaster:
                     'platform': ['YouTube Shorts', 'Instagram Reels', 'TikTok'],
                     'title': s['title'],
                     'video_asset': s['video'],
-                    'cta_link': 'https://smartstore.naver.com/petschury/products/13718496355'
+                    'cta_link': 'https://item.gmarket.co.kr/Item?goodscode=4876751217'
                 })
             manifest_file = os.path.join(self.output_dir, 'parvogel_shorts_manifest.json')
             with open(manifest_file, 'w', encoding='utf-8') as f:
@@ -253,7 +252,7 @@ bat_code = """@echo off
 chcp 65001 > nul
 echo ========================================================
 echo   PARVOGEL 마케팅 컨텐츠 생성 및 자동 배포 공장 가동
-echo   (스마트스토어 펫츄리 / 쿠팡 / 엠오바이오 총판 지원)
+echo   (G마켓 / 쿠팡 / 엠오바이오 총판 지원)
 echo ========================================================
 echo.
 echo [1/2] 숏폼 대본, 네이버 블로그 후기 가이드, 엠오바이오 원고 생성 중...

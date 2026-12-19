@@ -256,7 +256,7 @@ export default function ParvogelClinicalDocumentary() {
                 </div>
                 <div className="flex items-center gap-2 p-2.5 rounded-xl bg-white/5 border border-white/5">
                   <span className="text-blue-400 font-bold">✓</span>
-                  <span><strong>공식 판매처:</strong> 쿠팡 로켓배송 / 네이버 스마트스토어 익일 수령</span>
+                  <span><strong>공식 판매처:</strong> 쿠팡 로켓배송 / G마켓 공식몰 익일 수령</span>
                 </div>
               </div>
             </div>
@@ -264,12 +264,12 @@ export default function ParvogelClinicalDocumentary() {
             {/* 구매 전환 CTA 버튼들 */}
             <div className="pt-4 border-t border-white/10 space-y-2.5">
               <a
-                href="https://smartstore.naver.com/petschury/products/13718496355"
+                href="https://item.gmarket.co.kr/Item?goodscode=4876751217"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm transition-all shadow-lg flex items-center justify-center gap-2"
               >
-                <span>🟢 네이버 스마트스토어(펫츄리) 즉시 구매</span>
+                <span>🛡️ G마켓 공식몰 즉시 구매</span>
                 <span>➔</span>
               </a>
               <a
