@@ -30,6 +30,8 @@ export default function VetSampleModal({ isOpen, onClose }) {
     phone: '',
     address: '',
     requestType: DEFAULT_REQUEST_TYPE,
+    // (선택) 동물병원 전용 공급가·제품 안내 수신 동의 — 미체크여도 샘플 신청 가능
+    marketingConsent: false,
   });
 
   // 모달 공통 동작 (ESC 닫기, 스크롤 잠금, 포커스 관리)
@@ -87,6 +89,7 @@ export default function VetSampleModal({ isOpen, onClose }) {
       formData.append('연락처', form.phone);
       formData.append('배송지 주소', form.address);
       formData.append('신청 구분', form.requestType);
+      formData.append('marketingConsent', form.marketingConsent ? 'Y' : 'N');
       formData.append('접수일시', new Date().toLocaleString('ko-KR'));
       appendTrackingFields(formData);
 
@@ -118,7 +121,10 @@ export default function VetSampleModal({ isOpen, onClose }) {
         localStorage.setItem(SUBMISSION_KEY, JSON.stringify({ hospital: form.hospitalName, phone: normPhone, ts: Date.now() }));
         localStorage.setItem(LAST_KEY, JSON.stringify({ phone: normPhone, ts: Date.now() }));
       } catch { /* ignore */ }
-      trackEvent('sample_request_submit', { request_type: form.requestType });
+      trackEvent('sample_request_submit', {
+        request_type: form.requestType,
+        marketing_consent: form.marketingConsent ? 'yes' : 'no',
+      });
       setAlreadySubmitted(true);
       setSubmitted(true);
     } catch (error) {
@@ -219,6 +225,22 @@ export default function VetSampleModal({ isOpen, onClose }) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3 text-left">
+            <div
+              role="note"
+              aria-label={t('sampleModal.scheduleTitle', '무료 샘플 발송 일정 안내')}
+              className="flex items-start gap-2.5 rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-3"
+            >
+              <span aria-hidden="true" className="text-base leading-none mt-0.5 select-none">📦</span>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-blue-900 leading-snug break-keep">
+                  {t('sampleModal.scheduleTitle', '무료 샘플 발송 일정 안내')}
+                </p>
+                <p className="text-[11px] sm:text-xs text-blue-800 mt-0.5 leading-relaxed break-keep">
+                  {t('sampleModal.scheduleNote', '접수 확인 후 영업일 기준 1~2일 내 순차 발송 · 택배 무료배송 (주말·공휴일 제외)')}
+                </p>
+              </div>
+            </div>
+
             <div>
               <label htmlFor="sample-hospital" className="block text-xs font-bold text-gray-700 mb-1">
                 {t('sampleModal.hospitalName', '동물병원명 *')}
@@ -303,6 +325,28 @@ export default function VetSampleModal({ isOpen, onClose }) {
                 </option>
               </select>
             </div>
+
+            <label
+              htmlFor="sample-marketing-consent"
+              className="flex items-start gap-2.5 rounded-xl border border-gray-200 bg-gray-50 px-3.5 py-3 cursor-pointer hover:bg-gray-100/80 transition-colors"
+            >
+              <input
+                id="sample-marketing-consent"
+                name="marketingConsent"
+                type="checkbox"
+                checked={form.marketingConsent}
+                onChange={(e) => setForm({ ...form, marketingConsent: e.target.checked })}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600 cursor-pointer"
+              />
+              <span className="min-w-0">
+                <span className="block text-xs font-bold text-gray-800 leading-snug break-keep">
+                  {t('sampleModal.marketingConsent', '(선택) 동물병원 전용 공급가 및 제품 안내 수신 동의')}
+                </span>
+                <span className="block text-[11px] text-gray-500 mt-1 leading-relaxed break-keep">
+                  {t('sampleModal.marketingConsentNote', '선택 항목으로, 동의하지 않아도 무료 샘플 신청이 가능합니다. 동의 시 동물병원 전용 공급가·제품 소식을 문자·이메일로 안내드리며, 언제든 수신 거부할 수 있습니다.')}
+                </span>
+              </span>
+            </label>
 
             <button
               type="submit"
