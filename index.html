@@ -36,7 +36,6 @@
   <meta name="twitter:image" content="https://monsmecta.kr/assets/og_image.jpg?v=20261117" />
 
   <!-- Google Analytics 4 — 몬스멕타(monsmecta.kr) 전용 속성.
-       파보겔(parvogel.kr)의 측정 ID(G-TCS7K95KBC)와는 절대 공유하지 않는다(브랜드·계정 분리).
        이 태그가 페이지에 있으면 src/lib/analytics.js 는 중복 주입을 건너뛰고 이벤트만 보낸다. -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-E05C8HBQB8" data-monsmecta-ga4="true"></script>
   <script>
@@ -47,7 +46,7 @@
   </script>
 
   <!-- Microsoft Clarity — 몬스멕타 전용 프로젝트(zudsbx4cl5).
-       파보겔 프로젝트(zi3higndpj)와 분리되어 있으며, 텍스트 마스킹은 Clarity 기본값을 따른다. -->
+       텍스트 마스킹은 Clarity 기본값을 따른다. -->
   <script>
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -57,7 +56,7 @@
   </script>
 
   <!-- 구조화 데이터 (JSON-LD)
-       정본 엔티티: (주)한국아그로 = https://monsmecta.kr/#organization (제조·브랜드 운영)
+       정본 엔티티: 에스앤제이동물병원 = https://monsmecta.kr/#organization (브랜드 운영·공급)
        에스앤제이 동물병원 = https://snj-vet.com/#hospital (임상·처방 거점, @id 참조로 정본화)
        FAQPage는 화면 FAQ(src/data/faqs.js)와 1:1 — scripts/prerender_home.js가 빌드 시 주입 -->
   <script id="entity-schema" type="application/ld+json">
@@ -67,15 +66,15 @@
     {
       "@type": "Organization",
       "@id": "https://monsmecta.kr/#organization",
-      "name": "(주)한국아그로",
+      "name": "에스앤제이동물병원",
       "url": "https://monsmecta.kr/",
       "logo": "https://monsmecta.kr/assets/sj_logo.png",
       "sameAs": [
-        "https://www.agrokorea.net/"
+        "https://snj-vet.com/"
       ],
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+82-2-6949-5708",
+        "telephone": "+82-31-321-6562",
         "contactType": "customer service",
         "areaServed": "KR",
         "availableLanguage": [
