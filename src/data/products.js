@@ -4,7 +4,7 @@ export const PRODUCTS = {
     name_ko: '몬스멕타 (오리지널)',
     name_en: 'MONSMECTA (ORIGINAL)',
     volume: '100ml',
-    desc: '동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) 등 반려동물 소화기 케어',
+    desc: '동물병원 전용 처방 솔루션 · 반려동물 가정상비약 · 활기명수 — 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) 등 반려동물 소화기 케어',
     icon: '🧪',
     color: 'emerald',
     bg: 'hover:bg-emerald-900',
