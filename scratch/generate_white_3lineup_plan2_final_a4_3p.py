@@ -348,7 +348,7 @@ def build_front_html(prod: dict, pets_uri: str, badge_html: str = '') -> str:
     badge_line = f'\n  {badge_html}' if badge_html else ''
     return f"""<section class="front front-a {sub_cls}" contenteditable="true">{badge_line}
   <div class="a-top-row">
-    <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
+    <span class="a-tag"><span class="a-tag-t">S&amp;J ADVANCED VET FORMULA</span></span>
   </div>
   <div class="a-hero">
     <div class="a-sub-desc">{prod['tagline']}</div>
@@ -835,6 +835,11 @@ body {
   padding: 0.42mm 1.15mm 0.48mm 1.15mm;
   letter-spacing: -0.015em;
   white-space: nowrap;
+}
+/* 헤더 알약 글씨 정중앙 정렬: 알약 테두리 안쪽 윗선↔대문자 윗선 == 대문자 아랫선↔테두리 안쪽 아랫선 (2400dpi 실측 ±0.015mm) */
+.a-tag-t {
+  display: block;
+  transform: translateY(0.190mm);
 }
 .a-hero {
   width: 100%;
@@ -1365,7 +1370,7 @@ body {
 }
 .bk-badge-co.maker {
   background: var(--c-deep);
-  --bk-badge-ty: 0.16mm;
+  --bk-badge-ty: 0.12mm;
 }
 .bk-badge-t {
   display: block;

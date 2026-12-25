@@ -343,6 +343,11 @@ body {
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
+/* 헤더 알약 글씨 정중앙 정렬: 알약 테두리 안쪽 윗선↔대문자 윗선 == 대문자 아랫선↔테두리 안쪽 아랫선 (2400dpi 실측 ±0.015mm) */
+.a-tag-t {
+  display: block;
+  transform: translateY(0.190mm);
+}
 .a-hero {
   width: 100%;
   height: 15.8mm;
@@ -872,7 +877,7 @@ body {
 }
 .bk-badge-co.maker {
   background: var(--c-deep);
-  --bk-badge-ty: 0.16mm;
+  --bk-badge-ty: 0.12mm;
 }
 .bk-badge-t {
   display: block;
@@ -1011,7 +1016,7 @@ body {
         fill="#EA6B16" fill-opacity="0.22" stroke="#D85A0A" stroke-width="1.4" stroke-linejoin="round"/>
 </svg></div>
   <div class="a-top-row">
-    <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
+    <span class="a-tag"><span class="a-tag-t">S&amp;J ADVANCED VET FORMULA</span></span>
   </div>
   <div class="a-hero">
     <div class="a-sub-desc">간 기능 보호 및 해독 활성화 보조제</div>
@@ -1143,7 +1148,7 @@ body {
         fill="#EA6B16" fill-opacity="0.22" stroke="#D85A0A" stroke-width="1.4" stroke-linejoin="round"/>
 </svg></div>
   <div class="a-top-row">
-    <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
+    <span class="a-tag"><span class="a-tag-t">S&amp;J ADVANCED VET FORMULA</span></span>
   </div>
   <div class="a-hero">
     <div class="a-sub-desc">간 기능 보호 및 해독 활성화 보조제</div>
