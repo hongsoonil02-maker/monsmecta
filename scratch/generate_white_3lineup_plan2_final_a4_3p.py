@@ -5,13 +5,20 @@ import re
 import shutil
 from playwright.sync_api import sync_playwright
 
-ROOT = r'c:\Users\master\monsmecta_landing'
+ROOT = os.environ.get('MONSMECTA_ROOT', r'c:\Users\master\monsmecta_landing')
+if not os.path.isdir(ROOT):
+    # 사내 Windows 경로가 없는 환경(예: CI/리눅스)에서는 스크립트 위치 기준 저장소 루트를 사용
+    ROOT = str(pathlib.Path(__file__).resolve().parent.parent)
 LOGO_PATH = os.path.join(ROOT, 'public', 'assets', 'labels', 'monsmecta_label_sj_logo.png')
 PETS_PATH = os.path.join(ROOT, 'public', 'assets', 'labels', 'monsmecta_front_pets.jpg')
 OUT_DIR = os.path.join(ROOT, 'public', 'assets', 'labels')
 DIST_DIR = os.path.join(ROOT, 'dist', 'assets', 'labels')
-DESKTOP_PRINT_DIR = r'c:\Users\master\Desktop\몬스멕타_3종_화이트형_안2_수정본_인쇄용(117x78mm_A4_2구)'
-ART_DIR = r'C:\Users\master\.gemini\antigravity\brain\cacb210e-6377-4186-9128-20025d75e8f6'
+if os.name == 'nt':
+    DESKTOP_PRINT_DIR = os.environ.get('MONSMECTA_PRINT_DIR', r'c:\Users\master\Desktop\몬스멕타_3종_화이트형_안2_수정본_인쇄용(117x78mm_A4_2구)')
+    ART_DIR = os.environ.get('MONSMECTA_ART_DIR', r'C:\Users\master\.gemini\antigravity\brain\cacb210e-6377-4186-9128-20025d75e8f6')
+else:
+    DESKTOP_PRINT_DIR = os.environ.get('MONSMECTA_PRINT_DIR')
+    ART_DIR = os.environ.get('MONSMECTA_ART_DIR', os.path.join(ROOT, 'scratch', '_verify_art'))
 
 
 PRODUCTS = [
@@ -25,7 +32,7 @@ PRODUCTS = [
         'color_name': '에메랄드 그린',
         'formula_pill': '몬모릴로나이트 · 특허균주 MORI · 5종 복합체',
         'pill_cls': '',
-        'pill_ty': '0.10mm',
+        'pill_ty': '0.16mm',
         'front_effects': [
             '장 관련 질환 저항력 향상에 도움',
             '면역 기능 및 건강 상태 유지에 도움',
@@ -41,7 +48,7 @@ PRODUCTS = [
             ('Ⅱ.', '면역 기능 및 건강 상태 유지에 도움'),
             ('Ⅲ.', '장 기능 개선 및 정장 작용에 도움'),
         ],
-        'back_core': 'DNJ (1-deoxynojirimycin) · 특허균주<br/>Bacillus subtilis MORI (Patent No. 201180042602.8)',
+        'back_core': 'DNJ (1-deoxynojirimycin) · 특허균주<br/><span class="bk-nowrap-tight">Bacillus subtilis MORI (Patent No. 201180042602.8)</span>',
         'tokens': {
             'band': '#046c4e',
             'tint': '#d1fae5',
@@ -61,7 +68,7 @@ PRODUCTS = [
         'color_name': '번트 오렌지',
         'formula_pill': '1L 기준 · 몬모릴로나이트 · 타우린 2,000mg · D-소르비톨 45g',
         'pill_cls': 'pill-dense',
-        'pill_ty': '-0.12mm',
+        'pill_ty': '-0.02mm',
         'front_effects': [
             '간 기능 보호 및 지방간 개선에 도움',
             '간 해독 활성화 및 장 건강 개선에 도움',
@@ -411,6 +418,7 @@ body {
   border-bottom: 0.25mm solid #cbd5e1;
   padding-bottom: 2mm;
   margin-bottom: auto;
+  min-height: 18.64mm;
   flex: none;
 }
 .a4-guide-ttl {
@@ -795,7 +803,7 @@ body {
   background: rgba(255, 255, 255, 0.96);
   border: 0.26mm solid var(--c-border);
   border-radius: 1.5mm;
-  padding: 1.18mm 1.25mm;
+  padding: 1.235mm 1.25mm 1.125mm 1.25mm;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -849,7 +857,7 @@ body {
   display: inline-flex;
   align-items: center;
   line-height: 1;
-  transform: translateY(-0.10mm);
+  transform: translateY(-0.133mm);
 }
 .a-volume small {
   display: inline-flex;
@@ -858,7 +866,7 @@ body {
   font-size: 4.9pt;
   font-weight: 800;
   color: var(--c-primary);
-  transform: translateY(-0.26mm);
+  transform: translateY(-0.293mm);
 }
 
 /* ========================================================= */
@@ -981,13 +989,17 @@ body {
 .nw {
   white-space: nowrap;
 }
+.bk-nowrap-tight {
+  white-space: nowrap;
+  letter-spacing: -0.055em;
+}
 
 .bk-dose {
   margin-top: auto;
   background: var(--c-pale);
   border: 0.20mm solid var(--c-border);
   border-radius: 0.9mm;
-  padding: 0.72mm 0.65mm 0.40mm 0.65mm;
+  padding: 0.56mm 0.65mm 0.56mm 0.65mm;
   flex: none;
 }
 .bk-dose-ttl {
@@ -1014,7 +1026,7 @@ body {
   background: #fff1f2;
   border: 0.20mm solid #fecdd3;
   border-radius: 0.9mm;
-  padding: 0.54mm 0.65mm 0.48mm 0.65mm;
+  padding: 0.585mm 0.65mm 0.435mm 0.65mm;
   flex: none;
 }
 .bk-warn-ttl {
@@ -1076,10 +1088,10 @@ body {
   margin-top: 1.56mm;
   border: 0.20mm solid var(--c-deep);
   border-radius: 0.85mm;
-  padding: 0.42mm 0.58mm 0.62mm 0.58mm;
+  padding: 0.515mm 0.58mm 0.525mm 0.58mm;
   display: flex;
   flex-direction: column;
-  gap: 0.68mm;
+  gap: 0.658mm;
   background: #ffffff;
   flex: none;
 }
@@ -1088,7 +1100,7 @@ body {
   flex-direction: column;
   gap: 0.22mm;
   border-bottom: 0.14mm solid #e2e8f0;
-  padding-bottom: 0.42mm;
+  padding-bottom: 0.442mm;
 }
 .bk-logo {
   width: 2.50mm;
@@ -1272,8 +1284,11 @@ def inspect_pdf(pdf_path: str) -> dict:
 def main():
     logo_uri = load_logo_b64()
     pets_uri = load_pets_b64()
-    os.makedirs(DESKTOP_PRINT_DIR, exist_ok=True)
-    copy_targets = [DESKTOP_PRINT_DIR]
+    os.makedirs(ART_DIR, exist_ok=True)
+    copy_targets = []
+    if DESKTOP_PRINT_DIR:
+        os.makedirs(DESKTOP_PRINT_DIR, exist_ok=True)
+        copy_targets.append(DESKTOP_PRINT_DIR)
     if os.path.isdir(DIST_DIR):
         copy_targets.append(DIST_DIR)
 
@@ -1502,6 +1517,8 @@ def main():
 
         browser.close()
 
+    if not copy_targets:
+        print('No external copy target (DESKTOP_PRINT_DIR/DIST_DIR not found); outputs kept in', OUT_DIR)
     for target_dir in copy_targets:
         for src in generated_files:
             shutil.copy2(src, os.path.join(target_dir, os.path.basename(src)))
