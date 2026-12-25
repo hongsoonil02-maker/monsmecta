@@ -713,12 +713,15 @@ body {
   color: var(--c-deep);
   line-height: 1.12;
   margin-bottom: 0.12mm;
+  /* 2400dpi PDF 실측 기준: 테두리 안쪽↔제목 윗선 / 마지막 줄 아랫선 여백 균등 보정 */
+  transform: translateY(var(--dose-ty, 0mm));
 }
 .bk-dose-main {
   font-size: 4.25pt;
   font-weight: 800;
   color: #0f172a;
   line-height: 1.18;
+  transform: translateY(var(--dose-ty, 0mm));
 }
 .bk-dose-sub {
   font-size: 3.90pt;
@@ -1029,7 +1032,7 @@ body {
     <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:-0.125mm">효과</span></span><span class="bk-v" style="--v-ty:-0.021mm"><div class="bk-eff-list"><div class="bk-eff-item"><span class="bk-roman">Ⅰ.</span><span>간 기능 보호 및 지방간 개선에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅱ.</span><span>간 해독 활성화 및 장 건강 개선에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅲ.</span><span>항병력 증진 및 질병 회복 촉진에 도움</span></div></div></span></div>
     <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.005mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:-0.085mm">1L 기준 · 몬모릴로나이트(고함량) · 타우린 2,000mg<br/>D-소르비톨 45g · L-lysine · L-methionine · Vit B12</span></div>
   </div>
-  <div class="bk-dose">
+  <div class="bk-dose" style="--dose-ty:0.054mm">
     <div class="bk-dose-ttl">용법 및 용량</div>
     <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· 증상에 따라 조절 가능</span></div>
   </div>
@@ -1161,7 +1164,7 @@ body {
     <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:-0.125mm">효과</span></span><span class="bk-v" style="--v-ty:-0.021mm"><div class="bk-eff-list"><div class="bk-eff-item"><span class="bk-roman">Ⅰ.</span><span>간 기능 보호 및 지방간 개선에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅱ.</span><span>간 해독 활성화 및 장 건강 개선에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅲ.</span><span>항병력 증진 및 질병 회복 촉진에 도움</span></div></div></span></div>
     <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.005mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:-0.085mm">1L 기준 · 몬모릴로나이트(고함량) · 타우린 2,000mg<br/>D-소르비톨 45g · L-lysine · L-methionine · Vit B12</span></div>
   </div>
-  <div class="bk-dose">
+  <div class="bk-dose" style="--dose-ty:0.054mm">
     <div class="bk-dose-ttl">용법 및 용량</div>
     <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· 증상에 따라 조절 가능</span></div>
   </div>

@@ -290,6 +290,9 @@ V_TEXT_NUDGE_MM = {
     '03': [-0.015, -0.084, -0.107, -0.107, 0.017, -0.085],
 }
 
+# 용법 및 용량 박스(.bk-dose) 내부 텍스트 블록 수직 보정 (2400dpi PDF 실측: 테두리 안쪽↔제목 윗선 0.59mm, ↔마지막 줄 아랫선 0.70mm → 하단으로 0.054mm 이동해 양쪽 균등)
+DOSE_TEXT_SHIFT_MM = 0.054
+
 
 def style_vars(tokens: dict) -> str:
     return (
@@ -381,7 +384,7 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
     <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[4]}mm">효과</span></span><span class="bk-v" style="--v-ty:{v_ty[4]}mm">{eff_html}</span></div>
     <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[5]}mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:{v_ty[5]}mm">{prod['back_core']}</span></div>
   </div>
-  <div class="bk-dose">
+  <div class="bk-dose" style="--dose-ty:{DOSE_TEXT_SHIFT_MM}mm">
     <div class="bk-dose-ttl">용법 및 용량</div>
     <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· 증상에 따라 조절 가능</span></div>
   </div>
@@ -1185,12 +1188,15 @@ body {
   color: var(--c-deep);
   line-height: 1.12;
   margin-bottom: 0.12mm;
+  /* 2400dpi PDF 실측 기준: 테두리 안쪽↔제목 윗선 / 마지막 줄 아랫선 여백 균등 보정 */
+  transform: translateY(var(--dose-ty, 0mm));
 }
 .bk-dose-main {
   font-size: 4.25pt;
   font-weight: 800;
   color: #0f172a;
   line-height: 1.18;
+  transform: translateY(var(--dose-ty, 0mm));
 }
 .bk-dose-sub {
   font-size: 3.90pt;
