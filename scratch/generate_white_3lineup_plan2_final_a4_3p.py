@@ -283,15 +283,19 @@ K_TEXT_NUDGE_MM = {
     '03': [-0.259, 0.006, 0.008, 0.006, -0.125, 0.005],
 }
 
-# 사양표 오른쪽 값(.bk-v) 잉크 중심을 왼쪽 박스 중심선에 맞추는 미세 보정 (동일 행 순서)
+# 사양표 오른쪽 값(.bk-v) 행별 세로 미세 보정 (동일 행 순서, 2400dpi PDF 실측)
+# 기준: 각 행의 '위 구분선(1행은 상단 경계) ↔ 첫 줄 윗선' 여백 = '마지막 줄 아랫선 ↔ 아래 구분선(6행은 박스 하단)' 여백 ±0.015mm 이내
 V_TEXT_NUDGE_MM = {
-    '01': [0.052, 0.001, 0.050, -0.083, 0.052, 0.016],
-    '02': [-0.015, -0.084, -0.112, -0.107, -0.021, -0.085],
-    '03': [-0.015, -0.084, -0.107, -0.107, 0.017, -0.085],
+    '01': [0.192, 0.008, 0.050, 0.054, 0.059, -0.120],
+    '02': [0.124, -0.207, -0.240, -0.097, 0.112, -0.085],
+    '03': [0.124, -0.207, -0.234, -0.097, 0.156, -0.085],
 }
 
 # 용법 및 용량 박스(.bk-dose) 내부 텍스트 블록 수직 보정 (2400dpi PDF 실측: 테두리 안쪽↔제목 윗선 0.59mm, ↔마지막 줄 아랫선 0.70mm → 하단으로 0.054mm 이동해 양쪽 균등)
 DOSE_TEXT_SHIFT_MM = 0.054
+
+# 주의사항 박스(.bk-warn) 내부 텍스트 블록 수직 보정 (2400dpi PDF 실측: 테두리 안쪽↔제목 윗선 0.857mm, ↔마지막 줄 아랫선 0.670mm → 상단으로 0.094mm 이동해 양쪽 균등)
+WARN_TEXT_SHIFT_MM = -0.094
 
 
 def style_vars(tokens: dict) -> str:
@@ -388,12 +392,12 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
     <div class="bk-dose-ttl">용법 및 용량</div>
     <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· 증상에 따라 조절 가능</span></div>
   </div>
-  <div class="bk-warn">
+  <div class="bk-warn" style="--warn-ty:{WARN_TEXT_SHIFT_MM}mm">
     <div class="bk-warn-ttl">▲ 주의사항</div>
     <div class="bk-warn-txt">
-      1) 직사광선을 피하여 서늘한 곳에 보관하십시오.<br/>
-      2) 제품특성상 가라앉는 성분들이 있어서 <b>흔들어서 사용</b> 하십시오.<br/>
-      3) 제품에 대하여 문의하실 경우 제조원 또는 판매원으로 연락하여 주시기 바랍니다.
+      <div class="bk-warn-item"><span class="bk-warn-no">1)</span><span class="bk-warn-body">직사광선을 피하여 서늘한 곳에 보관하십시오.</span></div>
+      <div class="bk-warn-item"><span class="bk-warn-no">2)</span><span class="bk-warn-body">제품특성상 가라앉는 성분들이 있어서 <b>흔들어서 사용</b> 하십시오.</span></div>
+      <div class="bk-warn-item"><span class="bk-warn-no">3)</span><span class="bk-warn-body">제품에 대하여 문의하실 경우 제조원 또는 판매원으로 연락하여 주시기 바랍니다.</span></div>
     </div>
   </div>
   <div class="bk-meta-bar">
@@ -1218,12 +1222,28 @@ body {
   color: #be123c;
   line-height: 1.14;
   margin-bottom: 0.14mm;
+  transform: translateY(var(--warn-ty, 0mm));
 }
 .bk-warn-txt {
   font-size: 3.85pt;
   font-weight: 600;
   color: #334155;
   line-height: 1.23;
+  transform: translateY(var(--warn-ty, 0mm));
+}
+/* 1)·2)·3) 내어쓰기: 번호 칸 폭 고정(3) + 공백 = 6px = 1.5875mm) → 줄바꿈 줄은 ‘제’와 같은 세로선에 왼쪽 맞춤 */
+.bk-warn-item {
+  display: grid;
+  grid-template-columns: 1.5875mm minmax(0, 1fr);
+  align-items: start;
+}
+.bk-warn-no {
+  display: block;
+  white-space: nowrap;
+}
+.bk-warn-body {
+  display: block;
+  min-width: 0;
 }
 .bk-warn-txt b {
   color: #be123c;
