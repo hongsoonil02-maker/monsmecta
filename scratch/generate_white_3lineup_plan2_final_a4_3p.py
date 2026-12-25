@@ -1,0 +1,1512 @@
+import base64
+import os
+import pathlib
+import re
+import shutil
+from playwright.sync_api import sync_playwright
+
+ROOT = r'c:\Users\master\monsmecta_landing'
+LOGO_PATH = os.path.join(ROOT, 'public', 'assets', 'labels', 'monsmecta_label_sj_logo.png')
+PETS_PATH = os.path.join(ROOT, 'public', 'assets', 'labels', 'monsmecta_front_pets.jpg')
+OUT_DIR = os.path.join(ROOT, 'public', 'assets', 'labels')
+DIST_DIR = os.path.join(ROOT, 'dist', 'assets', 'labels')
+DESKTOP_PRINT_DIR = r'c:\Users\master\Desktop\몬스멕타_3종_화이트형_안2_수정본_인쇄용(117x78mm_A4_2구)'
+ART_DIR = r'C:\Users\master\.gemini\antigravity\brain\cacb210e-6377-4186-9128-20025d75e8f6'
+
+
+PRODUCTS = [
+    {
+        'num': '01',
+        'badge': '01 ORIGINAL',
+        'ko_brand': '몬스멕타',
+        'ko_sub': '',
+        'en_full': 'MONSMECTA™',
+        'tagline': '장 기능 개선 및 정장 작용에 뛰어난',
+        'color_name': '에메랄드 그린',
+        'formula_pill': '몬모릴로나이트 · 특허균주 MORI · 5종 복합체',
+        'pill_cls': '',
+        'pill_ty': '0.10mm',
+        'front_effects': [
+            '장 관련 질환 저항력 향상에 도움',
+            '면역 기능 및 건강 상태 유지에 도움',
+            '장 기능 개선 및 정장 작용에 도움',
+        ],
+        'reg_number': '제 XX9UY0145호',
+        'kr_tm': '제40-2026-0140274호 (05류/31류)',
+        'feed_type': '보조사료 / 미생물제 / 바실러스 서브틸리스(액상) / 반려동물',
+        'feed_ing': '바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, <span class="nw">부형제( 정제수 )</span>',
+        'feed_raw': '바실러스 서브틸리스, 몬모릴로나이트, 비타민A, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수',
+        'legal_effs': [
+            ('Ⅰ.', '장 관련 질병(파보, 로타, 코로나 등)에 대한 저항력 향상에 도움'),
+            ('Ⅱ.', '면역 기능 및 건강 상태 유지에 도움'),
+            ('Ⅲ.', '장 기능 개선 및 정장 작용에 도움'),
+        ],
+        'back_core': 'DNJ (1-deoxynojirimycin) · 특허균주<br/>Bacillus subtilis MORI (Patent No. 201180042602.8)',
+        'tokens': {
+            'band': '#046c4e',
+            'tint': '#d1fae5',
+            'pale': '#ecfdf5',
+            'border': '#34d399',
+            'primary': '#065f46',
+            'deep': '#022c22',
+        },
+    },
+    {
+        'num': '02',
+        'badge': '02 HEPAMAX',
+        'ko_brand': '몬스멕타',
+        'ko_sub': '헤파맥스',
+        'en_full': 'MONSMECTA™ HEPAMAX',
+        'tagline': '간 기능 보호 및 해독 활성화 보조제',
+        'color_name': '번트 오렌지',
+        'formula_pill': '1L 기준 · 몬모릴로나이트 · 타우린 2,000mg · D-소르비톨 45g',
+        'pill_cls': 'pill-dense',
+        'pill_ty': '-0.12mm',
+        'front_effects': [
+            '간 기능 보호 및 지방간 개선에 도움',
+            '간 해독 활성화 및 장 건강 개선에 도움',
+            '항병력 증진 및 질병 회복 촉진에 도움',
+        ],
+        'reg_number': '제 XX9UY0145호',
+        'kr_tm': '제40-2026-0140274호 (05류/31류)',
+        'feed_type': '보조사료 / 미생물제 / 바실러스 서브틸리스(액상) / 반려동물',
+        'feed_ing': '바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, <span class="nw">부형제( 정제수 )</span>',
+        'feed_raw': '바실러스 서브틸리스, 몬모릴로나이트, 비타민A, 비타민B12, 타우린, D-소르비톨, 아세트산 나트륨, 프로피온산 나트륨, L-lysine HCl, L-methionine, 포도당, 정제수',
+        'legal_effs': [
+            ('Ⅰ.', '간 기능 보호 및 지방간 개선에 도움'),
+            ('Ⅱ.', '간 해독 활성화 및 장 건강 개선에 도움'),
+            ('Ⅲ.', '항병력 증진 및 질병 회복 촉진에 도움'),
+        ],
+        'back_core': '1L 기준 · 몬모릴로나이트(고함량) · 타우린 2,000mg<br/>D-소르비톨 45g · L-lysine · L-methionine · Vit B12',
+        'tokens': {
+            'band': '#ea580c',
+            'tint': '#ffedd5',
+            'pale': '#fff7ed',
+            'border': '#fb923c',
+            'primary': '#c2410c',
+            'deep': '#7c2d12',
+        },
+    },
+    {
+        'num': '03',
+        'badge': '03 RENAL DETOX',
+        'ko_brand': '몬스멕타',
+        'ko_sub': '레날 디톡스',
+        'en_full': 'MONSMECTA™ RENAL DETOX',
+        'tagline': '비뇨기 및 신장 건강 보조제',
+        'color_name': '코발트 블루',
+        'formula_pill': '1L 기준 · 몬모릴로나이트 · 비피더스 1.0×10¹¹ cfu/L · Vit A·D3·E',
+        'pill_cls': 'pill-ultra',
+        'pill_ty': '0.35mm',
+        'front_effects': [
+            '요소(Urea) 및 요독 배출 촉진에 도움',
+            '인독실설페이트 흡착 제거 · 신장 안정화에 도움',
+            '활력 증진 및 에너지 대사 유지에 도움',
+        ],
+        'reg_number': '제 XX9UY0145호',
+        'kr_tm': '제40-2026-0140274호 (05류/31류)',
+        'feed_type': '보조사료 / 미생물제 / 바실러스 서브틸리스(액상) / 반려동물',
+        'feed_ing': '바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, <span class="nw">부형제( 정제수 )</span>',
+        'feed_raw': '바실러스 서브틸리스, 몬모릴로나이트, 비피도박테리움 롱검, 비타민A, 비타민D3, 비타민E, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수',
+        'legal_effs': [
+            ('Ⅰ.', '요소(Urea) 및 요독 배출 촉진에 도움'),
+            ('Ⅱ.', '인독실설페이트 흡착 제거 · 신장 안정화에 도움'),
+            ('Ⅲ.', '활력 증진 및 에너지 대사 유지에 도움'),
+        ],
+        'back_core': '1L 기준 · 몬모릴로나이트(고함량) · 비타민 A·D3·E<br/>Bifidobacterium longum 1.0×10¹¹ cfu/L',
+        'tokens': {
+            'band': '#1d4ed8',
+            'tint': '#dbeafe',
+            'pale': '#eff6ff',
+            'border': '#60a5fa',
+            'primary': '#1e40af',
+            'deep': '#0f2557',
+        },
+    },
+]
+
+
+def load_logo_b64() -> str:
+    with open(LOGO_PATH, 'rb') as f:
+        return 'data:image/png;base64,' + base64.b64encode(f.read()).decode('ascii')
+
+
+def load_pets_b64() -> str:
+    with open(PETS_PATH, 'rb') as f:
+        return 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode('ascii')
+
+
+def style_vars(tokens: dict) -> str:
+    return (
+        f"--c-band:{tokens['band']};"
+        f"--c-tint:{tokens['tint']};"
+        f"--c-pale:{tokens['pale']};"
+        f"--c-border:{tokens['border']};"
+        f"--c-primary:{tokens['primary']};"
+        f"--c-deep:{tokens['deep']};"
+    )
+
+
+def build_front_html(prod: dict, pets_uri: str) -> str:
+    has_sub = bool(prod['ko_sub'])
+    sub_cls = 'is-two-tier' if has_sub else 'is-single-tier'
+    if has_sub:
+        title_html = (
+            f'<div class="a-main-title two-tier">{prod["ko_brand"]}<span class="tm-sup">™</span></div>'
+            f'<div class="a-sub-title">{prod["ko_sub"]}</div>'
+        )
+    else:
+        title_html = f'<div class="a-main-title">{prod["ko_brand"]}<span class="tm-sup">™</span></div>'
+
+    en_len = len(prod['en_full'])
+    en_cls = 'a-en-title'
+    if en_len >= 20:
+        en_cls += ' ultra-long'
+    elif en_len >= 16:
+        en_cls += ' long'
+
+    eff_divs = '\n'.join(
+        f'    <div><span class="a-dot">●</span><span>{eff}</span></div>'
+        for eff in prod['front_effects']
+    )
+
+    return f"""<section class="front front-a {sub_cls}" contenteditable="true">
+  <div class="a-top-row">
+    <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
+  </div>
+  <div class="a-hero">
+    <div class="a-sub-desc">{prod['tagline']}</div>
+    {title_html}
+    <div class="a-en-wrap">
+      <span class="a-en-line"></span>
+      <span class="{en_cls}">{prod['en_full']}</span>
+      <span class="a-en-line"></span>
+    </div>
+  </div>
+  <div class="a-pets-wrap">
+    <img class="a-pets" src="{pets_uri}" alt="반려견과 반려묘"/>
+  </div>
+  <div class="a-formula-pill {prod['pill_cls']}"><span style="transform:translateY({prod['pill_ty']});">{prod['formula_pill']}</span></div>
+  <div class="a-benefits">
+{eff_divs}
+  </div>
+  <div class="a-foot">
+    <span class="a-volume"><span>100 mL</span> <small>· 반려견·반려묘</small></span>
+  </div>
+</section>"""
+
+
+def build_back_html(prod: dict, logo_uri: str) -> str:
+    eff_items = ''.join(
+        f'<div class="bk-eff-item"><span class="bk-roman">{roman}</span><span>{txt}</span></div>'
+        for roman, txt in prod['legal_effs']
+    )
+    eff_html = f'<div class="bk-eff-list">{eff_items}</div>'
+    dense_cls = 'back-dense' if len(prod['feed_raw']) > 65 else ''
+
+    return f"""<section class="back back-a {dense_cls}" contenteditable="true">
+  <div class="bk-head">
+    <div class="bk-reg">
+      <span class="bk-reg-lbl">사료의 성분등록번호 :</span>
+      <span class="bk-reg-val">{prod['reg_number']}</span>
+    </div>
+    <div class="bk-tm">
+      <span>🇰🇷 특허청 상표출원</span>
+      <b>{prod['kr_tm']}</b>
+    </div>
+  </div>
+  <div class="bk-rows">
+    <div class="bk-r"><span class="bk-k">종류·명칭<br/>형태·용도</span><span class="bk-v">{prod['feed_type']}</span></div>
+    <div class="bk-r"><span class="bk-k">등록성분량</span><span class="bk-v">{prod['feed_ing']}</span></div>
+    <div class="bk-r"><span class="bk-k">사용한<br/>원료의 명칭</span><span class="bk-v">{prod['feed_raw']}</span></div>
+    <div class="bk-r"><span class="bk-k">대상</span><span class="bk-v">반려견, 반려묘</span></div>
+    <div class="bk-r"><span class="bk-k">효과</span><span class="bk-v">{eff_html}</span></div>
+    <div class="bk-r"><span class="bk-k">핵심 성분</span><span class="bk-v">{prod['back_core']}</span></div>
+  </div>
+  <div class="bk-dose">
+    <div class="bk-dose-ttl">용법 및 용량</div>
+    <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· 증상에 따라 조절 가능</span></div>
+  </div>
+  <div class="bk-warn">
+    <div class="bk-warn-ttl">▲ 주의사항</div>
+    <div class="bk-warn-txt">
+      1) 직사광선을 피하여 서늘한 곳에 보관하십시오.<br/>
+      2) 제품특성상 가라앉는 성분들이 있어서 <b>흔들어서 사용</b> 하십시오.<br/>
+      3) 제품에 대하여 문의하실 경우 제조원 또는 판매원으로 연락하여 주시기 바랍니다.
+    </div>
+  </div>
+  <div class="bk-meta-bar">
+    <span><span class="bk-mlbl">포장단위:</span><b>100ml</b></span>
+    <span><span class="bk-mlbl">제조일자:</span><b>2026.12.15</b></span>
+    <span><span class="bk-mlbl">유통기한:</span><b>제조일로부터 18개월</b></span>
+    <span class="bk-recycle">
+      <svg width="2.6mm" height="2.4mm" viewBox="0 0 110 100" style="flex:none;"><path d="M55 6 L104 88 L6 88 Z" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/><text x="55" y="75" font-size="19" font-weight="900" text-anchor="middle" fill="currentColor" letter-spacing="-1">플라스틱</text></svg>
+      <b>OTHER</b>
+    </span>
+  </div>
+  <div class="bk-footer">
+    <div class="bk-co-seller">
+      <div class="bk-co-top"><span class="bk-badge-co">위탁제조판매원</span><img class="bk-logo" src="{logo_uri}" alt="S&amp;J"/><b>에스앤제이동물병원</b><span class="bk-tel">TEL 031-321-6562</span></div>
+      <div class="bk-addr">경기도 용인시 포곡읍 선장1로 98-8</div>
+    </div>
+    <div class="bk-co-maker">
+      <div class="bk-co-top"><span class="bk-badge-co maker">제조원</span> <b>엠오바이오</b> <span class="bk-tel">TEL 031-458-1240</span></div>
+      <div class="bk-addr">경기도 화성시 팔탄면 석포로 74번길 10-25</div>
+    </div>
+  </div>
+</section>"""
+
+
+def build_sheet_slot(prod: dict, logo_uri: str, pets_uri: str) -> str:
+    css_vars = style_vars(prod['tokens'])
+    front_html = build_front_html(prod, pets_uri)
+    back_html = build_back_html(prod, logo_uri)
+    return f"""<div class="sheet-wrap" style="{css_vars}">
+  <div class="sheet-bleed"></div>
+  <div class="crop-v tl"></div><div class="crop-h tl"></div>
+  <div class="crop-v tr"></div><div class="crop-h tr"></div>
+  <div class="crop-v bl"></div><div class="crop-h bl"></div>
+  <div class="crop-v br"></div><div class="crop-h br"></div>
+  <div class="overlap-guide-r" title="우 2mm 겹침선"></div>
+  <main class="sheet">
+    <div class="glue glue-l"></div>
+    {front_html}
+    <div class="glue glue-m"></div>
+    {back_html}
+    <div class="glue glue-r"></div>
+  </main>
+</div>"""
+
+
+def build_a4_page_html(prod: dict, logo_uri: str, pets_uri: str, page_idx: int, total_pages: int) -> str:
+    prod_label = f"{prod['num']} {prod['ko_brand']} {prod['ko_sub'] or '오리지널'} 100mL"
+    page_tag = f" ({page_idx}/{total_pages}p)" if total_pages > 1 else ""
+    slot_a = build_sheet_slot(prod, logo_uri, pets_uri)
+    slot_b = build_sheet_slot(prod, logo_uri, pets_uri)
+
+    return f"""<div class="a4-page zoom-lg" id="a4Page{page_idx}">
+  <div class="a4-top-guide">
+    <div>
+      <div class="a4-guide-ttl">{prod_label} — 화이트형 안 2 (상·하 360° 샌드위치 · 인쇄 수정본) A4 2구{page_tag}</div>
+      <div class="a4-guide-sub">A4 세로 · 배율 100%(실제 크기) · 여백 없음 · 배경 그래픽 켜기 | 재단 규격 117×78mm (상하 도련 각 2mm, 우겹침 여유 1.8mm 안쪽 들임)</div>
+    </div>
+    <div class="ruler-box">
+      <span>실측 눈금자</span>
+      <div class="ruler-bar">
+        <i class="t0"></i><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="t5"></i>
+        <span class="l">0</span><span class="r">50mm</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="a4-half">
+    <div class="slot-label">▲ 상단 라벨 [{prod['num']}] — 안 2 · 상·하 360° {prod['color_name']} 샌드위치형 (117 × 78 mm · 도련 포함)</div>
+    {slot_a}
+  </div>
+
+  <div class="mid-cut"></div>
+
+  <div class="a4-half">
+    <div class="slot-label">▼ 하단 라벨 [{prod['num']}] — 안 2 · 상·하 360° {prod['color_name']} 샌드위치형 (117 × 78 mm · 도련 포함)</div>
+    {slot_b}
+  </div>
+
+  <div class="a4-bot-guide">
+    ✂️ 외곽 재단선(117×78mm)을 따라 재단하세요 (상단 360° 띠 4.2mm + 도련 2mm = 6.2mm, 뒷면 표 우측 테두리 우2mm 겹침선 안쪽 1.8mm 들임) · 에스앤제이동물병원 (031-321-6562)
+  </div>
+</div>"""
+
+
+CSS = """
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Orbitron:wght@700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+  word-break: keep-all;
+}
+
+body {
+  margin: 0;
+  background: #e2e8f0;
+  font-family: var(--label-font, "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif);
+  color: #0f172a;
+}
+
+.tools {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
+.tools .ttl-pill {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 800;
+  font-size: 12.5px;
+}
+.tools button.primary {
+  background: #065f46;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tools button.primary:hover { filter: brightness(1.08); }
+.tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: #334155;
+}
+.tools select {
+  font-size: 13px;
+  padding: 4px 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+}
+
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  background: #ffffff;
+  margin: 18px auto;
+  padding: 8mm 0 8mm 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  position: relative;
+}
+@media screen {
+  body { min-width: 880px; padding-bottom: 24px; }
+  .a4-page.zoom-lg { zoom: 1.15; }
+}
+
+.a4-top-guide {
+  width: 186mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.25mm solid #cbd5e1;
+  padding-bottom: 2mm;
+  margin-bottom: auto;
+  flex: none;
+}
+.a4-guide-ttl {
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: #0f172a;
+}
+.a4-guide-sub {
+  font-size: 6.8pt;
+  color: #475569;
+  margin-top: 0.5mm;
+}
+.ruler-box {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  font-size: 7pt;
+  color: #334155;
+  font-family: monospace;
+}
+.ruler-bar {
+  width: 50mm;
+  height: 4mm;
+  border: 0.28mm solid #0f172a;
+  border-top: none;
+  position: relative;
+}
+.ruler-bar i {
+  position: absolute;
+  top: 0;
+  width: 0.25mm;
+  height: 2mm;
+  background: #0f172a;
+}
+.ruler-bar i.t0 { left: 0; height: 3mm; }
+.ruler-bar i.t1 { left: 10mm; }
+.ruler-bar i.t2 { left: 20mm; }
+.ruler-bar i.t3 { left: 30mm; }
+.ruler-bar i.t4 { left: 40mm; }
+.ruler-bar i.t5 { right: 0; height: 3mm; }
+.ruler-bar span {
+  position: absolute;
+  bottom: 0.35mm;
+  font-size: 5pt;
+  font-weight: 700;
+  line-height: 1;
+}
+.ruler-bar span.l { left: 0.8mm; }
+.ruler-bar span.r { right: 0.8mm; }
+
+.a4-half {
+  width: 210mm;
+  flex: none;
+  height: 478px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.slot-label {
+  font-size: 7.1pt;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 7.4mm;
+  letter-spacing: 0.015em;
+}
+.hide-guides .slot-label {
+  visibility: hidden;
+}
+
+.sheet-wrap {
+  position: relative;
+  width: 117mm;
+  height: 78mm;
+  flex: none;
+  overflow: visible;
+}
+
+/* 상하 각 2mm 도련(Bleed) + 재단 내부 상단 4.2mm 컬러 띠 (총 상단 6.2mm 솔리드 띠) */
+.sheet-bleed {
+  position: absolute;
+  top: -2.0mm;
+  bottom: -2.0mm;
+  left: 0;
+  right: 0;
+  height: 82mm;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--c-band) 0%,
+    var(--c-band) 7.55%,
+    var(--c-tint) 9.8%,
+    #ffffff 12.4%,
+    #ffffff 74.0%,
+    var(--c-tint) 85.8%,
+    var(--c-band) 97.4%,
+    var(--c-band) 100%
+  ) !important;
+}
+
+/* 도련(-2mm)을 침범하지 않고 정확한 117×78mm 재단 모서리를 가리키는 외곽 재단선 */
+.crop-v {
+  position: absolute;
+  width: 0;
+  height: 3.4mm;
+  border-left: 0.24mm solid #475569;
+  pointer-events: none;
+  z-index: 4;
+}
+.crop-v.tl { top: -5.8mm; left: 0; }
+.crop-v.tr { top: -5.8mm; right: 0; }
+.crop-v.bl { bottom: -5.8mm; left: 0; }
+.crop-v.br { bottom: -5.8mm; right: 0; }
+
+.crop-h {
+  position: absolute;
+  height: 0;
+  width: 3.8mm;
+  border-top: 0.24mm solid #475569;
+  pointer-events: none;
+  z-index: 4;
+}
+.crop-h.tl { top: 0; left: -4.6mm; }
+.crop-h.tr { top: 0; right: -4.6mm; }
+.crop-h.bl { bottom: 0; left: -4.6mm; }
+.crop-h.br { bottom: 0; right: -4.6mm; }
+
+/* 우 2mm 겹침 기준선 (뒷면 표 우측 테두리는 이 선보다 1.8mm 안쪽) */
+.overlap-guide-r {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 2.0mm;
+  width: 0;
+  border-left: 0.16mm dashed rgba(100, 116, 139, 0.50);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mid-cut {
+  width: 186mm;
+  border-top: 1px dashed #94a3b8;
+  flex: none;
+}
+.hide-guides .crop-v,
+.hide-guides .crop-h,
+.hide-guides .overlap-guide-r,
+.hide-guides .mid-cut {
+  display: none !important;
+}
+.hide-guides .sheet {
+  outline: none !important;
+}
+
+.a4-bot-guide {
+  width: 186mm;
+  text-align: center;
+  font-size: 6.7pt;
+  color: #475569;
+  border-top: 0.2mm solid #e2e8f0;
+  padding-top: 2mm;
+  margin-top: auto;
+  flex: none;
+}
+
+/* ========================================================= */
+/* === 라벨 시트: 117 × 78 mm (좌7 + 전50.5 + 중7 + 후48.7 + 우3.8) === */
+/* ========================================================= */
+.sheet {
+  width: 117mm;
+  height: 78mm;
+  display: grid;
+  grid-template-columns: 7mm 50.5mm 7mm 48.7mm 3.8mm;
+  grid-template-rows: 78mm;
+  outline: 0.18mm dashed rgba(100, 116, 139, 0.65);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: transparent;
+}
+.glue {
+  background: transparent;
+  height: 78mm;
+}
+.front {
+  width: 50.5mm;
+  height: 73.0mm;
+  margin-top: 4.2mm;
+  margin-bottom: 0.8mm;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+.back {
+  width: 48.7mm;
+  height: 73.0mm;
+  margin-top: 4.2mm;
+  margin-bottom: 0.8mm;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+
+/* ========================================================= */
+/* === 전면 디자인 (.front-a): 로고 균형 축소 + 하단 여백 확보 === */
+/* ========================================================= */
+.front-a {
+  border: 0.28mm solid var(--c-deep);
+  border-radius: 1.6mm;
+  background: transparent;
+  padding: 1.0mm 2.72mm 1.75mm 2.72mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+.a-top-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8mm;
+}
+.a-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 4.45pt;
+  font-weight: 800;
+  color: var(--c-deep);
+  background: #ffffff;
+  border: 0.24mm solid var(--c-primary);
+  border-radius: 1.05mm;
+  padding: 0.42mm 1.15mm 0.48mm 1.15mm;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.a-hero {
+  width: 100%;
+  height: 15.8mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42mm;
+}
+.front-a.is-two-tier .a-hero {
+  gap: 0.22mm;
+}
+.a-sub-desc {
+  font-size: 5.15pt;
+  font-weight: 800;
+  color: var(--c-primary);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.a-main-title {
+  font-size: 20.5pt;
+  font-weight: 900;
+  color: var(--c-deep);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.a-main-title.two-tier {
+  font-size: 13.6pt;
+  color: #0f172a;
+  letter-spacing: -0.04em;
+  line-height: 1.0;
+}
+.a-sub-title {
+  font-size: 16.2pt;
+  font-weight: 900;
+  color: var(--c-primary);
+  letter-spacing: -0.048em;
+  line-height: 1.0;
+  white-space: nowrap;
+}
+.tm-sup {
+  font-size: 0.48em;
+  vertical-align: super;
+  margin-left: 0.3mm;
+  font-weight: 800;
+}
+.a-en-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1mm;
+}
+.a-en-line {
+  flex: 1;
+  height: 0.30mm;
+  background: linear-gradient(90deg, transparent, var(--c-band));
+}
+.a-en-line:last-child {
+  background: linear-gradient(90deg, var(--c-band), transparent);
+}
+.a-en-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 7.0pt;
+  font-weight: 900;
+  color: var(--c-primary);
+  letter-spacing: 0.10em;
+  white-space: nowrap;
+}
+.a-en-title.long {
+  font-size: 5.15pt;
+  letter-spacing: 0.04em;
+}
+.a-en-title.ultra-long {
+  font-size: 4.70pt;
+  letter-spacing: 0.025em;
+}
+
+/* 중앙 강아지·고양이 일러스트 (3종 동일 높이·여백 통일) */
+.a-pets-wrap {
+  width: 100%;
+  height: 19.6mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  flex: none;
+}
+.front-a.is-two-tier .a-pets-wrap {
+  width: 100%;
+  height: 19.6mm;
+}
+.a-pets {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+/* 핵심 성분 캡슐 + 3줄 효능 박스 세로 균등 배치 & 3종 100% 동일 규격 통일 */
+.a-formula-pill {
+  width: 97%;
+  height: 4.2mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  background: var(--c-tint);
+  color: var(--c-deep);
+  border: 0.22mm solid var(--c-border);
+  border-radius: 999px;
+  font-size: 4.78pt;
+  font-weight: 800;
+  padding: 0 0.85mm;
+  letter-spacing: -0.036em;
+  white-space: nowrap;
+  flex: none;
+}
+.a-formula-pill > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+.a-formula-pill.pill-dense {
+  font-size: 4.44pt;
+  letter-spacing: -0.040em;
+}
+.a-formula-pill.pill-ultra {
+  font-size: 4.16pt;
+  letter-spacing: -0.046em;
+  padding: 0 0.65mm;
+}
+.a-benefits {
+  width: 97%;
+  height: 11.4mm;
+  background: rgba(255, 255, 255, 0.96);
+  border: 0.26mm solid var(--c-border);
+  border-radius: 1.5mm;
+  padding: 1.18mm 1.25mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.95mm;
+  text-align: left;
+  font-size: 4.76pt;
+  font-weight: 800;
+  color: var(--c-deep);
+  letter-spacing: -0.036em;
+  line-height: 1.25;
+  flex: none;
+}
+.a-benefits > div {
+  display: flex;
+  align-items: center;
+  gap: 0.62mm;
+  white-space: nowrap;
+  line-height: 1.20;
+}
+.a-dot {
+  color: var(--c-primary);
+  font-size: 3.8pt;
+  line-height: 1;
+  flex: none;
+  transform: translateY(-0.08mm);
+}
+.a-foot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+.a-volume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85mm;
+  height: 5.0mm;
+  font-size: 9.2pt;
+  font-weight: 900;
+  color: #0f172a;
+  background: #ffffff;
+  border: 0.44mm solid var(--c-primary);
+  border-radius: 999px;
+  padding: 0 3.0mm;
+  line-height: 1;
+  box-shadow: 0 0.35mm 1.0mm rgba(15, 23, 42, 0.14);
+  white-space: nowrap;
+}
+.a-volume > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  transform: translateY(-0.10mm);
+}
+.a-volume small {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-size: 4.9pt;
+  font-weight: 800;
+  color: var(--c-primary);
+  transform: translateY(-0.26mm);
+}
+
+/* ========================================================= */
+/* === 후면 법정표시부 (.back-a: 48.7 × 73.0 mm · 상단 띠 하단 밀착) === */
+/* ========================================================= */
+.back {
+  background: #ffffff !important;
+  border: 0.28mm solid var(--c-deep);
+  border-radius: 1.6mm;
+  padding: 0.78mm 0.98mm 0.80mm 0.98mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  color: #0f172a;
+}
+.bk-head {
+  border-bottom: 0.20mm solid #cbd5e1;
+  padding-bottom: 0.34mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18mm;
+}
+.bk-reg {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.bk-reg-lbl {
+  font-size: 4.40pt;
+  font-weight: 800;
+  color: var(--c-deep);
+}
+.bk-reg-val {
+  font-size: 4.85pt;
+  font-weight: 900;
+  color: #0f172a;
+}
+.bk-tm {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 4.00pt;
+  color: #334155;
+}
+.bk-tm b {
+  color: var(--c-deep);
+  font-weight: 800;
+}
+
+.bk-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22mm;
+  margin-top: 1.45mm;
+}
+.back-dense .bk-rows {
+  gap: 0.18mm;
+}
+.bk-r {
+  display: grid;
+  grid-template-columns: 11.4mm minmax(0, 1fr);
+  gap: 0.55mm;
+  align-items: stretch;
+  border-bottom: 0.14mm solid #e2e8f0;
+  padding-bottom: 0.20mm;
+}
+.back-dense .bk-r {
+  padding-bottom: 0.16mm;
+}
+.bk-r:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.bk-k {
+  background: var(--c-deep);
+  color: #ffffff;
+  border-radius: 0.60mm;
+  font-size: 4.05pt;
+  font-weight: 800;
+  padding: 0.30mm 0.20mm 0.20mm 0.20mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.bk-v {
+  font-size: 4.08pt;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.22;
+  letter-spacing: -0.028em;
+  display: block;
+  align-self: center;
+  overflow-wrap: break-word;
+  word-break: keep-all;
+}
+.back-dense .bk-v {
+  font-size: 3.85pt;
+  line-height: 1.16;
+}
+.bk-eff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12mm;
+  width: 100%;
+}
+.bk-eff-item {
+  display: grid;
+  grid-template-columns: 2.6mm minmax(0, 1fr);
+  gap: 0.30mm;
+  align-items: start;
+}
+.bk-roman {
+  font-weight: 800;
+  color: var(--c-deep);
+  white-space: nowrap;
+}
+.nw {
+  white-space: nowrap;
+}
+
+.bk-dose {
+  margin-top: auto;
+  background: var(--c-pale);
+  border: 0.20mm solid var(--c-border);
+  border-radius: 0.9mm;
+  padding: 0.72mm 0.65mm 0.40mm 0.65mm;
+  flex: none;
+}
+.bk-dose-ttl {
+  font-size: 4.25pt;
+  font-weight: 900;
+  color: var(--c-deep);
+  line-height: 1.12;
+  margin-bottom: 0.12mm;
+}
+.bk-dose-main {
+  font-size: 4.25pt;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.18;
+}
+.bk-dose-sub {
+  font-size: 3.90pt;
+  font-weight: 600;
+  color: #475569;
+}
+
+.bk-warn {
+  margin-top: 1.56mm;
+  background: #fff1f2;
+  border: 0.20mm solid #fecdd3;
+  border-radius: 0.9mm;
+  padding: 0.54mm 0.65mm 0.48mm 0.65mm;
+  flex: none;
+}
+.bk-warn-ttl {
+  font-size: 4.20pt;
+  font-weight: 900;
+  color: #be123c;
+  line-height: 1.14;
+  margin-bottom: 0.14mm;
+}
+.bk-warn-txt {
+  font-size: 3.85pt;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.23;
+}
+.bk-warn-txt b {
+  color: #be123c;
+  font-weight: 900;
+}
+
+.bk-meta-bar {
+  margin-top: 1.64mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  border: 0.16mm solid #cbd5e1;
+  border-radius: 0.65mm;
+  padding: 0.30mm 0.40mm;
+  font-size: 3.25pt;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #1e293b;
+  white-space: nowrap;
+  gap: 0.18mm;
+  overflow: hidden;
+  flex: none;
+}
+.bk-meta-bar > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+.bk-mlbl { color: #64748b; font-weight: 700; margin-right: 0.12mm; }
+.bk-meta-bar b { color: #0f172a; font-weight: 900; }
+.bk-recycle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.20mm;
+  color: var(--c-deep);
+  flex: none;
+}
+.bk-recycle b {
+  font-size: 3.25pt;
+  color: var(--c-deep);
+}
+
+.bk-footer {
+  margin-top: 1.56mm;
+  border: 0.20mm solid var(--c-deep);
+  border-radius: 0.85mm;
+  padding: 0.42mm 0.58mm 0.62mm 0.58mm;
+  display: flex;
+  flex-direction: column;
+  gap: 0.68mm;
+  background: #ffffff;
+  flex: none;
+}
+.bk-co-seller {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22mm;
+  border-bottom: 0.14mm solid #e2e8f0;
+  padding-bottom: 0.42mm;
+}
+.bk-logo {
+  width: 2.50mm;
+  height: 2.50mm;
+  object-fit: contain;
+  flex: none;
+  display: block;
+}
+.bk-co-maker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22mm;
+  min-width: 0;
+  flex: 1;
+}
+.bk-co-top {
+  display: flex;
+  align-items: center;
+  gap: 0.45mm;
+  font-size: 3.95pt;
+  white-space: nowrap;
+}
+.bk-badge-co {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 8px;
+  line-height: 1;
+  background: var(--c-deep);
+  color: #ffffff;
+  font-size: 3.55pt;
+  font-weight: 800;
+  padding: 0 0.48mm 0.12mm 0.48mm;
+  border-radius: 0.42mm;
+  flex: none;
+}
+.bk-badge-co.maker {
+  background: var(--c-deep);
+}
+.bk-co-top b {
+  color: #0f172a;
+  font-weight: 900;
+}
+.bk-tel {
+  margin-left: auto;
+  color: var(--c-primary);
+  font-weight: 800;
+}
+.bk-addr {
+  font-size: 3.70pt;
+  color: #475569;
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+@media print {
+  html, body {
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  .tools { display: none !important; }
+  .a4-page, .a4-page.zoom-lg {
+    zoom: 1 !important;
+    width: 210mm !important;
+    height: 296.5mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+  }
+  .a4-page:last-of-type {
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .sheet-wrap, .sheet {
+    break-inside: avoid;
+  }
+}
+"""
+
+JS = """
+function applyFont(n) {
+  if (!n || !n.trim()) return;
+  document.documentElement.style.setProperty(
+    '--label-font',
+    JSON.stringify(n.trim()) + ', "Noto Sans KR", "Malgun Gothic", sans-serif'
+  );
+}
+function toggleGuides(show) {
+  document.querySelectorAll('.a4-page').forEach(p => p.classList.toggle('hide-guides', !show));
+}
+function toggleZoom(lg) {
+  document.querySelectorAll('.a4-page').forEach(p => p.classList.toggle('zoom-lg', lg));
+}
+window.addEventListener('load', () => {
+  let issues = [];
+  for (const p of document.querySelectorAll('.front, .back')) {
+    const b = p.getBoundingClientRect();
+    for (const e of p.querySelectorAll('*')) {
+      const r = e.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      if (
+        r.bottom > b.bottom + 0.6 ||
+        r.right > b.right + 0.6 ||
+        r.left < b.left - 0.6 ||
+        r.top < b.top - 0.6 ||
+        (e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).display !== 'inline')
+      ) {
+        issues.push((e.className || e.tagName) + ':' + (e.textContent || '').trim().slice(0, 24));
+      }
+    }
+  }
+  document.documentElement.dataset.overflow = issues.length ? issues.join(' | ') : 'none';
+});
+"""
+
+
+def build_document(title: str, prods: list, logo_uri: str, pets_uri: str) -> str:
+    total = len(prods)
+    pages_html = '\n'.join(
+        build_a4_page_html(p, logo_uri, pets_uri, i + 1, total)
+        for i, p in enumerate(prods)
+    )
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>{title}</title>
+<style>
+{CSS}
+</style>
+</head>
+<body>
+<div class="tools">
+  <span class="ttl-pill">{title}</span>
+  <button class="primary" onclick="window.print()">🖨️ A4 세로 {total}페이지 실제 크기 인쇄 / PDF 저장</button>
+  <label>글꼴
+    <select onchange="applyFont(this.value)">
+      <option value="Noto Sans KR">Noto Sans KR (기본)</option>
+      <option value="Malgun Gothic">맑은 고딕</option>
+      <option value="NanumGothic">나눔고딕</option>
+    </select>
+  </label>
+  <label><input type="checkbox" checked onchange="toggleGuides(this.checked)"/> 재단선 표시</label>
+  <label><input type="checkbox" checked onchange="toggleZoom(this.checked)"/> 화면 확대(115%)</label>
+</div>
+
+{pages_html}
+
+<script>
+{JS}
+</script>
+</body>
+</html>
+"""
+
+
+def inspect_pdf(pdf_path: str) -> dict:
+    with open(pdf_path, 'rb') as f:
+        raw = f.read()
+    leaf_pages = len(re.findall(rb'/Type\s*/Page(?![sA-Za-z])', raw))
+    mboxes = re.findall(rb'/MediaBox\s*\[\s*([0-9.\s]+)\]', raw)
+    boxes_mm = []
+    for mb in mboxes[:5]:
+        nums = [float(x) for x in mb.split()]
+        if len(nums) == 4:
+            boxes_mm.append((round((nums[2] - nums[0]) * 25.4 / 72.0, 1), round((nums[3] - nums[1]) * 25.4 / 72.0, 1)))
+    return {'size_kb': round(len(raw) / 1024, 1), 'pages': leaf_pages, 'mediabox_mm': boxes_mm}
+
+
+def main():
+    logo_uri = load_logo_b64()
+    pets_uri = load_pets_b64()
+    os.makedirs(DESKTOP_PRINT_DIR, exist_ok=True)
+    copy_targets = [DESKTOP_PRINT_DIR]
+    if os.path.isdir(DIST_DIR):
+        copy_targets.append(DIST_DIR)
+
+    jobs = [
+        (
+            '몬스멕타_3종(오리지널_헤파맥스_레날)_화이트형_안2_수정본_통합본_A4_3p(117x78mm)',
+            '몬스멕타 100mL 3종(오리지널·헤파맥스·레날) 화이트형 안 2 수정본 통합본 (A4 3페이지)',
+            PRODUCTS,
+            3,
+        ),
+        (
+            '01_몬스멕타_오리지널_100ml_화이트형_안2_수정본_A4_2구(117x78mm)',
+            '01 몬스멕타 오리지널 100mL — 화이트형 안 2 수정본 A4 2구',
+            [PRODUCTS[0]],
+            1,
+        ),
+        (
+            '02_몬스멕타_헤파맥스_100ml_화이트형_안2_수정본_A4_2구(117x78mm)',
+            '02 몬스멕타 헤파맥스 100mL — 화이트형 안 2 수정본 A4 2구',
+            [PRODUCTS[1]],
+            1,
+        ),
+        (
+            '03_몬스멕타_레날디톡스_100ml_화이트형_안2_수정본_A4_2구(117x78mm)',
+            '03 몬스멕타 레날 디톡스 100mL — 화이트형 안 2 수정본 A4 2구',
+            [PRODUCTS[2]],
+            1,
+        ),
+    ]
+
+    generated_files = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        for stem, title, prods, expected_pages in jobs:
+            html_path = os.path.join(OUT_DIR, stem + '.html')
+            pdf_path = os.path.join(OUT_DIR, stem + '.pdf')
+            html = build_document(title, prods, logo_uri, pets_uri)
+            with open(html_path, 'w', encoding='utf-8') as f:
+                f.write(html)
+
+            page = browser.new_page(viewport={'width': 900, 'height': 1280}, device_scale_factor=2)
+            page.goto(pathlib.Path(html_path).as_uri(), wait_until='networkidle')
+            page.evaluate('document.fonts.ready')
+            page.emulate_media(media='print')
+            page.wait_for_timeout(350)
+
+            checks = page.evaluate("""() => {
+                const rawText = document.body.textContent || '';
+                const forbidden = ['치킨향', '파보겔', '에스앤제이바이오', '(주)한국아그로', '02-XXX-XXXX', '.com', '비타민B1,', '1 펌프 = 약', '1펌프 = 약'];
+                const foundForbidden = forbidden.filter(w => rawText.includes(w));
+                const badVitB1 = /Vit\\s*B1(?![0-9])/.test(rawText);
+                const overflowData = document.documentElement.dataset.overflow;
+                const warnBoldNoUnderline = Array.from(document.querySelectorAll('.bk-warn-txt b')).every(el => getComputedStyle(el).textDecorationLine === 'none');
+                const badgeInlineFlex = Array.from(document.querySelectorAll('.bk-badge-co')).every(el => ['inline-flex', 'flex'].includes(getComputedStyle(el).display));
+                const petsImgs = Array.from(document.querySelectorAll('.a-pets'));
+                const petsLoaded = petsImgs.length > 0 && petsImgs.every(img => img.complete && img.naturalWidth > 0);
+
+                const gapBalance = [];
+                document.querySelectorAll('.front-a').forEach((fa, idx) => {
+                    const emb = fa.querySelector('.a-pets-wrap');
+                    const pill = fa.querySelector('.a-formula-pill');
+                    const ben = fa.querySelector('.a-benefits');
+                    if (!emb || !pill || !ben) return;
+                    const eR = emb.getBoundingClientRect();
+                    const pR = pill.getBoundingClientRect();
+                    const bR = ben.getBoundingClientRect();
+                    const gapTop = Math.round((pR.top - eR.bottom) * 100) / 100;
+                    const gapBot = Math.round((bR.top - pR.bottom) * 100) / 100;
+                    const diff = Math.round(Math.abs(gapTop - gapBot) * 100) / 100;
+                    gapBalance.push({idx, gapTop, gapBot, diff, balanced: diff <= 2.5});
+                });
+
+                const borderParity = [];
+                document.querySelectorAll('.sheet').forEach((sh, idx) => {
+                    const fr = sh.querySelector('.front-a');
+                    const bk = sh.querySelector('.back');
+                    const fS = getComputedStyle(fr);
+                    const bS = getComputedStyle(bk);
+                    const fR = fr.getBoundingClientRect();
+                    const bR = bk.getBoundingClientRect();
+                    const corners = [
+                        fS.borderTopLeftRadius, fS.borderTopRightRadius, fS.borderBottomLeftRadius, fS.borderBottomRightRadius,
+                        bS.borderTopLeftRadius, bS.borderTopRightRadius, bS.borderBottomLeftRadius, bS.borderBottomRightRadius,
+                    ];
+                    const allSame = corners.every(c => c === corners[0] && parseFloat(c) > 0);
+                    const topDiff = Math.round(Math.abs(fR.top - bR.top) * 100) / 100;
+                    const botDiff = Math.round(Math.abs(fR.bottom - bR.bottom) * 100) / 100;
+                    borderParity.push({idx, radius: corners[0], allSame, topDiff, botDiff, ok: allSame && topDiff <= 1.0 && botDiff <= 1.0});
+                });
+
+                const makerSync = [];
+                document.querySelectorAll('.bk-footer').forEach((ft, idx) => {
+                    const s = ft.querySelector('.bk-badge-co:not(.maker)');
+                    const m = ft.querySelector('.bk-badge-co.maker');
+                    const sBg = s ? getComputedStyle(s).backgroundColor : null;
+                    const mBg = m ? getComputedStyle(m).backgroundColor : null;
+                    makerSync.push({idx, sBg, mBg, synced: sBg === mBg && !!sBg});
+                });
+
+                const sellerOrder = [];
+                document.querySelectorAll('.bk-co-seller .bk-co-top').forEach((el, idx) => {
+                    sellerOrder.push(Array.from(el.children).map(c => c.tagName + ':' + (c.innerText || c.alt || '')));
+                });
+
+                const geom = [];
+                document.querySelectorAll('.sheet-wrap').forEach((w, idx) => {
+                    const sheet = w.querySelector('.sheet');
+                    const bleed = w.querySelector('.sheet-bleed');
+                    const back = w.querySelector('.back');
+                    const sR = sheet.getBoundingClientRect();
+                    const bR = bleed.getBoundingClientRect();
+                    const bkR = back.getBoundingClientRect();
+                    const pxPerMm = sR.width / 117.0;
+                    geom.push({
+                        idx,
+                        bleedTopMm: Math.round((sR.top - bR.top) / pxPerMm * 100) / 100,
+                        bleedBotMm: Math.round((bR.bottom - sR.bottom) / pxPerMm * 100) / 100,
+                        backRightInsetFromSheetMm: Math.round((sR.right - bkR.right) / pxPerMm * 100) / 100,
+                        backWidthMm: Math.round(bkR.width / pxPerMm * 100) / 100,
+                        backHeightMm: Math.round(bkR.height / pxPerMm * 100) / 100,
+                    });
+                });
+
+                const pageChecks = Array.from(document.querySelectorAll('.a4-page')).map((pg, idx) => {
+                    const t = pg.textContent || '';
+                    const vols = Array.from(pg.querySelectorAll('.a-volume')).map(v => v.getBoundingClientRect().top);
+                    const stride = vols.length === 2 ? Math.round((vols[1] - vols[0]) * 1000) / 1000 : null;
+                    const strideFracErr = stride === null ? 0 : Math.round(Math.abs(stride - Math.round(stride)) * 1000) / 1000;
+                    return {
+                        page: idx + 1,
+                        stride,
+                        strideFracErr,
+                        hasReg: t.includes('제 XX9UY0145호'),
+                        hasTm: t.includes('제40-2026-0140274호'),
+                        hasDose: t.includes('1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)'),
+                        has20261215: t.includes('2026.12.15'),
+                        hasParvo: t.includes('파보'),
+                        hasLiverEff: t.includes('간 기능 보호 및 지방간 개선에 도움'),
+                        hasRenalEff: t.includes('인독실설페이트 흡착 제거 · 신장 안정화에 도움'),
+                        has1L: t.includes('1L 기준'),
+                        hasVitB12: t.includes('Vit B12') && t.includes('비타민B12'),
+                        hasBifidoL: t.includes('1.0×10¹¹ cfu/L'),
+                    };
+                });
+
+                return {
+                    overflowData,
+                    foundForbidden,
+                    badVitB1,
+                    gapBalance,
+                    gapAllBalanced: gapBalance.length > 0 && gapBalance.every(x => x.balanced),
+                    petsLoaded,
+                    warnBoldNoUnderline,
+                    badgeInlineFlex,
+                    borderParity,
+                    borderParityOk: borderParity.length > 0 && borderParity.every(x => x.ok),
+                    makerSyncAllTrue: makerSync.every(x => x.synced),
+                    sellerOrderFirst: sellerOrder[0],
+                    geomFirst: geom[0],
+                    pageChecks,
+                };
+            }""")
+
+            render_pdf_path = pdf_path
+            locked_warning = False
+            try:
+                page.pdf(
+                    path=pdf_path,
+                    format='A4',
+                    print_background=True,
+                    margin={'top': '0', 'right': '0', 'bottom': '0', 'left': '0'},
+                    prefer_css_page_size=True,
+                    scale=1.0,
+                )
+            except PermissionError:
+                locked_warning = True
+                tmp_dir = os.path.join(ART_DIR, 'scratch')
+                os.makedirs(tmp_dir, exist_ok=True)
+                render_pdf_path = os.path.join(tmp_dir, os.path.basename(pdf_path))
+                page.pdf(
+                    path=render_pdf_path,
+                    format='A4',
+                    print_background=True,
+                    margin={'top': '0', 'right': '0', 'bottom': '0', 'left': '0'},
+                    prefer_css_page_size=True,
+                    scale=1.0,
+                )
+                print(f'  WARNING: {pdf_path} is open/locked; rendered latest PDF to {render_pdf_path} and will copy to Desktop/dist.')
+
+            pdf_meta = inspect_pdf(render_pdf_path)
+            print(f'[{stem}] PDF={pdf_meta}')
+            print('  DOM:', checks)
+
+            assert checks['overflowData'] == 'none', f'Overflow in {stem}: {checks["overflowData"]}'
+            assert not checks['foundForbidden'], f'Forbidden in {stem}: {checks["foundForbidden"]}'
+            assert not checks['badVitB1'], f'Uncorrected Vit B1 found in {stem}'
+            assert checks['gapAllBalanced'], f'Pill vertical gap unbalanced in {stem}: {checks["gapBalance"]}'
+            assert checks['petsLoaded'], f'Front pets image failed to load in {stem}'
+            assert checks['warnBoldNoUnderline'], f'Underline still present on caution bold text in {stem}'
+            assert checks['badgeInlineFlex'], f'Footer badge is not inline-flex in {stem}'
+            assert checks['borderParityOk'], f'Front/back rounded border mismatch in {stem}: {checks["borderParity"]}'
+            assert checks['makerSyncAllTrue'], f'Maker badge color not synced in {stem}'
+            assert all(pc['strideFracErr'] < 0.05 for pc in checks['pageChecks']), f'Non-integer top/bottom pill stride in {stem}: {checks["pageChecks"]}'
+            assert checks['geomFirst']['bleedTopMm'] >= 1.9, f'Top bleed too small: {checks["geomFirst"]}'
+            assert checks['geomFirst']['backRightInsetFromSheetMm'] >= 3.6, f'Back inset < 3.6mm: {checks["geomFirst"]}'
+            assert pdf_meta['pages'] == expected_pages, f'Expected {expected_pages} pages, got {pdf_meta["pages"]}'
+
+            if expected_pages == 3:
+                p1, p2, p3 = checks['pageChecks']
+                assert p1['hasParvo'] and not p2['hasParvo'] and not p3['hasParvo'], 'Parvo leak in 02/03!'
+                assert p2['hasLiverEff'] and p2['has1L'] and p2['hasVitB12']
+                assert p3['hasRenalEff'] and p3['has1L'] and p3['hasBifidoL']
+                for pc in checks['pageChecks']:
+                    assert pc['hasReg'] and pc['hasTm'] and pc['hasDose'] and pc['has20261215']
+
+                page.emulate_media(media='print')
+                page.wait_for_timeout(200)
+                page.locator('#a4Page1').screenshot(path=os.path.join(ART_DIR, 'verify_ms_final_p1_01.png'))
+                page.locator('#a4Page2').screenshot(path=os.path.join(ART_DIR, 'verify_ms_final_p2_02.png'))
+                page.locator('#a4Page3').screenshot(path=os.path.join(ART_DIR, 'verify_ms_final_p3_03.png'))
+                page.locator('#a4Page1 .a-foot').nth(0).screenshot(path=os.path.join(ART_DIR, 'verify_ms_pill_top.png'))
+                page.locator('#a4Page1 .a-foot').nth(1).screenshot(path=os.path.join(ART_DIR, 'verify_ms_pill_bot.png'))
+
+            page.close()
+            generated_files.extend([html_path, render_pdf_path])
+
+        browser.close()
+
+    for target_dir in copy_targets:
+        for src in generated_files:
+            shutil.copy2(src, os.path.join(target_dir, os.path.basename(src)))
+        print('Copied all 8 files to:', target_dir)
+
+
+if __name__ == '__main__':
+    main()
