@@ -1365,7 +1365,7 @@ body {
 }
 .bk-badge-co.maker {
   background: var(--c-deep);
-  --bk-badge-ty: 0.204mm;
+  --bk-badge-ty: 0.16mm;
 }
 .bk-badge-t {
   display: block;
