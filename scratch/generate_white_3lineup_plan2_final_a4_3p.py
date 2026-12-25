@@ -283,15 +283,25 @@ K_TEXT_NUDGE_MM = {
     '03': [-0.259, 0.006, 0.008, 0.006, -0.125, 0.005],
 }
 
+# 사양표 왼쪽 짙은 박스(.bk-k) 박스 자체의 행 구분선 사이 수직 중앙 미세 보정 (제품별 행 순서 동일, 2400dpi PDF 실측)
+#  - 인쇄 렌더의 1px(0.265mm) 스냅 때문에 박스가 위·아래 구분선 중 한쪽에 붙는 행을 박스째로 반픽셀(0.133mm) 이동
+#  - 1행은 아래 .bk-rows margin-top 으로 표 전체가 내려가 해결, 6행은 --r6-dy(0.22mm)로 기존 유지
+#  - 흰 글자(.bk-k-t)는 박스 내부에 있으므로 박스와 함께 이동 (박스 내 정중앙 유지)
+K_BOX_NUDGE_MM = {
+    '01': [0, 0, 0, 0.133, 0, 0],
+    '02': [0, -0.133, -0.133, 0, 0.133, 0],
+    '03': [0, -0.133, -0.133, 0, 0.133, 0],
+}
+
 # 사양표 오른쪽 값(.bk-v) 행별 세로 미세 보정 (동일 행 순서, 2400dpi PDF 실측)
 # 기준: 각 행의 '위 구분선 ↔ 첫 줄 윗선' 여백 ≈ '마지막 줄 아랫선 ↔ 아래 구분선' 여백
-#   - 1행 위 경계 = 특허청 상표출원 아래 회색선(.bk-head border-bottom): .bk-rows margin-top 1.45→0.12mm 로 상향해 실측 01 0.498/0.490, 02·03 1.302/1.281mm
+#   - 1행 위 경계 = 특허청 상표출원 아래 회색선(.bk-head border-bottom): .bk-rows margin-top 0.385mm(0.12 + 0.265, 1px)로 1행 박스 상단↔회색선 간격을 2·3·5행 박스↔구분선(0.265mm)과 동일하게 맞춤
 #   - 3·4행: 쉼표 꼬리 때문에 글자 몸통이 위로 떠 보여 각 +0.09mm 하향(01 0.528/0.347·0.538/0.336, 02 0.308/0.117·0.710/0.520, 03 0.308/0.128·0.710/0.520mm)
 #   - 6행 아래 경계 = 용법 및 용량 박스(.bk-dose) 상단 테두리: 행 상단 여백 확보용 --r6-dy 0.22mm(아래 CSS) 적용 후 01 0.401/2.092, 02·03 0.252/5.099mm
 V_TEXT_NUDGE_MM = {
-    '01': [0.192, 0.008, 0.140, 0.144, 0.059, -0.120],
-    '02': [0.124, -0.207, -0.150, -0.007, 0.112, -0.085],
-    '03': [0.124, -0.207, -0.144, -0.007, 0.156, -0.085],
+    '01': [0.054, 0.008, 0.140, 0.144, 0.059, -0.120],
+    '02': [-0.018, -0.207, -0.150, -0.007, 0.112, -0.085],
+    '03': [-0.018, -0.207, -0.144, -0.007, 0.156, -0.085],
 }
 
 # 용법 및 용량 박스(.bk-dose) 내부 텍스트 블록 수직 보정 (2400dpi PDF 실측: 테두리 안쪽↔제목 윗선 0.59mm, ↔마지막 줄 아랫선 0.70mm → 하단으로 0.054mm 이동해 양쪽 균등)
@@ -364,6 +374,7 @@ def build_front_html(prod: dict, pets_uri: str, badge_html: str = '') -> str:
 
 def build_back_html(prod: dict, logo_uri: str) -> str:
     k_ty = K_TEXT_NUDGE_MM[prod['num']]
+    k_dy = K_BOX_NUDGE_MM[prod['num']]
     v_ty = V_TEXT_NUDGE_MM[prod['num']]
     eff_items = ''.join(
         f'<div class="bk-eff-item"><span class="bk-roman">{roman}</span><span>{txt}</span></div>'
@@ -384,12 +395,12 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
     </div>
   </div>
   <div class="bk-rows">
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[0]}mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:{v_ty[0]}mm">{prod['feed_type']}</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[1]}mm">등록성분량</span></span><span class="bk-v" style="--v-ty:{v_ty[1]}mm">{prod['feed_ing']}</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[2]}mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:{v_ty[2]}mm">{prod['feed_raw']}</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[3]}mm">대상</span></span><span class="bk-v" style="--v-ty:{v_ty[3]}mm">반려견, 반려묘</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[4]}mm">효과</span></span><span class="bk-v" style="--v-ty:{v_ty[4]}mm">{eff_html}</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[5]}mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:{v_ty[5]}mm">{prod['back_core']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[0]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[0]}mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:{v_ty[0]}mm">{prod['feed_type']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[1]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[1]}mm">등록성분량</span></span><span class="bk-v" style="--v-ty:{v_ty[1]}mm">{prod['feed_ing']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[2]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[2]}mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:{v_ty[2]}mm">{prod['feed_raw']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[3]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[3]}mm">대상</span></span><span class="bk-v" style="--v-ty:{v_ty[3]}mm">반려견, 반려묘</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[4]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[4]}mm">효과</span></span><span class="bk-v" style="--v-ty:{v_ty[4]}mm">{eff_html}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[5]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[5]}mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:{v_ty[5]}mm">{prod['back_core']}</span></div>
   </div>
   <div class="bk-dose" style="--dose-ty:{DOSE_TEXT_SHIFT_MM}mm">
     <div class="bk-dose-ttl">용법 및 용량</div>
@@ -1102,7 +1113,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.22mm;
-  margin-top: 0.12mm;
+  /* 1행 짙은 박스 상단이 상단 회색선에 붙지 않도록 2·3·5행 박스↔구분선 간격(0.265mm, 1px)만큼 내림 */
+  margin-top: 0.385mm;
 }
 .back-dense .bk-rows {
   gap: 0.18mm;
@@ -1125,9 +1137,10 @@ body {
   --r6-dy: 0.22mm;
 }
 .bk-r:last-child .bk-k {
-  transform: translateY(var(--r6-dy, 0mm));
+  transform: translateY(calc(var(--k-dy, 0mm) + var(--r6-dy, 0mm)));
 }
 .bk-k {
+  transform: translateY(var(--k-dy, 0mm));
   background: var(--c-deep);
   color: #ffffff;
   border-radius: 0.60mm;

@@ -620,7 +620,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.22mm;
-  margin-top: 0.12mm;
+  /* 1행 짙은 박스 상단이 상단 회색선에 붙지 않도록 2·3·5행 박스↔구분선 간격(0.265mm, 1px)만큼 내림 */
+  margin-top: 0.385mm;
 }
 .back-dense .bk-rows {
   gap: 0.18mm;
@@ -643,9 +644,10 @@ body {
   --r6-dy: 0.22mm;
 }
 .bk-r:last-child .bk-k {
-  transform: translateY(var(--r6-dy, 0mm));
+  transform: translateY(calc(var(--k-dy, 0mm) + var(--r6-dy, 0mm)));
 }
 .bk-k {
+  transform: translateY(var(--k-dy, 0mm));
   background: var(--c-deep);
   color: #ffffff;
   border-radius: 0.60mm;
@@ -1046,12 +1048,12 @@ body {
     </div>
   </div>
   <div class="bk-rows">
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:-0.259mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:0.124mm">보조사료 / 미생물제 / 바실러스 서브틸리스(액상) / 반려동물</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.006mm">등록성분량</span></span><span class="bk-v" style="--v-ty:-0.207mm">바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, <span class="nw">부형제( 정제수 )</span></span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.008mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:-0.144mm">바실러스 서브틸리스, 몬모릴로나이트, 비피도박테리움 롱검, 비타민A, 비타민D3, 비타민E, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.006mm">대상</span></span><span class="bk-v" style="--v-ty:-0.007mm">반려견, 반려묘</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:-0.125mm">효과</span></span><span class="bk-v" style="--v-ty:0.156mm"><div class="bk-eff-list"><div class="bk-eff-item"><span class="bk-roman">Ⅰ.</span><span>요소(Urea) 및 요독 배출 촉진에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅱ.</span><span>인독실설페이트 흡착 제거 · 신장 안정화에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅲ.</span><span>활력 증진 및 에너지 대사 유지에 도움</span></div></div></span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.005mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:-0.085mm">1L 기준 · 몬모릴로나이트(고함량) · 비타민 A·D3·E<br/>Bifidobacterium longum 1.0×10¹¹ cfu/L</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0mm"><span class="bk-k-t" style="--k-ty:-0.259mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:-0.018mm">보조사료 / 미생물제 / 바실러스 서브틸리스(액상) / 반려동물</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:-0.133mm"><span class="bk-k-t" style="--k-ty:0.006mm">등록성분량</span></span><span class="bk-v" style="--v-ty:-0.207mm">바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, <span class="nw">부형제( 정제수 )</span></span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:-0.133mm"><span class="bk-k-t" style="--k-ty:0.008mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:-0.144mm">바실러스 서브틸리스, 몬모릴로나이트, 비피도박테리움 롱검, 비타민A, 비타민D3, 비타민E, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0mm"><span class="bk-k-t" style="--k-ty:0.006mm">대상</span></span><span class="bk-v" style="--v-ty:-0.007mm">반려견, 반려묘</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0.133mm"><span class="bk-k-t" style="--k-ty:-0.125mm">효과</span></span><span class="bk-v" style="--v-ty:0.156mm"><div class="bk-eff-list"><div class="bk-eff-item"><span class="bk-roman">Ⅰ.</span><span>요소(Urea) 및 요독 배출 촉진에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅱ.</span><span>인독실설페이트 흡착 제거 · 신장 안정화에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅲ.</span><span>활력 증진 및 에너지 대사 유지에 도움</span></div></div></span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0mm"><span class="bk-k-t" style="--k-ty:0.005mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:-0.085mm">1L 기준 · 몬모릴로나이트(고함량) · 비타민 A·D3·E<br/>Bifidobacterium longum 1.0×10¹¹ cfu/L</span></div>
   </div>
   <div class="bk-dose" style="--dose-ty:0.054mm">
     <div class="bk-dose-ttl">용법 및 용량</div>
@@ -1178,12 +1180,12 @@ body {
     </div>
   </div>
   <div class="bk-rows">
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:-0.259mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:0.124mm">보조사료 / 미생물제 / 바실러스 서브틸리스(액상) / 반려동물</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.006mm">등록성분량</span></span><span class="bk-v" style="--v-ty:-0.207mm">바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, <span class="nw">부형제( 정제수 )</span></span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.008mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:-0.144mm">바실러스 서브틸리스, 몬모릴로나이트, 비피도박테리움 롱검, 비타민A, 비타민D3, 비타민E, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.006mm">대상</span></span><span class="bk-v" style="--v-ty:-0.007mm">반려견, 반려묘</span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:-0.125mm">효과</span></span><span class="bk-v" style="--v-ty:0.156mm"><div class="bk-eff-list"><div class="bk-eff-item"><span class="bk-roman">Ⅰ.</span><span>요소(Urea) 및 요독 배출 촉진에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅱ.</span><span>인독실설페이트 흡착 제거 · 신장 안정화에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅲ.</span><span>활력 증진 및 에너지 대사 유지에 도움</span></div></div></span></div>
-    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:0.005mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:-0.085mm">1L 기준 · 몬모릴로나이트(고함량) · 비타민 A·D3·E<br/>Bifidobacterium longum 1.0×10¹¹ cfu/L</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0mm"><span class="bk-k-t" style="--k-ty:-0.259mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:-0.018mm">보조사료 / 미생물제 / 바실러스 서브틸리스(액상) / 반려동물</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:-0.133mm"><span class="bk-k-t" style="--k-ty:0.006mm">등록성분량</span></span><span class="bk-v" style="--v-ty:-0.207mm">바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, <span class="nw">부형제( 정제수 )</span></span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:-0.133mm"><span class="bk-k-t" style="--k-ty:0.008mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:-0.144mm">바실러스 서브틸리스, 몬모릴로나이트, 비피도박테리움 롱검, 비타민A, 비타민D3, 비타민E, 아세트산 나트륨, 프로피온산 나트륨, 포도당, 정제수</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0mm"><span class="bk-k-t" style="--k-ty:0.006mm">대상</span></span><span class="bk-v" style="--v-ty:-0.007mm">반려견, 반려묘</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0.133mm"><span class="bk-k-t" style="--k-ty:-0.125mm">효과</span></span><span class="bk-v" style="--v-ty:0.156mm"><div class="bk-eff-list"><div class="bk-eff-item"><span class="bk-roman">Ⅰ.</span><span>요소(Urea) 및 요독 배출 촉진에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅱ.</span><span>인독실설페이트 흡착 제거 · 신장 안정화에 도움</span></div><div class="bk-eff-item"><span class="bk-roman">Ⅲ.</span><span>활력 증진 및 에너지 대사 유지에 도움</span></div></div></span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:0mm"><span class="bk-k-t" style="--k-ty:0.005mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:-0.085mm">1L 기준 · 몬모릴로나이트(고함량) · 비타민 A·D3·E<br/>Bifidobacterium longum 1.0×10¹¹ cfu/L</span></div>
   </div>
   <div class="bk-dose" style="--dose-ty:0.054mm">
     <div class="bk-dose-ttl">용법 및 용량</div>
