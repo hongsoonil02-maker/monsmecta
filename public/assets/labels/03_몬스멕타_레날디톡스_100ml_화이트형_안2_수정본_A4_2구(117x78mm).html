@@ -310,6 +310,7 @@ body {
 /* === 전면 디자인 (.front-a): 로고 균형 축소 + 하단 여백 확보 === */
 /* ========================================================= */
 .front-a {
+  position: relative;
   border: 0.28mm solid var(--c-deep);
   border-radius: 1.6mm;
   background: transparent;
@@ -546,8 +547,27 @@ body {
   font-size: 4.9pt;
   font-weight: 800;
   color: var(--c-primary);
-  transform: translateY(-0.293mm);
+  transform: translateY(-0.15mm);
 }
+
+/* ========================================================= */
+/* === 장기 심볼 코너 배지 (A안: 반려동물 영역 우측 상단) === */
+/* ========================================================= */
+.sym-badge {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #ffffff 58%, var(--c-pale) 100%);
+  border: 0.36mm solid var(--c-primary);
+  box-shadow: 0 0.28mm 0.85mm rgba(15, 23, 42, 0.16);
+  pointer-events: none;
+  z-index: 6;
+}
+.sym-badge > svg { display: block; width: 100%; height: 100%; }
+.sym-pos-a { width: 7.8mm; height: 7.8mm; right: 1.55mm; top: 23.7mm; padding: 1.05mm; }
 
 /* ========================================================= */
 /* === 후면 법정표시부 (.back-a: 48.7 × 73.0 mm · 상단 띠 하단 밀착) === */
@@ -914,6 +934,42 @@ body {
   <main class="sheet">
     <div class="glue glue-l"></div>
     <section class="front front-a is-two-tier" contenteditable="true">
+  <div class="sym-badge sym-pos-a" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 6 54 52" role="img" aria-label="신장 심볼">
+  <defs>
+    <linearGradient id="grad-organ-03-a-fill" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAF1FD"/>
+      <stop offset="0.55" stop-color="#BDD4FA"/>
+      <stop offset="1" stop-color="#8EB4F4"/>
+    </linearGradient>
+    <linearGradient id="grad-organ-03-a-stroke" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B6BE6"/>
+      <stop offset="1" stop-color="#1745A8"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#grad-organ-03-a-fill)" stroke="url(#grad-organ-03-a-stroke)" stroke-width="2.6"
+     stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24.2 11.2
+             C 16.8 11.2, 11.4 17.4, 11.4 25.4
+             C 11.4 32.8, 15.2 39.4, 20.0 43.0
+             C 22.6 44.9, 25.6 44.2, 27.4 41.6
+             C 28.9 39.4, 28.5 36.6, 27.0 34.2
+             C 25.1 31.2, 25.1 27.6, 27.0 24.6
+             C 28.6 22.0, 29.4 18.8, 27.8 15.7
+             C 27.1 14.2, 25.8 11.2, 24.2 11.2 Z"/>
+    <path d="M39.8 11.2
+             C 47.2 11.2, 52.6 17.4, 52.6 25.4
+             C 52.6 32.8, 48.8 39.4, 44.0 43.0
+             C 41.4 44.9, 38.4 44.2, 36.6 41.6
+             C 35.1 39.4, 35.5 36.6, 37.0 34.2
+             C 38.9 31.2, 38.9 27.6, 37.0 24.6
+             C 35.4 22.0, 34.6 18.8, 36.2 15.7
+             C 36.9 14.2, 38.2 11.2, 39.8 11.2 Z"/>
+  </g>
+  <path d="M28.2 37.8 C 29.1 40.6, 28.8 43.4, 28.8 45.8 L 28.8 55.2"
+        fill="none" stroke="#2B6BE6" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M35.8 37.8 C 34.9 40.6, 35.2 43.4, 35.2 45.8 L 35.2 55.2"
+        fill="none" stroke="#2B6BE6" stroke-width="2.3" stroke-linecap="round"/>
+</svg></div>
   <div class="a-top-row">
     <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
   </div>
@@ -1010,6 +1066,42 @@ body {
   <main class="sheet">
     <div class="glue glue-l"></div>
     <section class="front front-a is-two-tier" contenteditable="true">
+  <div class="sym-badge sym-pos-a" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 6 54 52" role="img" aria-label="신장 심볼">
+  <defs>
+    <linearGradient id="grad-organ-03-b-fill" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAF1FD"/>
+      <stop offset="0.55" stop-color="#BDD4FA"/>
+      <stop offset="1" stop-color="#8EB4F4"/>
+    </linearGradient>
+    <linearGradient id="grad-organ-03-b-stroke" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B6BE6"/>
+      <stop offset="1" stop-color="#1745A8"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#grad-organ-03-b-fill)" stroke="url(#grad-organ-03-b-stroke)" stroke-width="2.6"
+     stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24.2 11.2
+             C 16.8 11.2, 11.4 17.4, 11.4 25.4
+             C 11.4 32.8, 15.2 39.4, 20.0 43.0
+             C 22.6 44.9, 25.6 44.2, 27.4 41.6
+             C 28.9 39.4, 28.5 36.6, 27.0 34.2
+             C 25.1 31.2, 25.1 27.6, 27.0 24.6
+             C 28.6 22.0, 29.4 18.8, 27.8 15.7
+             C 27.1 14.2, 25.8 11.2, 24.2 11.2 Z"/>
+    <path d="M39.8 11.2
+             C 47.2 11.2, 52.6 17.4, 52.6 25.4
+             C 52.6 32.8, 48.8 39.4, 44.0 43.0
+             C 41.4 44.9, 38.4 44.2, 36.6 41.6
+             C 35.1 39.4, 35.5 36.6, 37.0 34.2
+             C 38.9 31.2, 38.9 27.6, 37.0 24.6
+             C 35.4 22.0, 34.6 18.8, 36.2 15.7
+             C 36.9 14.2, 38.2 11.2, 39.8 11.2 Z"/>
+  </g>
+  <path d="M28.2 37.8 C 29.1 40.6, 28.8 43.4, 28.8 45.8 L 28.8 55.2"
+        fill="none" stroke="#2B6BE6" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M35.8 37.8 C 34.9 40.6, 35.2 43.4, 35.2 45.8 L 35.2 55.2"
+        fill="none" stroke="#2B6BE6" stroke-width="2.3" stroke-linecap="round"/>
+</svg></div>
   <div class="a-top-row">
     <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
   </div>
