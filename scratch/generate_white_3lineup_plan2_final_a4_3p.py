@@ -85,6 +85,8 @@ PRODUCTS = [
             ('Ⅲ.', '항병력 증진 및 질병 회복 촉진에 도움'),
         ],
         'back_core': '1L 기준 · 몬모릴로나이트(고함량) · 타우린 2,000mg<br/>D-소르비톨 45g · L-lysine · L-methionine · Vit B12',
+        'bk_gap': '0.25mm',
+        'raw_tight': True,
         'tokens': {
             'band': '#ea580c',
             'tint': '#ffedd5',
@@ -121,6 +123,7 @@ PRODUCTS = [
             ('Ⅲ.', '활력 증진 및 에너지 대사 유지에 도움'),
         ],
         'back_core': '1L 기준 · 몬모릴로나이트(고함량) · 비타민 A·D3·E<br/>Bifidobacterium longum 1.0×10¹¹ cfu/L',
+        'bk_gap': '0.25mm',
         'tokens': {
             'band': '#1d4ed8',
             'tint': '#dbeafe',
@@ -276,6 +279,42 @@ def load_pets_b64() -> str:
         return 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode('ascii')
 
 
+# 사양표 왼쪽 짙은 박스(.bk-k) 흰 글자 세로 중앙 미세 보정 (PDF 렌더 실측 기준, 제품별 행 순서: 종류·명칭 / 등록성분량 / 사용한 원료의 명칭 / 대상 / 효과 / 핵심 성분)
+K_TEXT_NUDGE_MM = {
+    '01': [-0.259, -0.126, 0.006, -0.259, -0.125, -0.127],
+    '02': [-0.260, -0.127, 0.005, 0.006, -0.125, 0.136],
+    '03': [-0.260, -0.127, 0.005, 0.006, -0.126, 0.136],
+}
+
+# 사양표 왼쪽 짙은 박스(.bk-k) 박스 자체의 행 구분선 사이 수직 중앙 미세 보정 (제품별 행 순서 동일, 2400dpi PDF 실측)
+#  - 인쇄 렌더의 1px(0.265mm) 스냅 때문에 박스가 위·아래 구분선 중 한쪽에 붙는 행을 박스째로 반픽셀(0.133mm) 이동
+#  - 1행은 아래 .bk-rows margin-top 으로 표 전체가 내려가 해결, 6행은 --r6-dy(0.22mm)로 기존 유지
+#  - 흰 글자(.bk-k-t)는 박스 내부에 있으므로 박스와 함께 이동 (박스 내 정중앙 유지)
+K_BOX_NUDGE_MM = {
+    '01': [0, 0, 0, 0.133, 0, 0],
+    '02': [0, 0, 0, -0.133, 0, 0],
+    '03': [0, 0, 0, -0.133, 0, 0],
+}
+
+# 사양표 오른쪽 값(.bk-v) 행별 세로 미세 보정 (동일 행 순서, 2400dpi PDF 실측)
+# 기준: 각 행의 '위 구분선 ↔ 첫 줄 윗선' 여백 ≈ '마지막 줄 아랫선 ↔ 아래 구분선' 여백
+#   - 1행 위 경계 = 특허청 상표출원 아래 회색선(.bk-head border-bottom): .bk-rows margin-top 0.385mm(0.12 + 0.265, 1px)로 1행 박스 상단↔회색선 간격을 2·3·5행 박스↔구분선(0.265mm)과 동일하게 맞춤
+#   - 3·4행: 쉼표 꼬리 때문에 글자 몸통이 위로 떠 보여 각 +0.09mm 하향(01 0.517/0.341·0.528/0.330, 02 0.517/0.332·0.528/0.330, 03 0.517/0.341·0.528/0.330mm)
+#   - 사양표 글씨 크기 통일(2026-12-25): 02·03의 .bk-v도 01과 같은 4.08pt/1.22, .bk-k 4.05pt — 행 간격만 --bk-gap 0.25mm(01 0.22mm), 02 '사용한 원료의 명칭'은 bk-v-tight(−0.056em)로 3줄 유지
+#   - 6행 아래 경계 = 용법 및 용량 박스(.bk-dose) 상단 테두리: 행 상단 여백 확보용 --r6-dy 0.22mm(아래 CSS) 적용 후 01 0.390/1.851, 02·03 0.316/1.776mm(02·03은 잉크 높이가 0.15mm 커서 같은 잉크 중심 01 −0.731 / 02·03 −0.730mm)
+V_TEXT_NUDGE_MM = {
+    '01': [0.054, 0.008, 0.140, 0.144, 0.059, -0.120],
+    '02': [0.053, 0.011, 0.133, 0.149, 0.154, -0.202],
+    '03': [0.053, 0.011, 0.138, 0.149, 0.194, -0.202],
+}
+
+# 용법 및 용량 박스(.bk-dose) 내부 텍스트 블록 수직 보정 (2400dpi PDF 실측: 테두리 안쪽↔제목 윗선 0.59mm, ↔마지막 줄 아랫선 0.70mm → 하단으로 0.054mm 이동해 양쪽 균등)
+DOSE_TEXT_SHIFT_MM = 0.054
+
+# 주의사항 박스(.bk-warn) 내부 텍스트 블록 수직 보정 (2400dpi PDF 실측: 테두리 안쪽↔제목 윗선 0.857mm, ↔마지막 줄 아랫선 0.670mm → 상단으로 0.094mm 이동해 양쪽 균등)
+WARN_TEXT_SHIFT_MM = -0.094
+
+
 def style_vars(tokens: dict) -> str:
     return (
         f"--c-band:{tokens['band']};"
@@ -313,7 +352,7 @@ def build_front_html(prod: dict, pets_uri: str, badge_html: str = '') -> str:
     badge_line = f'\n  {badge_html}' if badge_html else ''
     return f"""<section class="front front-a {sub_cls}" contenteditable="true">{badge_line}
   <div class="a-top-row">
-    <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
+    <span class="a-tag"><span class="a-tag-t">S&amp;J ADVANCED VET FORMULA</span></span>
   </div>
   <div class="a-hero">
     <div class="a-sub-desc">{prod['tagline']}</div>
@@ -338,14 +377,18 @@ def build_front_html(prod: dict, pets_uri: str, badge_html: str = '') -> str:
 
 
 def build_back_html(prod: dict, logo_uri: str) -> str:
+    k_ty = K_TEXT_NUDGE_MM[prod['num']]
+    k_dy = K_BOX_NUDGE_MM[prod['num']]
+    v_ty = V_TEXT_NUDGE_MM[prod['num']]
     eff_items = ''.join(
         f'<div class="bk-eff-item"><span class="bk-roman">{roman}</span><span>{txt}</span></div>'
         for roman, txt in prod['legal_effs']
     )
     eff_html = f'<div class="bk-eff-list">{eff_items}</div>'
-    dense_cls = 'back-dense' if len(prod['feed_raw']) > 65 else ''
+    gap_style = f' style="--bk-gap:{prod["bk_gap"]}"' if prod.get('bk_gap') else ''
+    raw_cls = 'bk-v bk-v-tight' if prod.get('raw_tight') else 'bk-v'
 
-    return f"""<section class="back back-a {dense_cls}" contenteditable="true">
+    return f"""<section class="back back-a"{gap_style} contenteditable="true">
   <div class="bk-head">
     <div class="bk-reg">
       <span class="bk-reg-lbl">사료의 성분등록번호 :</span>
@@ -357,23 +400,23 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
     </div>
   </div>
   <div class="bk-rows">
-    <div class="bk-r"><span class="bk-k">종류·명칭<br/>형태·용도</span><span class="bk-v">{prod['feed_type']}</span></div>
-    <div class="bk-r"><span class="bk-k">등록성분량</span><span class="bk-v">{prod['feed_ing']}</span></div>
-    <div class="bk-r"><span class="bk-k">사용한<br/>원료의 명칭</span><span class="bk-v">{prod['feed_raw']}</span></div>
-    <div class="bk-r"><span class="bk-k">대상</span><span class="bk-v">반려견, 반려묘</span></div>
-    <div class="bk-r"><span class="bk-k">효과</span><span class="bk-v">{eff_html}</span></div>
-    <div class="bk-r"><span class="bk-k">핵심 성분</span><span class="bk-v">{prod['back_core']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[0]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[0]}mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:{v_ty[0]}mm">{prod['feed_type']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[1]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[1]}mm">등록성분량</span></span><span class="bk-v" style="--v-ty:{v_ty[1]}mm">{prod['feed_ing']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[2]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[2]}mm">사용한<br/>원료의 명칭</span></span><span class="{raw_cls}" style="--v-ty:{v_ty[2]}mm">{prod['feed_raw']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[3]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[3]}mm">대상</span></span><span class="bk-v" style="--v-ty:{v_ty[3]}mm">반려견, 반려묘</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[4]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[4]}mm">효과</span></span><span class="bk-v" style="--v-ty:{v_ty[4]}mm">{eff_html}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[5]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[5]}mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:{v_ty[5]}mm">{prod['back_core']}</span></div>
   </div>
-  <div class="bk-dose">
+  <div class="bk-dose" style="--dose-ty:{DOSE_TEXT_SHIFT_MM}mm">
     <div class="bk-dose-ttl">용법 및 용량</div>
     <div class="bk-dose-main">1일 2~3회 · 1회 2 mL (1 mL 펌프 2회 / 2 mL 펌프 1회)<br/>5 kg 기준 <span class="bk-dose-sub">· 증상에 따라 조절 가능</span></div>
   </div>
-  <div class="bk-warn">
+  <div class="bk-warn" style="--warn-ty:{WARN_TEXT_SHIFT_MM}mm">
     <div class="bk-warn-ttl">▲ 주의사항</div>
     <div class="bk-warn-txt">
-      1) 직사광선을 피하여 서늘한 곳에 보관하십시오.<br/>
-      2) 제품특성상 가라앉는 성분들이 있어서 <b>흔들어서 사용</b> 하십시오.<br/>
-      3) 제품에 대하여 문의하실 경우 제조원 또는 판매원으로 연락하여 주시기 바랍니다.
+      <div class="bk-warn-item"><span class="bk-warn-no">1)</span><span class="bk-warn-body">직사광선을 피하여 서늘한 곳에 보관하십시오.</span></div>
+      <div class="bk-warn-item"><span class="bk-warn-no">2)</span><span class="bk-warn-body">제품특성상 가라앉는 성분들이 있어서 <b>흔들어서 사용</b> 하십시오.</span></div>
+      <div class="bk-warn-item"><span class="bk-warn-no">3)</span><span class="bk-warn-body">제품에 대하여 문의하실 경우 제조원 또는 판매원으로 연락하여 주시기 바랍니다.</span></div>
     </div>
   </div>
   <div class="bk-meta-bar">
@@ -387,11 +430,11 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
   </div>
   <div class="bk-footer">
     <div class="bk-co-seller">
-      <div class="bk-co-top"><span class="bk-badge-co">위탁제조판매원</span><img class="bk-logo" src="{logo_uri}" alt="S&amp;J"/><b>에스앤제이동물병원</b><span class="bk-tel">TEL 031-321-6562</span></div>
+      <div class="bk-co-top"><span class="bk-badge-co"><span class="bk-badge-t">위탁제조판매원</span></span><img class="bk-logo" src="{logo_uri}" alt="S&amp;J"/><b>에스앤제이동물병원</b><span class="bk-tel">TEL 031-321-6562</span></div>
       <div class="bk-addr">경기도 용인시 포곡읍 선장1로 98-8</div>
     </div>
     <div class="bk-co-maker">
-      <div class="bk-co-top"><span class="bk-badge-co maker">제조원</span> <b>엠오바이오</b> <span class="bk-tel">TEL 031-458-1240</span></div>
+      <div class="bk-co-top"><span class="bk-badge-co maker"><span class="bk-badge-t">제조원</span></span> <b>엠오바이오</b> <span class="bk-tel">TEL 031-458-1240</span></div>
       <div class="bk-addr">경기도 화성시 팔탄면 석포로 74번길 10-25</div>
     </div>
   </div>
@@ -798,6 +841,11 @@ body {
   letter-spacing: -0.015em;
   white-space: nowrap;
 }
+/* 헤더 알약 글씨 정중앙 정렬: 알약 테두리 안쪽 윗선↔대문자 윗선 == 대문자 아랫선↔테두리 안쪽 아랫선 (2400dpi 실측 ±0.015mm) */
+.a-tag-t {
+  display: block;
+  transform: translateY(0.190mm);
+}
 .a-hero {
   width: 100%;
   height: 15.8mm;
@@ -1074,11 +1122,10 @@ body {
 .bk-rows {
   display: flex;
   flex-direction: column;
-  gap: 0.22mm;
-  margin-top: 1.45mm;
-}
-.back-dense .bk-rows {
-  gap: 0.18mm;
+  /* 02·03은 01과 같은 글씨 크기(4.08pt/1.22)로 1~6행을 채우느라 행 간격만 0.25mm로 미세 확대 */
+  gap: var(--bk-gap, 0.22mm);
+  /* 1행 짙은 박스 상단이 상단 회색선에 붙지 않도록 2·3·5행 박스↔구분선 간격(0.265mm, 1px)만큼 내림 */
+  margin-top: 0.385mm;
 }
 .bk-r {
   display: grid;
@@ -1086,16 +1133,19 @@ body {
   gap: 0.55mm;
   align-items: stretch;
   border-bottom: 0.14mm solid #e2e8f0;
-  padding-bottom: 0.20mm;
-}
-.back-dense .bk-r {
-  padding-bottom: 0.16mm;
+  padding-bottom: var(--bk-pad, 0.20mm);
 }
 .bk-r:last-child {
   border-bottom: none;
   padding-bottom: 0;
+  /* 6행(핵심 성분) 첫 줄이 위 구분선에 붙지 않도록 오른쪽 값·짙은 박스만 함께 아래로 미세 이동 */
+  --r6-dy: 0.22mm;
+}
+.bk-r:last-child .bk-k {
+  transform: translateY(calc(var(--k-dy, 0mm) + var(--r6-dy, 0mm)));
 }
 .bk-k {
+  transform: translateY(var(--k-dy, 0mm));
   background: var(--c-deep);
   color: #ffffff;
   border-radius: 0.60mm;
@@ -1109,6 +1159,10 @@ body {
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
+.bk-k-t {
+  display: block;
+  transform: translateY(var(--k-ty, 0mm));
+}
 .bk-v {
   font-size: 4.08pt;
   font-weight: 600;
@@ -1119,10 +1173,7 @@ body {
   align-self: center;
   overflow-wrap: break-word;
   word-break: keep-all;
-}
-.back-dense .bk-v {
-  font-size: 3.85pt;
-  line-height: 1.16;
+  transform: translateY(calc(var(--v-ty, 0mm) + var(--r6-dy, 0mm)));
 }
 .bk-eff-list {
   display: flex;
@@ -1148,6 +1199,11 @@ body {
   white-space: nowrap;
   letter-spacing: -0.055em;
 }
+/* 02 사용한 원료의 명칭 3줄 유지: 01과 같은 4.08pt에서 4줄로 늘어나면 6행↔용법 박스가 붙어버려
+   글자 크기는 그대로 두고 자간만 -0.056em으로 좁혀 3줄로 맞춤 */
+.bk-v-tight {
+  letter-spacing: -0.056em;
+}
 
 .bk-dose {
   margin-top: auto;
@@ -1163,12 +1219,15 @@ body {
   color: var(--c-deep);
   line-height: 1.12;
   margin-bottom: 0.12mm;
+  /* 2400dpi PDF 실측 기준: 테두리 안쪽↔제목 윗선 / 마지막 줄 아랫선 여백 균등 보정 */
+  transform: translateY(var(--dose-ty, 0mm));
 }
 .bk-dose-main {
   font-size: 4.25pt;
   font-weight: 800;
   color: #0f172a;
   line-height: 1.18;
+  transform: translateY(var(--dose-ty, 0mm));
 }
 .bk-dose-sub {
   font-size: 3.90pt;
@@ -1190,12 +1249,28 @@ body {
   color: #be123c;
   line-height: 1.14;
   margin-bottom: 0.14mm;
+  transform: translateY(var(--warn-ty, 0mm));
 }
 .bk-warn-txt {
   font-size: 3.85pt;
   font-weight: 600;
   color: #334155;
   line-height: 1.23;
+  transform: translateY(var(--warn-ty, 0mm));
+}
+/* 1)·2)·3) 내어쓰기: 번호 칸 폭 고정(3) + 공백 = 6px = 1.5875mm) → 줄바꿈 줄은 ‘제’와 같은 세로선에 왼쪽 맞춤 */
+.bk-warn-item {
+  display: grid;
+  grid-template-columns: 1.5875mm minmax(0, 1fr);
+  align-items: start;
+}
+.bk-warn-no {
+  display: block;
+  white-space: nowrap;
+}
+.bk-warn-body {
+  display: block;
+  min-width: 0;
 }
 .bk-warn-txt b {
   color: #be123c;
@@ -1243,10 +1318,15 @@ body {
   margin-top: 1.56mm;
   border: 0.20mm solid var(--c-deep);
   border-radius: 0.85mm;
-  padding: 0.515mm 0.58mm 0.525mm 0.58mm;
+  /* 2400dpi PDF 실측: 테두리 안쪽↔위탁제조판매원 배지 0.529mm · 위탁 주소↔구분선 0.413mm ·
+     구분선↔제조원 배지 0.529mm · 화성시 주소↔테두리 안쪽 0.677mm
+     (이전 gap 0.658mm는 구분선 아래만 0.794mm로 벌어져 제조원 블록 전체가 아래로 치우쳐 보였음.
+      gap 0.658→0.529mm로 제조원 블록을 구분선 쪽으로 올리고, 줄어든 높이만큼 padding-bottom 0.525→0.654mm로 되돌려
+      푸터 전체 높이(바깥 테두리 위치)는 그대로 유지) */
+  padding: 0.515mm 0.58mm 0.654mm 0.58mm;
   display: flex;
   flex-direction: column;
-  gap: 0.658mm;
+  gap: 0.529mm;
   background: #ffffff;
   flex: none;
 }
@@ -1263,6 +1343,7 @@ body {
   object-fit: contain;
   flex: none;
   display: block;
+  transform: translateY(-0.097mm);
 }
 .bk-co-maker {
   display: flex;
@@ -1291,18 +1372,35 @@ body {
   padding: 0 0.48mm 0.12mm 0.48mm;
   border-radius: 0.42mm;
   flex: none;
+  --bk-badge-ty: -0.061mm;
+  /* 위탁제조판매원: 2400dpi 실측 좌 0.6350 / 우 0.4762mm (글자 잉크가 우측으로 0.0794mm 치우침)
+     → translateX -0.0874mm로 잉크 중심을 박스 중앙에 맞춤 (실측 좌 0.5503 / 우 0.5609, 차이 -0.0106mm; 1px 스냅 범위) */
+  --bk-badge-tx: -0.0874mm;
 }
 .bk-badge-co.maker {
   background: var(--c-deep);
+  /* 제조원 블록이 구분선 쪽으로 1px(0.2646mm) 올라가며 배지 글자 스냅 위상이 위탁제조판매원과 같아짐 →
+     2400dpi 실측 정중앙값도 위탁제조판매원과 동일한 -0.061mm (상 0.4657/하 0.4762mm, 중심 -0.0053mm).
+     0.204mm로 두면 배지 박스는 1px 위로 그려지는데 글자는 그대로라 0.26mm 아래로 치우침. */
+  --bk-badge-ty: -0.061mm;
+  /* 제조원: 2400dpi 실측 좌 0.6033 / 우 0.4762mm (잉크가 우측으로 0.0635mm 치우침)
+     → translateX -0.0660mm로 보정 (실측 좌 0.5397 / 우 0.5397~0.5292, 차이 0~+0.0106mm) */
+  --bk-badge-tx: -0.0660mm;
+}
+.bk-badge-t {
+  display: block;
+  transform: translate(var(--bk-badge-tx, 0mm), var(--bk-badge-ty, 0mm));
 }
 .bk-co-top b {
   color: #0f172a;
   font-weight: 900;
+  transform: translateY(-0.010mm);
 }
 .bk-tel {
   margin-left: auto;
   color: var(--c-primary);
   font-weight: 800;
+  transform: translateY(-0.014mm);
 }
 .bk-addr {
   font-size: 3.70pt;
