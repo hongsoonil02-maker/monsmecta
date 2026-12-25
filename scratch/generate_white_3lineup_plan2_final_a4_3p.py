@@ -1372,6 +1372,9 @@ body {
   border-radius: 0.42mm;
   flex: none;
   --bk-badge-ty: -0.061mm;
+  /* 위탁제조판매원: 2400dpi 실측 좌 0.6350 / 우 0.4762mm (글자 잉크가 우측으로 0.0794mm 치우침)
+     → translateX -0.0874mm로 잉크 중심을 박스 중앙에 맞춤 (실측 좌 0.5503 / 우 0.5609, 차이 -0.0106mm; 1px 스냅 범위) */
+  --bk-badge-tx: -0.0874mm;
 }
 .bk-badge-co.maker {
   background: var(--c-deep);
@@ -1379,10 +1382,13 @@ body {
      2400dpi 실측 정중앙값도 위탁제조판매원과 동일한 -0.061mm (상 0.4657/하 0.4762mm, 중심 -0.0053mm).
      0.204mm로 두면 배지 박스는 1px 위로 그려지는데 글자는 그대로라 0.26mm 아래로 치우침. */
   --bk-badge-ty: -0.061mm;
+  /* 제조원: 2400dpi 실측 좌 0.6033 / 우 0.4762mm (잉크가 우측으로 0.0635mm 치우침)
+     → translateX -0.0660mm로 보정 (실측 좌 0.5397 / 우 0.5397~0.5292, 차이 0~+0.0106mm) */
+  --bk-badge-tx: -0.0660mm;
 }
 .bk-badge-t {
   display: block;
-  transform: translateY(var(--bk-badge-ty, 0mm));
+  transform: translate(var(--bk-badge-tx, 0mm), var(--bk-badge-ty, 0mm));
 }
 .bk-co-top b {
   color: #0f172a;
