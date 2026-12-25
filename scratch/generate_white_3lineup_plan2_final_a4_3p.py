@@ -276,6 +276,21 @@ def load_pets_b64() -> str:
         return 'data:image/jpeg;base64,' + base64.b64encode(f.read()).decode('ascii')
 
 
+# 사양표 왼쪽 짙은 박스(.bk-k) 흰 글자 세로 중앙 미세 보정 (PDF 렌더 실측 기준, 제품별 행 순서: 종류·명칭 / 등록성분량 / 사용한 원료의 명칭 / 대상 / 효과 / 핵심 성분)
+K_TEXT_NUDGE_MM = {
+    '01': [-0.259, -0.126, 0.006, -0.259, -0.125, -0.127],
+    '02': [-0.259, 0.006, 0.008, 0.006, -0.125, 0.005],
+    '03': [-0.259, 0.006, 0.008, 0.006, -0.125, 0.005],
+}
+
+# 사양표 오른쪽 값(.bk-v) 잉크 중심을 왼쪽 박스 중심선에 맞추는 미세 보정 (동일 행 순서)
+V_TEXT_NUDGE_MM = {
+    '01': [0.052, 0.001, 0.050, -0.083, 0.052, 0.016],
+    '02': [-0.015, -0.084, -0.112, -0.107, -0.021, -0.085],
+    '03': [-0.015, -0.084, -0.107, -0.107, 0.017, -0.085],
+}
+
+
 def style_vars(tokens: dict) -> str:
     return (
         f"--c-band:{tokens['band']};"
@@ -338,6 +353,8 @@ def build_front_html(prod: dict, pets_uri: str, badge_html: str = '') -> str:
 
 
 def build_back_html(prod: dict, logo_uri: str) -> str:
+    k_ty = K_TEXT_NUDGE_MM[prod['num']]
+    v_ty = V_TEXT_NUDGE_MM[prod['num']]
     eff_items = ''.join(
         f'<div class="bk-eff-item"><span class="bk-roman">{roman}</span><span>{txt}</span></div>'
         for roman, txt in prod['legal_effs']
@@ -357,12 +374,12 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
     </div>
   </div>
   <div class="bk-rows">
-    <div class="bk-r"><span class="bk-k">종류·명칭<br/>형태·용도</span><span class="bk-v">{prod['feed_type']}</span></div>
-    <div class="bk-r"><span class="bk-k">등록성분량</span><span class="bk-v">{prod['feed_ing']}</span></div>
-    <div class="bk-r"><span class="bk-k">사용한<br/>원료의 명칭</span><span class="bk-v">{prod['feed_raw']}</span></div>
-    <div class="bk-r"><span class="bk-k">대상</span><span class="bk-v">반려견, 반려묘</span></div>
-    <div class="bk-r"><span class="bk-k">효과</span><span class="bk-v">{eff_html}</span></div>
-    <div class="bk-r"><span class="bk-k">핵심 성분</span><span class="bk-v">{prod['back_core']}</span></div>
+    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[0]}mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:{v_ty[0]}mm">{prod['feed_type']}</span></div>
+    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[1]}mm">등록성분량</span></span><span class="bk-v" style="--v-ty:{v_ty[1]}mm">{prod['feed_ing']}</span></div>
+    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[2]}mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:{v_ty[2]}mm">{prod['feed_raw']}</span></div>
+    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[3]}mm">대상</span></span><span class="bk-v" style="--v-ty:{v_ty[3]}mm">반려견, 반려묘</span></div>
+    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[4]}mm">효과</span></span><span class="bk-v" style="--v-ty:{v_ty[4]}mm">{eff_html}</span></div>
+    <div class="bk-r"><span class="bk-k"><span class="bk-k-t" style="--k-ty:{k_ty[5]}mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:{v_ty[5]}mm">{prod['back_core']}</span></div>
   </div>
   <div class="bk-dose">
     <div class="bk-dose-ttl">용법 및 용량</div>
@@ -387,11 +404,11 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
   </div>
   <div class="bk-footer">
     <div class="bk-co-seller">
-      <div class="bk-co-top"><span class="bk-badge-co">위탁제조판매원</span><img class="bk-logo" src="{logo_uri}" alt="S&amp;J"/><b>에스앤제이동물병원</b><span class="bk-tel">TEL 031-321-6562</span></div>
+      <div class="bk-co-top"><span class="bk-badge-co"><span class="bk-badge-t">위탁제조판매원</span></span><img class="bk-logo" src="{logo_uri}" alt="S&amp;J"/><b>에스앤제이동물병원</b><span class="bk-tel">TEL 031-321-6562</span></div>
       <div class="bk-addr">경기도 용인시 포곡읍 선장1로 98-8</div>
     </div>
     <div class="bk-co-maker">
-      <div class="bk-co-top"><span class="bk-badge-co maker">제조원</span> <b>엠오바이오</b> <span class="bk-tel">TEL 031-458-1240</span></div>
+      <div class="bk-co-top"><span class="bk-badge-co maker"><span class="bk-badge-t">제조원</span></span> <b>엠오바이오</b> <span class="bk-tel">TEL 031-458-1240</span></div>
       <div class="bk-addr">경기도 화성시 팔탄면 석포로 74번길 10-25</div>
     </div>
   </div>
@@ -1109,6 +1126,10 @@ body {
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
+.bk-k-t {
+  display: block;
+  transform: translateY(var(--k-ty, 0mm));
+}
 .bk-v {
   font-size: 4.08pt;
   font-weight: 600;
@@ -1119,6 +1140,7 @@ body {
   align-self: center;
   overflow-wrap: break-word;
   word-break: keep-all;
+  transform: translateY(var(--v-ty, 0mm));
 }
 .back-dense .bk-v {
   font-size: 3.85pt;
@@ -1263,6 +1285,7 @@ body {
   object-fit: contain;
   flex: none;
   display: block;
+  transform: translateY(-0.097mm);
 }
 .bk-co-maker {
   display: flex;
@@ -1291,18 +1314,26 @@ body {
   padding: 0 0.48mm 0.12mm 0.48mm;
   border-radius: 0.42mm;
   flex: none;
+  --bk-badge-ty: -0.061mm;
 }
 .bk-badge-co.maker {
   background: var(--c-deep);
+  --bk-badge-ty: 0.204mm;
+}
+.bk-badge-t {
+  display: block;
+  transform: translateY(var(--bk-badge-ty, 0mm));
 }
 .bk-co-top b {
   color: #0f172a;
   font-weight: 900;
+  transform: translateY(-0.010mm);
 }
 .bk-tel {
   margin-left: auto;
   color: var(--c-primary);
   font-weight: 800;
+  transform: translateY(-0.014mm);
 }
 .bk-addr {
   font-size: 3.70pt;
