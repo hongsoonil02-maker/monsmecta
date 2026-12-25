@@ -85,6 +85,8 @@ PRODUCTS = [
             ('Ⅲ.', '항병력 증진 및 질병 회복 촉진에 도움'),
         ],
         'back_core': '1L 기준 · 몬모릴로나이트(고함량) · 타우린 2,000mg<br/>D-소르비톨 45g · L-lysine · L-methionine · Vit B12',
+        'bk_gap': '0.25mm',
+        'raw_tight': True,
         'tokens': {
             'band': '#ea580c',
             'tint': '#ffedd5',
@@ -121,6 +123,7 @@ PRODUCTS = [
             ('Ⅲ.', '활력 증진 및 에너지 대사 유지에 도움'),
         ],
         'back_core': '1L 기준 · 몬모릴로나이트(고함량) · 비타민 A·D3·E<br/>Bifidobacterium longum 1.0×10¹¹ cfu/L',
+        'bk_gap': '0.25mm',
         'tokens': {
             'band': '#1d4ed8',
             'tint': '#dbeafe',
@@ -279,8 +282,8 @@ def load_pets_b64() -> str:
 # 사양표 왼쪽 짙은 박스(.bk-k) 흰 글자 세로 중앙 미세 보정 (PDF 렌더 실측 기준, 제품별 행 순서: 종류·명칭 / 등록성분량 / 사용한 원료의 명칭 / 대상 / 효과 / 핵심 성분)
 K_TEXT_NUDGE_MM = {
     '01': [-0.259, -0.126, 0.006, -0.259, -0.125, -0.127],
-    '02': [-0.259, 0.006, 0.008, 0.006, -0.125, 0.005],
-    '03': [-0.259, 0.006, 0.008, 0.006, -0.125, 0.005],
+    '02': [-0.260, -0.127, 0.005, 0.006, -0.125, 0.136],
+    '03': [-0.260, -0.127, 0.005, 0.006, -0.126, 0.136],
 }
 
 # 사양표 왼쪽 짙은 박스(.bk-k) 박스 자체의 행 구분선 사이 수직 중앙 미세 보정 (제품별 행 순서 동일, 2400dpi PDF 실측)
@@ -289,19 +292,20 @@ K_TEXT_NUDGE_MM = {
 #  - 흰 글자(.bk-k-t)는 박스 내부에 있으므로 박스와 함께 이동 (박스 내 정중앙 유지)
 K_BOX_NUDGE_MM = {
     '01': [0, 0, 0, 0.133, 0, 0],
-    '02': [0, -0.133, -0.133, 0, 0.133, 0],
-    '03': [0, -0.133, -0.133, 0, 0.133, 0],
+    '02': [0, 0, 0, -0.133, 0, 0],
+    '03': [0, 0, 0, -0.133, 0, 0],
 }
 
 # 사양표 오른쪽 값(.bk-v) 행별 세로 미세 보정 (동일 행 순서, 2400dpi PDF 실측)
 # 기준: 각 행의 '위 구분선 ↔ 첫 줄 윗선' 여백 ≈ '마지막 줄 아랫선 ↔ 아래 구분선' 여백
 #   - 1행 위 경계 = 특허청 상표출원 아래 회색선(.bk-head border-bottom): .bk-rows margin-top 0.385mm(0.12 + 0.265, 1px)로 1행 박스 상단↔회색선 간격을 2·3·5행 박스↔구분선(0.265mm)과 동일하게 맞춤
-#   - 3·4행: 쉼표 꼬리 때문에 글자 몸통이 위로 떠 보여 각 +0.09mm 하향(01 0.528/0.347·0.538/0.336, 02 0.308/0.117·0.710/0.520, 03 0.308/0.128·0.710/0.520mm)
-#   - 6행 아래 경계 = 용법 및 용량 박스(.bk-dose) 상단 테두리: 행 상단 여백 확보용 --r6-dy 0.22mm(아래 CSS) 적용 후 01 0.401/2.092, 02·03 0.252/5.099mm
+#   - 3·4행: 쉼표 꼬리 때문에 글자 몸통이 위로 떠 보여 각 +0.09mm 하향(01 0.517/0.341·0.528/0.330, 02 0.517/0.332·0.528/0.330, 03 0.517/0.341·0.528/0.330mm)
+#   - 사양표 글씨 크기 통일(2026-12-25): 02·03의 .bk-v도 01과 같은 4.08pt/1.22, .bk-k 4.05pt — 행 간격만 --bk-gap 0.25mm(01 0.22mm), 02 '사용한 원료의 명칭'은 bk-v-tight(−0.056em)로 3줄 유지
+#   - 6행 아래 경계 = 용법 및 용량 박스(.bk-dose) 상단 테두리: 행 상단 여백 확보용 --r6-dy 0.22mm(아래 CSS) 적용 후 01 0.390/1.851, 02·03 0.316/1.776mm(02·03은 잉크 높이가 0.15mm 커서 같은 잉크 중심 01 −0.731 / 02·03 −0.730mm)
 V_TEXT_NUDGE_MM = {
     '01': [0.054, 0.008, 0.140, 0.144, 0.059, -0.120],
-    '02': [-0.018, -0.207, -0.150, -0.007, 0.112, -0.085],
-    '03': [-0.018, -0.207, -0.144, -0.007, 0.156, -0.085],
+    '02': [0.053, 0.011, 0.133, 0.149, 0.154, -0.202],
+    '03': [0.053, 0.011, 0.138, 0.149, 0.194, -0.202],
 }
 
 # 용법 및 용량 박스(.bk-dose) 내부 텍스트 블록 수직 보정 (2400dpi PDF 실측: 테두리 안쪽↔제목 윗선 0.59mm, ↔마지막 줄 아랫선 0.70mm → 하단으로 0.054mm 이동해 양쪽 균등)
@@ -381,9 +385,10 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
         for roman, txt in prod['legal_effs']
     )
     eff_html = f'<div class="bk-eff-list">{eff_items}</div>'
-    dense_cls = 'back-dense' if len(prod['feed_raw']) > 65 else ''
+    gap_style = f' style="--bk-gap:{prod["bk_gap"]}"' if prod.get('bk_gap') else ''
+    raw_cls = 'bk-v bk-v-tight' if prod.get('raw_tight') else 'bk-v'
 
-    return f"""<section class="back back-a {dense_cls}" contenteditable="true">
+    return f"""<section class="back back-a"{gap_style} contenteditable="true">
   <div class="bk-head">
     <div class="bk-reg">
       <span class="bk-reg-lbl">사료의 성분등록번호 :</span>
@@ -397,7 +402,7 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
   <div class="bk-rows">
     <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[0]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[0]}mm">종류·명칭<br/>형태·용도</span></span><span class="bk-v" style="--v-ty:{v_ty[0]}mm">{prod['feed_type']}</span></div>
     <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[1]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[1]}mm">등록성분량</span></span><span class="bk-v" style="--v-ty:{v_ty[1]}mm">{prod['feed_ing']}</span></div>
-    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[2]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[2]}mm">사용한<br/>원료의 명칭</span></span><span class="bk-v" style="--v-ty:{v_ty[2]}mm">{prod['feed_raw']}</span></div>
+    <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[2]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[2]}mm">사용한<br/>원료의 명칭</span></span><span class="{raw_cls}" style="--v-ty:{v_ty[2]}mm">{prod['feed_raw']}</span></div>
     <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[3]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[3]}mm">대상</span></span><span class="bk-v" style="--v-ty:{v_ty[3]}mm">반려견, 반려묘</span></div>
     <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[4]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[4]}mm">효과</span></span><span class="bk-v" style="--v-ty:{v_ty[4]}mm">{eff_html}</span></div>
     <div class="bk-r"><span class="bk-k" style="--k-dy:{k_dy[5]}mm"><span class="bk-k-t" style="--k-ty:{k_ty[5]}mm">핵심 성분</span></span><span class="bk-v" style="--v-ty:{v_ty[5]}mm">{prod['back_core']}</span></div>
@@ -1117,12 +1122,10 @@ body {
 .bk-rows {
   display: flex;
   flex-direction: column;
-  gap: 0.22mm;
+  /* 02·03은 01과 같은 글씨 크기(4.08pt/1.22)로 1~6행을 채우느라 행 간격만 0.25mm로 미세 확대 */
+  gap: var(--bk-gap, 0.22mm);
   /* 1행 짙은 박스 상단이 상단 회색선에 붙지 않도록 2·3·5행 박스↔구분선 간격(0.265mm, 1px)만큼 내림 */
   margin-top: 0.385mm;
-}
-.back-dense .bk-rows {
-  gap: 0.18mm;
 }
 .bk-r {
   display: grid;
@@ -1130,10 +1133,7 @@ body {
   gap: 0.55mm;
   align-items: stretch;
   border-bottom: 0.14mm solid #e2e8f0;
-  padding-bottom: 0.20mm;
-}
-.back-dense .bk-r {
-  padding-bottom: 0.16mm;
+  padding-bottom: var(--bk-pad, 0.20mm);
 }
 .bk-r:last-child {
   border-bottom: none;
@@ -1175,10 +1175,6 @@ body {
   word-break: keep-all;
   transform: translateY(calc(var(--v-ty, 0mm) + var(--r6-dy, 0mm)));
 }
-.back-dense .bk-v {
-  font-size: 3.85pt;
-  line-height: 1.16;
-}
 .bk-eff-list {
   display: flex;
   flex-direction: column;
@@ -1202,6 +1198,11 @@ body {
 .bk-nowrap-tight {
   white-space: nowrap;
   letter-spacing: -0.055em;
+}
+/* 02 사용한 원료의 명칭 3줄 유지: 01과 같은 4.08pt에서 4줄로 늘어나면 6행↔용법 박스가 붙어버려
+   글자 크기는 그대로 두고 자간만 -0.056em으로 좁혀 3줄로 맞춤 */
+.bk-v-tight {
+  letter-spacing: -0.056em;
 }
 
 .bk-dose {

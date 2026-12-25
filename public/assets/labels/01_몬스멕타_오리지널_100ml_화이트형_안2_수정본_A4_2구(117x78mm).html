@@ -624,12 +624,10 @@ body {
 .bk-rows {
   display: flex;
   flex-direction: column;
-  gap: 0.22mm;
+  /* 02·03은 01과 같은 글씨 크기(4.08pt/1.22)로 1~6행을 채우느라 행 간격만 0.25mm로 미세 확대 */
+  gap: var(--bk-gap, 0.22mm);
   /* 1행 짙은 박스 상단이 상단 회색선에 붙지 않도록 2·3·5행 박스↔구분선 간격(0.265mm, 1px)만큼 내림 */
   margin-top: 0.385mm;
-}
-.back-dense .bk-rows {
-  gap: 0.18mm;
 }
 .bk-r {
   display: grid;
@@ -637,10 +635,7 @@ body {
   gap: 0.55mm;
   align-items: stretch;
   border-bottom: 0.14mm solid #e2e8f0;
-  padding-bottom: 0.20mm;
-}
-.back-dense .bk-r {
-  padding-bottom: 0.16mm;
+  padding-bottom: var(--bk-pad, 0.20mm);
 }
 .bk-r:last-child {
   border-bottom: none;
@@ -682,10 +677,6 @@ body {
   word-break: keep-all;
   transform: translateY(calc(var(--v-ty, 0mm) + var(--r6-dy, 0mm)));
 }
-.back-dense .bk-v {
-  font-size: 3.85pt;
-  line-height: 1.16;
-}
 .bk-eff-list {
   display: flex;
   flex-direction: column;
@@ -709,6 +700,11 @@ body {
 .bk-nowrap-tight {
   white-space: nowrap;
   letter-spacing: -0.055em;
+}
+/* 02 사용한 원료의 명칭 3줄 유지: 01과 같은 4.08pt에서 4줄로 늘어나면 6행↔용법 박스가 붙어버려
+   글자 크기는 그대로 두고 자간만 -0.056em으로 좁혀 3줄로 맞춤 */
+.bk-v-tight {
+  letter-spacing: -0.056em;
 }
 
 .bk-dose {
@@ -1045,7 +1041,7 @@ body {
   </div>
 </section>
     <div class="glue glue-m"></div>
-    <section class="back back-a " contenteditable="true">
+    <section class="back back-a" contenteditable="true">
   <div class="bk-head">
     <div class="bk-reg">
       <span class="bk-reg-lbl">사료의 성분등록번호 :</span>
@@ -1167,7 +1163,7 @@ body {
   </div>
 </section>
     <div class="glue glue-m"></div>
-    <section class="back back-a " contenteditable="true">
+    <section class="back back-a" contenteditable="true">
   <div class="bk-head">
     <div class="bk-reg">
       <span class="bk-reg-lbl">사료의 성분등록번호 :</span>
