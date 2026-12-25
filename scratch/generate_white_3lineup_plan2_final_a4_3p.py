@@ -133,6 +133,139 @@ PRODUCTS = [
 ]
 
 
+# ============================================================
+# 장기 심볼 (A안: 전면 반려동물 영역 우측 상단 코너 배지)
+#   - 01 오리지널: 장(intestine) · 02 헤파맥스: 간(liver) · 03 레날 디톡스: 신장(kidney)
+#   - 인라인 SVG 그라데이션 id는 제품·슬롯별로 고유하게 재작성한다 (grad-organ-{num}-{a|b}-fill/stroke)
+# ============================================================
+ORGAN_SYMBOLS = {
+    '01': {
+        'label': '장 심볼',
+        'ids': (('intestineFill', 'fill'), ('intestineStroke', 'stroke')),
+        'svg': """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="장 심볼">
+  <defs>
+    <linearGradient id="intestineFill" x1="10" y1="10" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E6F8EF"/>
+      <stop offset="0.55" stop-color="#B4E8CF"/>
+      <stop offset="1" stop-color="#7FD3AE"/>
+    </linearGradient>
+    <linearGradient id="intestineStroke" x1="8" y1="10" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16A36A"/>
+      <stop offset="1" stop-color="#046C4E"/>
+    </linearGradient>
+  </defs>
+  <path d="M16.5 55.5 L16.5 24.5 C16.5 17.5, 22 13, 29 13 L35.5 13 C42.5 13, 48 17.5, 48 24.5 L48 55.5 L39 55.5 L39 26 C39 22.5, 37 20.5, 34 20.5 L30.5 20.5 C27.5 20.5, 25.5 22.5, 25.5 26 L25.5 55.5 Z"
+        fill="url(#intestineFill)" stroke="url(#intestineStroke)" stroke-width="2.6"
+        stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="none" stroke="#0E8C5B" stroke-width="1.3" stroke-linecap="round" opacity="0.55">
+    <path d="M17 31.8 L25 31.8"/>
+    <path d="M17 40.0 L25 40.0"/>
+    <path d="M17 48.2 L25 48.2"/>
+    <path d="M39.5 31.8 L47.5 31.8"/>
+    <path d="M39.5 40.0 L47.5 40.0"/>
+    <path d="M39.5 48.2 L47.5 48.2"/>
+    <path d="M29.2 13.2 L29.2 20.2"/>
+    <path d="M35.2 13.2 L35.2 20.2"/>
+  </g>
+</svg>""",
+    },
+    '02': {
+        'label': '간 심볼',
+        'ids': (('liverFill', 'fill'), ('liverStroke', 'stroke')),
+        'svg': """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="간 심볼">
+  <defs>
+    <linearGradient id="liverFill" x1="8" y1="10" x2="56" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDEBDD"/>
+      <stop offset="0.55" stop-color="#F8C9A4"/>
+      <stop offset="1" stop-color="#F0A369"/>
+    </linearGradient>
+    <linearGradient id="liverStroke" x1="6" y1="12" x2="58" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EA6B16"/>
+      <stop offset="1" stop-color="#C24E08"/>
+    </linearGradient>
+  </defs>
+  <path d="M33.2 16.4
+           C 29.0 11.0, 18.4 9.8, 12.4 14.2
+           C 6.8 18.4, 5.4 27.2, 7.2 35.8
+           C 8.8 43.8, 13.2 50.6, 19.8 52.4
+           C 24.0 53.6, 27.6 51.8, 30.8 51.6
+           C 33.4 51.4, 34.7 48.8, 35.0 45.6
+           C 38.8 44.4, 43.4 43.2, 48.6 41.6
+           C 54.8 39.6, 59.2 34.8, 60.0 28.9
+           C 60.6 24.3, 57.8 20.5, 53.2 20.8
+           C 48.6 21.1, 45.2 24.7, 41.6 25.8
+           C 38.6 26.7, 37.0 23.9, 36.0 20.9
+           C 35.4 19.1, 34.2 17.5, 33.2 16.4 Z"
+        fill="url(#liverFill)" stroke="url(#liverStroke)" stroke-width="2.6"
+        stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34.0 18.4
+           C 35.6 22.6, 34.4 27.6, 33.4 32.0
+           C 32.6 36.0, 32.8 40.4, 34.3 44.4"
+        fill="none" stroke="#EA6B16" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M31.0 44.2
+           C 28.8 44.2, 27.4 46.2, 27.7 48.4
+           C 28.0 50.1, 29.8 50.9, 31.2 49.9
+           C 32.7 48.8, 32.8 45.9, 31.0 44.2 Z"
+        fill="#EA6B16" fill-opacity="0.22" stroke="#D85A0A" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>""",
+    },
+    '03': {
+        'label': '신장 심볼',
+        'ids': (('kidneyFill', 'fill'), ('kidneyStroke', 'stroke')),
+        'svg': """<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 6 54 52" role="img" aria-label="신장 심볼">
+  <defs>
+    <linearGradient id="kidneyFill" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAF1FD"/>
+      <stop offset="0.55" stop-color="#BDD4FA"/>
+      <stop offset="1" stop-color="#8EB4F4"/>
+    </linearGradient>
+    <linearGradient id="kidneyStroke" x1="10" y1="12" x2="54" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2B6BE6"/>
+      <stop offset="1" stop-color="#1745A8"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#kidneyFill)" stroke="url(#kidneyStroke)" stroke-width="2.6"
+     stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24.2 11.2
+             C 16.8 11.2, 11.4 17.4, 11.4 25.4
+             C 11.4 32.8, 15.2 39.4, 20.0 43.0
+             C 22.6 44.9, 25.6 44.2, 27.4 41.6
+             C 28.9 39.4, 28.5 36.6, 27.0 34.2
+             C 25.1 31.2, 25.1 27.6, 27.0 24.6
+             C 28.6 22.0, 29.4 18.8, 27.8 15.7
+             C 27.1 14.2, 25.8 11.2, 24.2 11.2 Z"/>
+    <path d="M39.8 11.2
+             C 47.2 11.2, 52.6 17.4, 52.6 25.4
+             C 52.6 32.8, 48.8 39.4, 44.0 43.0
+             C 41.4 44.9, 38.4 44.2, 36.6 41.6
+             C 35.1 39.4, 35.5 36.6, 37.0 34.2
+             C 38.9 31.2, 38.9 27.6, 37.0 24.6
+             C 35.4 22.0, 34.6 18.8, 36.2 15.7
+             C 36.9 14.2, 38.2 11.2, 39.8 11.2 Z"/>
+  </g>
+  <path d="M28.2 37.8 C 29.1 40.6, 28.8 43.4, 28.8 45.8 L 28.8 55.2"
+        fill="none" stroke="#2B6BE6" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M35.8 37.8 C 34.9 40.6, 35.2 43.4, 35.2 45.8 L 35.2 55.2"
+        fill="none" stroke="#2B6BE6" stroke-width="2.3" stroke-linecap="round"/>
+</svg>""",
+    },
+}
+
+
+def build_symbol_badge(num: str, slot_key: str) -> str:
+    """A안 코너 배지: 반려동물 영역 우측 상단 (Ø7.8mm, right 1.55mm, top 23.7mm)."""
+    spec = ORGAN_SYMBOLS[num]
+    svg = spec['svg']
+    for old_id, kind in spec['ids']:
+        new_id = f'grad-organ-{num}-{slot_key}-{kind}'
+        assert f'id="{old_id}"' in svg and f'url(#{old_id})' in svg
+        svg = svg.replace(f'id="{old_id}"', f'id="{new_id}"')
+        svg = svg.replace(f'url(#{old_id})', f'url(#{new_id})')
+    assert 'id="' in svg
+    return f'<div class="sym-badge sym-pos-a" aria-hidden="true">{svg}</div>'
+
+
+
 def load_logo_b64() -> str:
     with open(LOGO_PATH, 'rb') as f:
         return 'data:image/png;base64,' + base64.b64encode(f.read()).decode('ascii')
@@ -154,7 +287,7 @@ def style_vars(tokens: dict) -> str:
     )
 
 
-def build_front_html(prod: dict, pets_uri: str) -> str:
+def build_front_html(prod: dict, pets_uri: str, badge_html: str = '') -> str:
     has_sub = bool(prod['ko_sub'])
     sub_cls = 'is-two-tier' if has_sub else 'is-single-tier'
     if has_sub:
@@ -177,7 +310,8 @@ def build_front_html(prod: dict, pets_uri: str) -> str:
         for eff in prod['front_effects']
     )
 
-    return f"""<section class="front front-a {sub_cls}" contenteditable="true">
+    badge_line = f'\n  {badge_html}' if badge_html else ''
+    return f"""<section class="front front-a {sub_cls}" contenteditable="true">{badge_line}
   <div class="a-top-row">
     <span class="a-tag">S&amp;J ADVANCED VET FORMULA</span>
   </div>
@@ -264,9 +398,10 @@ def build_back_html(prod: dict, logo_uri: str) -> str:
 </section>"""
 
 
-def build_sheet_slot(prod: dict, logo_uri: str, pets_uri: str) -> str:
+def build_sheet_slot(prod: dict, logo_uri: str, pets_uri: str, slot_key: str = 'a') -> str:
     css_vars = style_vars(prod['tokens'])
-    front_html = build_front_html(prod, pets_uri)
+    badge_html = build_symbol_badge(prod['num'], slot_key)
+    front_html = build_front_html(prod, pets_uri, badge_html)
     back_html = build_back_html(prod, logo_uri)
     return f"""<div class="sheet-wrap" style="{css_vars}">
   <div class="sheet-bleed"></div>
@@ -288,8 +423,8 @@ def build_sheet_slot(prod: dict, logo_uri: str, pets_uri: str) -> str:
 def build_a4_page_html(prod: dict, logo_uri: str, pets_uri: str, page_idx: int, total_pages: int) -> str:
     prod_label = f"{prod['num']} {prod['ko_brand']} {prod['ko_sub'] or '오리지널'} 100mL"
     page_tag = f" ({page_idx}/{total_pages}p)" if total_pages > 1 else ""
-    slot_a = build_sheet_slot(prod, logo_uri, pets_uri)
-    slot_b = build_sheet_slot(prod, logo_uri, pets_uri)
+    slot_a = build_sheet_slot(prod, logo_uri, pets_uri, 'a')
+    slot_b = build_sheet_slot(prod, logo_uri, pets_uri, 'b')
 
     return f"""<div class="a4-page zoom-lg" id="a4Page{page_idx}">
   <div class="a4-top-guide">
@@ -630,6 +765,7 @@ body {
 /* === 전면 디자인 (.front-a): 로고 균형 축소 + 하단 여백 확보 === */
 /* ========================================================= */
 .front-a {
+  position: relative;
   border: 0.28mm solid var(--c-deep);
   border-radius: 1.6mm;
   background: transparent;
@@ -866,8 +1002,27 @@ body {
   font-size: 4.9pt;
   font-weight: 800;
   color: var(--c-primary);
-  transform: translateY(-0.293mm);
+  transform: translateY(-0.15mm);
 }
+
+/* ========================================================= */
+/* === 장기 심볼 코너 배지 (A안: 반려동물 영역 우측 상단) === */
+/* ========================================================= */
+.sym-badge {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #ffffff 58%, var(--c-pale) 100%);
+  border: 0.36mm solid var(--c-primary);
+  box-shadow: 0 0.28mm 0.85mm rgba(15, 23, 42, 0.16);
+  pointer-events: none;
+  z-index: 6;
+}
+.sym-badge > svg { display: block; width: 100%; height: 100%; }
+.sym-pos-a { width: 7.8mm; height: 7.8mm; right: 1.55mm; top: 23.7mm; padding: 1.05mm; }
 
 /* ========================================================= */
 /* === 후면 법정표시부 (.back-a: 48.7 × 73.0 mm · 상단 띠 하단 밀착) === */
@@ -1434,6 +1589,67 @@ def main():
                     };
                 });
 
+                const symBadges = Array.from(document.querySelectorAll('.front-a > .sym-badge'));
+                const frontCount = document.querySelectorAll('.front-a').length;
+                const symBadgeOk = symBadges.length === frontCount && frontCount > 0 && symBadges.every(b => {
+                    const s = b.querySelector('svg');
+                    if (!s) return false;
+                    const r = b.getBoundingClientRect();
+                    const fr = b.closest('.front-a').getBoundingClientRect();
+                    const mm = fr.width / 50.5;
+                    const size = r.width / mm;
+                    const rightGap = (fr.right - r.right) / mm;
+                    const topGap = (r.top - fr.top) / mm;
+                    return Math.abs(size - 7.8) < 0.15 && Math.abs(rightGap - 1.83) < 0.25 && Math.abs(topGap - 23.98) < 0.3 && !!s.querySelector('linearGradient');
+                });
+                const frontPosRel = frontCount > 0 && Array.from(document.querySelectorAll('.front-a')).every(el => getComputedStyle(el).position === 'relative');
+                const allDomIds = Array.from(document.querySelectorAll('[id]')).map(el => el.id);
+                const dupIds = Array.from(new Set(allDomIds.filter((id, i) => allDomIds.indexOf(id) !== i)));
+
+                const symClear = [];
+                document.querySelectorAll('.front-a').forEach((fa, idx) => {
+                    const badge = fa.querySelector('.sym-badge');
+                    if (!badge) { symClear.push({idx, ok:false, reason:'no-badge'}); return; }
+                    const fr = fa.getBoundingClientRect();
+                    const mmx = v => +(v / fr.width * 50.5).toFixed(2);
+                    const mmy = v => +(v / fr.height * 73.0).toFixed(2);
+                    const bR = badge.getBoundingClientRect();
+                    const bb = {l: mmx(bR.left-fr.left), t: mmy(bR.top-fr.top), r: mmx(bR.right-fr.left), b: mmy(bR.bottom-fr.top)};
+                    const inter = (a,b) => !(a.r <= b.l || b.r <= a.l || a.b <= b.t || b.b <= a.t);
+                    const img = fa.querySelector('.a-pets');
+                    const ir = img.getBoundingClientRect();
+                    const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+                    const ctx = cv.getContext('2d'); ctx.drawImage(img, 0, 0);
+                    const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+                    let x0=cv.width, y0=cv.height, x1=-1, y1=-1;
+                    for (let y=0;y<cv.height;y+=2) for (let x=0;x<cv.width;x+=2) {
+                        const o=(y*cv.width+x)*4; if (Math.min(d[o],d[o+1],d[o+2]) < 190) { if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+                    }
+                    const sc = Math.min(ir.width / cv.width, ir.height / cv.height);
+                    const dw = cv.width * sc, dh = cv.height * sc;
+                    const ox = ir.left + (ir.width - dw) / 2, oy = ir.top + (ir.height - dh) / 2;
+                    const ink = {l: mmx(ox + x0*sc - fr.left), t: mmy(oy + y0*sc - fr.top), r: mmx(ox + x1*sc - fr.left), b: mmy(oy + y1*sc - fr.top)};
+                    const inkOverlap = inter(bb, ink);
+                    const textOverlaps = [];
+                    for (const sel of ['.a-top-row','.a-tag','.a-sub-desc','.a-main-title','.a-sub-title','.a-en-wrap','.a-formula-pill','.a-benefits','.a-foot']) {
+                        const el = fa.querySelector(sel); if (!el) continue;
+                        const r = el.getBoundingClientRect();
+                        const t = {l:mmx(r.left-fr.left), t:mmy(r.top-fr.top), r:mmx(r.right-fr.left), b:mmy(r.bottom-fr.top)};
+                        if (inter(bb, t)) textOverlaps.push(sel);
+                    }
+                    symClear.push({idx, ok: !inkOverlap && textOverlaps.length === 0, inkOverlap, textOverlaps, ink, badge: bb});
+                });
+                const symAllClear = symClear.length > 0 && symClear.every(x => x.ok);
+
+                const organByPage = Array.from(document.querySelectorAll('.a4-page')).map(pg => {
+                    const nums = new Set();
+                    pg.querySelectorAll('.front-a > .sym-badge svg [id]').forEach(el => {
+                        const m = /^grad-organ-(\\d\\d)-[ab]-/.exec(el.id);
+                        if (m) nums.add(m[1]);
+                    });
+                    return Array.from(nums).sort();
+                });
+
                 return {
                     overflowData,
                     foundForbidden,
@@ -1449,6 +1665,12 @@ def main():
                     sellerOrderFirst: sellerOrder[0],
                     geomFirst: geom[0],
                     pageChecks,
+                    symBadgeOk,
+                    frontPosRel,
+                    dupIds,
+                    symAllClear,
+                    symClear,
+                    organByPage,
                 };
             }""")
 
@@ -1494,6 +1716,11 @@ def main():
             assert all(pc['strideFracErr'] < 0.05 for pc in checks['pageChecks']), f'Non-integer top/bottom pill stride in {stem}: {checks["pageChecks"]}'
             assert checks['geomFirst']['bleedTopMm'] >= 1.9, f'Top bleed too small: {checks["geomFirst"]}'
             assert checks['geomFirst']['backRightInsetFromSheetMm'] >= 3.6, f'Back inset < 3.6mm: {checks["geomFirst"]}'
+            assert checks['frontPosRel'], f'.front-a is not position:relative in {stem}'
+            assert checks['symBadgeOk'], f'Organ symbol badge missing/off-spec in {stem}'
+            assert not checks['dupIds'], f'Duplicate DOM ids in {stem}: {checks["dupIds"]}'
+            assert checks['symAllClear'], f'Organ symbol badge overlaps pets ink/title in {stem}: {checks["symClear"]}'
+            assert checks['organByPage'] == [[p['num']] for p in prods], f'Organ symbol mismatch in {stem}: {checks["organByPage"]} vs {[[p['num']] for p in prods]}'
             assert pdf_meta['pages'] == expected_pages, f'Expected {expected_pages} pages, got {pdf_meta["pages"]}'
 
             if expected_pages == 3:
