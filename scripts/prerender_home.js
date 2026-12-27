@@ -114,13 +114,13 @@ function buildBenefitsHtml() {
     },
     {
       title: '병원 전용 OEM / PB 제조',
-      desc: 'MOQ 500병 단위 주문자 상표 부착 생산(OEM)·병원 전용 브랜드(PB)로 병원 로고·병원명·주소·연락처를 맞춤 인쇄합니다. 유통기한 18개월로 월 42병 수준 소진 시 1년 내 여유 있게 판매할 수 있으며, 원내 단독 유통으로 타 병원·온라인 가격 비교를 차단합니다.',
+      desc: 'MOQ 500병 단위 주문자 상표 부착 생산(OEM)·병원 전용 브랜드(PB)로 병원 로고·병원명·주소·연락처를 맞춤 인쇄합니다. 디자인·동판·제조비·물류비 등 별도 추가 비용 없이 현행 공급가 그대로 공급하며, MOQ 500병이 유일한 조건입니다. 유통기한 18개월로 월 42병 수준 소진 시 1년 내 여유 있게 판매할 수 있으며, 원내 단독 유통으로 타 병원·온라인 가격 비교를 차단합니다.',
     },
   ];
   const list = items
     .map((item) => `<li style="margin-bottom:0.6rem;"><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.desc)}</li>`)
     .join('');
-  return `<h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">동물병원 입점 지원 혜택 3종</h2>\n          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">${list}</ul>\n          <p style="color:#475569; font-size:0.95rem;">알림판·우드륨보드·병원 전용 OEM/PB와 공급 단가는 병원별 1:1 상담으로 안내합니다.</p>`;
+  return `<h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">동물병원 입점 지원 혜택 3종</h2>\n          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">${list}</ul>\n          <p style="color:#475569; font-size:0.95rem;">OEM/PB는 디자인·동판·제조비·물류비 등 별도 추가 비용 없이 현행 공급가 그대로, MOQ 500병만으로 진행합니다. 알림판·우드륨보드·OEM/PB의 세부 일정과 공급 단가는 병원별 1:1 상담으로 안내합니다.</p>`;
 }
 
 function buildIngredientsHtml() {
