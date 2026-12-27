@@ -20,6 +20,7 @@ import MonsmectaMoaSection from './components/MonsmectaMoaSection';
 import MonsmectaClinicalCase from './components/MonsmectaClinicalCase';
 import CommunitySection from './components/CommunitySection';
 import FAQSection from './components/FAQSection';
+import ClinicPartnerBenefits from './components/ClinicPartnerBenefits';
 
 // 상호작용 이후에만 필요한 컴포넌트는 지연 로딩하여 초기 번들을 줄인다.
 const Chatbot = lazy(() => import('./components/Chatbot'));
@@ -62,6 +63,7 @@ const MonsmectaSNJLanding = () => {
   const [isSampleModalOpen, setIsSampleModalOpen] = useState(false);
   const [isNoticeModalOpen, setIsNoticeModalOpen] = useState(false);
   const [isVetInquiryModalOpen, setIsVetInquiryModalOpen] = useState(false);
+  const [vetInquiryMemo, setVetInquiryMemo] = useState('');
   const [legalType, setLegalType] = useState(null);
   const [activeProduct, setActiveProduct] = useState('monsmecta');
   const [quantities, setQuantities] = useState(
@@ -92,6 +94,11 @@ const MonsmectaSNJLanding = () => {
   const lastSubmitRef = useRef(0);
   const submittingRef = useRef(false);
   const orderRequestIdRef = useRef(null);
+
+  const openVetInquiry = (memo = '') => {
+    setVetInquiryMemo(memo);
+    setIsVetInquiryModalOpen(true);
+  };
 
   const handleHospitalNameChange = (name) => {
     setHospitalName(name);
@@ -280,7 +287,7 @@ const MonsmectaSNJLanding = () => {
         {t('nav.skipToContent')}
       </a>
 
-      <Navbar isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} onOpenNoticeModal={() => setIsNoticeModalOpen(true)} onOpenVetInquiryModal={() => setIsVetInquiryModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
+      <Navbar isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen} onOpenNoticeModal={() => setIsNoticeModalOpen(true)} onOpenVetInquiryModal={() => openVetInquiry()} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
       <main id="main-content">
         <Hero setIsLabelModalOpen={setIsLabelModalOpen} onOpenSampleModal={() => setIsSampleModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
         <Lineup setIsLabelModalOpen={setIsLabelModalOpen} onOpenSampleModal={() => setIsSampleModalOpen(true)} activeProduct={activeProduct} setActiveProduct={setActiveProduct} />
@@ -292,6 +299,10 @@ const MonsmectaSNJLanding = () => {
         <MonsmectaClinicalCase />
         <Infographics iframeHeights={iframeHeights} />
         <Letter />
+        <ClinicPartnerBenefits
+          onOpenNoticeModal={() => setIsNoticeModalOpen(true)}
+          onOpenVetInquiryModal={openVetInquiry}
+        />
         <OrderForm
           isOrderComplete={isOrderComplete}
           setIsOrderComplete={setIsOrderComplete}
@@ -353,7 +364,7 @@ const MonsmectaSNJLanding = () => {
           <NoticeGeneratorModal isOpen={isNoticeModalOpen} onClose={() => setIsNoticeModalOpen(false)} activeProduct={activeProduct} />
         )}
         {isVetInquiryModalOpen && (
-          <VetInquiryModal isOpen={isVetInquiryModalOpen} onClose={() => setIsVetInquiryModalOpen(false)} />
+          <VetInquiryModal isOpen={isVetInquiryModalOpen} onClose={() => setIsVetInquiryModalOpen(false)} initialMemo={vetInquiryMemo} />
         )}
       </Suspense>
       <StickyBottomCTA onOpenModal={() => setIsSampleModalOpen(true)} onOpenNoticeModal={() => setIsNoticeModalOpen(true)} />

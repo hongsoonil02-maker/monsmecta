@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useModalBehavior, handleBackdropClick } from '../hooks/useModalBehavior';
 
-const VetInquiryModal = ({ isOpen, onClose }) => {
+const VetInquiryModal = ({ isOpen, onClose, initialMemo = '' }) => {
   const { t } = useTranslation();
   const [hospitalName, setHospitalName] = useState('');
   const [vetName, setVetName] = useState('');
   const [phone, setPhone] = useState('');
-  const [memo, setMemo] = useState('');
+  const [memo, setMemo] = useState(initialMemo);
   const [formError, setFormError] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);
 
