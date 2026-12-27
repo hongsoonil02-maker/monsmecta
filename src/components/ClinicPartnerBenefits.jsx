@@ -73,31 +73,28 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
       points: [
         t('benefits.wood.point1', '우드륨보드 규격 420×600×5 (mm)'),
         t('benefits.wood.point2', '병원명·주소·연락처 맞춤 제작'),
-        t('benefits.wood.point3', "'가정 상비겔 · 활기명수' 처방 안내 노출"),
+        t('benefits.wood.point3', "'가정 상비겔 · 활기명수' 처방 안내 문구"),
       ],
-      actionLabel: t('benefits.wood.action', '우드륨보드 신청 문의'),
-      onAction: () => openInquiry(t('benefits.wood.memo', '우드륨보드(420×600×5) 제공 신청 문의드립니다.')),
-      note: t('benefits.wood.note', '제공 방식·수령 일정은 1:1 상담으로 안내합니다.'),
+      actionLabel: t('benefits.wood.action', '우드륨보드 1:1 상담 문의'),
+      onAction: () => openInquiry(t('benefits.wood.memo', '우드륨보드(420×600×5) 제공 관련 1:1 상담 문의드립니다.')),
+      note: t('benefits.wood.note', '제공 방식·수령 일정은 홍순일 원장 1:1 상담으로 안내합니다.'),
     },
     {
       id: 'oem',
       step: 'BENEFIT 03',
-      badge: t('benefits.oem.badge', 'MOQ 500병'),
+      badge: t('benefits.oem.badge', '1:1 상담'),
       badgeClass: 'bg-[#00513b] text-white border-[#00513b]',
       iconClass: 'bg-[#00513b] text-white',
-      title: t('benefits.oem.title', '병원 전용 OEM / PB 제조'),
-      desc: t('benefits.oem.desc', '병원 로고·병원명·주소·연락처를 라벨에 담아 MOQ 500병 단위로 주문자 상표 부착 생산(OEM)·병원 전용 브랜드(PB) 제품을 만들어 드립니다. 디자인·동판·제조비·물류비 등 별도 추가 비용 없이, 현행 공급가 그대로 MOQ 500병만으로 맞춤 제작합니다.'),
-      highlight: t('benefits.oem.highlight', '디자인·동판·제조비·물류비 0원 — 현행 공급가 그대로'),
+      title: t('benefits.oem.title', '병원 전용 맞춤 제작 · 1:1 상담'),
+      desc: t('benefits.oem.desc', '병원 로고·병원명을 담은 전용 맞춤 라벨(OEM/PB) 제작 및 입점 지원 조건은 홍순일 원장과 1:1 비공개 상담을 통해 안내해 드립니다.'),
       points: [
-        t('benefits.oem.point1', '디자인·동판·제조비·물류비 등 별도 추가 비용 없이 현행 공급가 그대로 공급'),
-        t('benefits.oem.point2', 'MOQ 500병이 유일한 조건 — 주문자 상표 부착 생산(OEM) / 병원 전용 브랜드(PB)'),
-        t('benefits.oem.point3', '병원 로고·병원명·주소·연락처 맞춤 인쇄'),
-        t('benefits.oem.point4', '유통기한 18개월 — 월 42병 수준 소진 시 1년 내 여유 있게 판매'),
-        t('benefits.oem.point5', '원내 단독 유통으로 타 병원·온라인 가격 비교 차단'),
+        t('benefits.oem.point1', '병원 로고·병원명·주소·연락처를 담은 전용 맞춤 라벨'),
+        t('benefits.oem.point2', '주문자 상표 부착 생산(OEM) · 병원 전용 브랜드(PB)'),
+        t('benefits.oem.point3', '라벨 시안·제작 일정 등 세부 사항은 1:1 비공개 상담으로 안내'),
       ],
-      actionLabel: t('benefits.oem.action', 'OEM·PB 1:1 문의'),
-      onAction: () => openInquiry(t('benefits.oem.memo', '병원 전용 OEM/PB 제조 상담 문의드립니다. (MOQ 500병 · 디자인·동판·제조비·물류비 등 추가 비용 없이 현행 공급가 그대로)')),
-      note: t('benefits.oem.note', '라벨 시안·제작 일정·납품 절차는 1:1 상담으로 안내합니다.'),
+      actionLabel: t('benefits.oem.action', '홍순일 원장 1:1 상담 문의'),
+      onAction: () => openInquiry(t('benefits.oem.memo', '병원 전용 맞춤 라벨(OEM/PB) 제작 관련 홍순일 원장 1:1 상담 문의드립니다.')),
+      note: t('benefits.oem.note', '라벨 시안·제작 일정 등 세부 사항은 1:1 상담으로 안내합니다.'),
       preview: {
         logo: t('benefits.oem.previewLogo', 'LOGO'),
         title: t('benefits.oem.previewTitle', '○○동물병원 전용 라벨'),
@@ -123,7 +120,7 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
             </h2>
             <div className="w-20 h-1.5 bg-yellow-400 mx-auto mt-4 rounded-full" aria-hidden="true"></div>
             <p className="mt-4 text-slate-600 text-sm sm:text-base font-medium max-w-3xl mx-auto leading-relaxed break-keep">
-              {t('benefits.subtitle', '알림판·우드륨보드로 원내 처방 환경을 돕고, 원하시는 병원은 병원 전용 OEM/PB로 원내 독점 브랜드를 만들 수 있습니다. OEM/PB는 디자인·동판·제조비·물류비 등 별도 추가 비용 없이 현행 공급가 그대로, MOQ 500병만으로 진행합니다. 라벨 시안·제작 일정은 1:1 상담으로 안내합니다.')}
+              {t('benefits.subtitle', '원내 알림판과 우드륨보드로 원내 처방 환경을 돕고, 병원 전용 맞춤 라벨(OEM/PB) 등 세부 입점 및 맞춤 제작 안내는 홍순일 원장 1:1 상담으로 진행합니다.')}
             </p>
           </div>
 
@@ -150,12 +147,6 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed break-keep">
                   {item.desc}
                 </p>
-
-                {item.highlight && (
-                  <p className="mt-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-3 py-2 text-center text-xs sm:text-[13px] font-black text-white leading-snug break-keep shadow-sm">
-                    {item.highlight}
-                  </p>
-                )}
 
                 {item.image && (
                   <figure className="mt-4">
@@ -214,19 +205,19 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
           <div className="relative mt-6 sm:mt-8 rounded-2xl bg-gradient-to-r from-[#004432] via-[#00513b] to-[#006247] text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-lg">
             <div className="min-w-0">
               <p className="text-base sm:text-xl font-black break-keep">
-                {t('benefits.cta.title', '알림판·우드륨보드·OEM/PB 모두 1:1 상담으로 안내드립니다')}
+                {t('benefits.cta.title', '원내 알림판·우드륨보드·맞춤 제작, 홍순일 원장 1:1 상담으로 안내드립니다')}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm text-emerald-100/90 leading-relaxed break-keep">
-                {t('benefits.cta.desc', 'OEM/PB는 디자인·동판·제조비·물류비 등 별도 추가 비용 없이 현행 공급가 그대로, MOQ 500병만으로 진행합니다. 입점·공급 단가는 1:1 상담(031-321-6562)으로 안내합니다.')}
+                {t('benefits.cta.desc', '세부 입점 및 맞춤 제작 안내는 홍순일 원장 1:1 상담으로 진행합니다. 대표전화 031-321-6562로 연락 주시거나 아래 1:1 상담 문의를 남겨 주세요.')}
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2.5 shrink-0">
               <button
                 type="button"
-                onClick={() => openInquiry(t('benefits.cta.memo', '입점 및 공급가 1:1 상담 문의드립니다.'))}
+                onClick={() => openInquiry(t('benefits.cta.memo', '입점 및 병원 전용 맞춤 제작 1:1 상담 문의드립니다.'))}
                 className="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-300 hover:to-yellow-400 text-[#00513b] text-sm font-black shadow-md transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-200"
               >
-                {t('benefits.cta.inquiryBtn', '입점·공급가 1:1 문의')}
+                {t('benefits.cta.inquiryBtn', '홍순일 원장 1:1 상담 문의')}
               </button>
               <a
                 href="#order"
