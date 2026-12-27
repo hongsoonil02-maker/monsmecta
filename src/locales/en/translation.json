@@ -1051,5 +1051,60 @@
     "memoLabel": "Inquiry / Desired Lineup",
     "memoPlaceholder": "Starter samples, MOQ, payment terms, etc.",
     "submitBtn": "Request Partnership & Supply Pricing 🚀"
+  },
+  "benefits": {
+    "eyebrow": "CLINIC PARTNER BENEFITS",
+    "eyebrowSub": "3 Partner Benefits for Animal Hospitals",
+    "title": "3 Benefits for Our Partner Animal Hospitals",
+    "subtitle": "Notice boards and wood boards help you present Monsmecta in your clinic, and qualifying hospitals can create an exclusive in-clinic brand through OEM/PB manufacturing. All terms are provided in a 1:1 consultation.",
+    "board": {
+      "badge": "Free of charge",
+      "title": "In-Clinic Notice Board",
+      "desc": "We provide a set of 3 poster/notice boards free of charge for your waiting room and consultation room, customized with your clinic name, address, and phone number so you can display them right away.",
+      "point1": "Set of 3 notice boards (A4) for waiting and consultation rooms",
+      "point2": "Customized with clinic name, address, and contact number",
+      "point3": "'Home Staple Gel · Hwalgimyeongsu' prescribing and guidance copy",
+      "action": "Preview & Print Notice Board",
+      "note": "Enter your clinic details now to preview and print.",
+      "previewLogo": "A4",
+      "previewTitle": "Sample Clinic 3-Type Notice Board",
+      "previewSub": "Custom clinic name · address · contact"
+    },
+    "wood": {
+      "badge": "Counter & Shelf",
+      "title": "Solid Wood Display Board",
+      "desc": "We provide a solid wood display board for your counter or display shelf, improving in-clinic display and visibility so pet owners notice Monsmecta while waiting or checking out.",
+      "point1": "Solid wood board for counter or display shelf",
+      "point2": "Better in-clinic display and owner visibility",
+      "point3": "'Home Staple Gel · Hwalgimyeongsu' prescribing guidance display",
+      "action": "Inquire About Wood Board",
+      "memo": "I would like to inquire about receiving the solid wood display board (for counter/display shelf).",
+      "note": "Delivery details and schedule are provided in a 1:1 consultation.",
+      "previewLogo": "WOOD",
+      "previewTitle": "Sample Clinic Counter Wood Board",
+      "previewSub": "Counter · display shelf placement"
+    },
+    "oem": {
+      "badge": "MOQ 500 bottles",
+      "title": "Clinic-Exclusive OEM / PB Manufacturing",
+      "desc": "We manufacture Monsmecta as your clinic’s own brand in MOQ 500-bottle units, with your clinic logo, name, address, and contact number printed on the label (OEM/PB).",
+      "point1": "MOQ 500-bottle units · OEM (Original Equipment Manufacturer) / PB (Private Brand)",
+      "point2": "Custom printing: clinic logo, name, address, and contact number",
+      "point3": "18-month shelf life — sold comfortably within 1 year at about 42 bottles/month",
+      "point4": "Single-clinic distribution blocks cross-clinic and online price comparison",
+      "action": "OEM/PB 1:1 Inquiry",
+      "memo": "I would like to inquire about clinic-exclusive OEM/PB manufacturing (MOQ 500 bottles, custom clinic logo/name/address/contact printing).",
+      "note": "Supply pricing, label design, and production schedule are provided in a 1:1 consultation.",
+      "previewLogo": "LOGO",
+      "previewTitle": "Sample Clinic Exclusive Label",
+      "previewSub": "Clinic logo · name · address · contact number"
+    },
+    "cta": {
+      "title": "Notice boards, wood boards, and OEM/PB — all arranged through 1:1 consultation",
+      "desc": "Supply pricing is agreed 1:1 per hospital. You can also call our direct line at 031-321-6562.",
+      "memo": "I would like to inquire about clinic partnership and 1:1 supply pricing.",
+      "inquiryBtn": "1:1 Partnership & Pricing Inquiry",
+      "orderBtn": "Fill Out Order Form"
+    }
   }
 }
