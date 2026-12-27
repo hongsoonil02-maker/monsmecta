@@ -106,11 +106,11 @@ function buildBenefitsHtml() {
   const items = [
     {
       title: '원내 알림판 제공',
-      desc: "대기실·진료실 비치용 3종 안내 포스터·알림판을 무상으로 제공합니다. 병원명·주소·연락처를 맞춤 반영하고, '반려동물 가정 상비겔 · 활기명수' 처방·안내를 돕습니다.",
+      desc: "대기실·진료실 비치용 A4 아크릴 스탠드 안내 알림판을 무상으로 제공합니다. 병원명·주소·연락처를 맞춤 인쇄하고, '반려동물 가정 상비겔 · 활기명수' 처방·안내를 돕습니다.",
     },
     {
-      title: '원목 우드 보드 제공',
-      desc: '카운터·진열대용 원목 우드 보드를 제공해 원내 진열과 보호자 시인성을 높입니다.',
+      title: '우드륨보드 제공 (420×600×5)',
+      desc: '원내 대기실·카운터에 세워 두는 대형 우드륨보드(420×600×5)를 병원명·주소·연락처 맞춤 제작으로 제공해 원내 진열과 보호자 시인성을 높입니다.',
     },
     {
       title: '병원 전용 OEM / PB 제조',
@@ -120,7 +120,7 @@ function buildBenefitsHtml() {
   const list = items
     .map((item) => `<li style="margin-bottom:0.6rem;"><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.desc)}</li>`)
     .join('');
-  return `<h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">동물병원 입점 지원 혜택 3종</h2>\n          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">${list}</ul>\n          <p style="color:#475569; font-size:0.95rem;">알림판·우드 보드·병원 전용 OEM/PB와 공급 단가는 병원별 1:1 상담으로 안내합니다.</p>`;
+  return `<h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">동물병원 입점 지원 혜택 3종</h2>\n          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">${list}</ul>\n          <p style="color:#475569; font-size:0.95rem;">알림판·우드륨보드·병원 전용 OEM/PB와 공급 단가는 병원별 1:1 상담으로 안내합니다.</p>`;
 }
 
 function buildIngredientsHtml() {

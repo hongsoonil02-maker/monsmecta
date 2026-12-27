@@ -40,42 +40,44 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
       badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
       iconClass: 'bg-emerald-700 text-white',
       title: t('benefits.board.title', '원내 알림판 제공'),
-      desc: t('benefits.board.desc', '대기실·진료실에 비치할 3종 안내 포스터·알림판을 무상으로 드립니다. 병원명·주소·연락처를 넣어 원내에 바로 세워 둘 수 있습니다.'),
+      desc: t('benefits.board.desc', '대기실·진료실에 비치할 A4 아크릴 스탠드 안내 알림판을 무상으로 드립니다. 병원명·주소·연락처를 넣어 원내에 바로 세워 둘 수 있습니다.'),
+      image: {
+        src: `${import.meta.env.BASE_URL}assets/benefit_a4_notice_board.jpg`,
+        alt: t('benefits.board.imageAlt', '몬스멕타 A4 아크릴 스탠드 원내 알림판 실물 사진'),
+        caption: t('benefits.board.imageCaption', '실제 납품 예시 · A4 아크릴 스탠드 알림판 (병원명·주소·연락처 맞춤 인쇄)'),
+        frameClass: 'aspect-[3/4] w-full max-w-[280px] mx-auto',
+      },
       points: [
-        t('benefits.board.point1', '대기실·진료실 비치용 3종 안내 알림판(A4)'),
-        t('benefits.board.point2', '병원명·주소·연락처 맞춤 반영'),
+        t('benefits.board.point1', 'A4 아크릴 스탠드 원내 알림판 (대기실·진료실 비치용)'),
+        t('benefits.board.point2', '병원명·주소·연락처 맞춤 인쇄'),
         t('benefits.board.point3', "'반려동물 가정 상비겔 · 활기명수' 처방·안내 문구"),
       ],
       actionLabel: t('benefits.board.action', '알림판 미리보기·출력'),
       onAction: () => { if (onOpenNoticeModal) onOpenNoticeModal(); },
       note: t('benefits.board.note', '지금 병원 정보를 입력해 미리보기·출력해 볼 수 있습니다.'),
-      preview: {
-        logo: t('benefits.board.previewLogo', 'A4'),
-        title: t('benefits.board.previewTitle', '○○동물병원 3종 안내 알림판'),
-        sub: t('benefits.board.previewSub', '병원명 · 주소 · 연락처 맞춤 반영'),
-      },
     },
     {
       id: 'wood',
       step: 'BENEFIT 02',
-      badge: t('benefits.wood.badge', '카운터·진열대용'),
+      badge: t('benefits.wood.badge', '420×600×5'),
       badgeClass: 'bg-amber-100 text-amber-900 border-amber-200',
       iconClass: 'bg-amber-600 text-white',
-      title: t('benefits.wood.title', '원목 우드 보드 제공'),
-      desc: t('benefits.wood.desc', '카운터·진열대에 올려 두는 원목 우드 보드를 제공합니다. 원내 진열을 돕고 대기·계산 중 보호자가 자연스럽게 눈에 띄게 합니다.'),
+      title: t('benefits.wood.title', '우드륨보드 제공 (420×600×5)'),
+      desc: t('benefits.wood.desc', '원내 대기실·카운터에 세워 두는 대형 우드륨보드(420×600×5)를 제공합니다. 병원명·주소·연락처를 넣어 제작하며, 원내 진열과 보호자 시인성을 높입니다.'),
+      image: {
+        src: `${import.meta.env.BASE_URL}assets/benefit_wood_board.jpg`,
+        alt: t('benefits.wood.imageAlt', '몬스멕타 우드륨보드(420×600×5) 원내 비치 실물 사진'),
+        caption: t('benefits.wood.imageCaption', '실제 제작 예시 · 우드륨보드 420×600×5'),
+        frameClass: 'aspect-[16/9] w-full',
+      },
       points: [
-        t('benefits.wood.point1', '카운터·진열대용 원목 우드 보드'),
-        t('benefits.wood.point2', '원내 진열과 보호자 시인성 확보'),
+        t('benefits.wood.point1', '우드륨보드 규격 420×600×5 (mm)'),
+        t('benefits.wood.point2', '병원명·주소·연락처 맞춤 제작'),
         t('benefits.wood.point3', "'가정 상비겔 · 활기명수' 처방 안내 노출"),
       ],
-      actionLabel: t('benefits.wood.action', '우드 보드 신청 문의'),
-      onAction: () => openInquiry(t('benefits.wood.memo', '원목 우드 보드 제공 신청 문의드립니다. (카운터·진열대용)')),
+      actionLabel: t('benefits.wood.action', '우드륨보드 신청 문의'),
+      onAction: () => openInquiry(t('benefits.wood.memo', '우드륨보드(420×600×5) 제공 신청 문의드립니다.')),
       note: t('benefits.wood.note', '제공 방식·수령 일정은 1:1 상담으로 안내합니다.'),
-      preview: {
-        logo: t('benefits.wood.previewLogo', 'WOOD'),
-        title: t('benefits.wood.previewTitle', '○○동물병원 카운터 우드 보드'),
-        sub: t('benefits.wood.previewSub', '카운터 · 진열대 원내 진열'),
-      },
     },
     {
       id: 'oem',
@@ -119,7 +121,7 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
             </h2>
             <div className="w-20 h-1.5 bg-yellow-400 mx-auto mt-4 rounded-full" aria-hidden="true"></div>
             <p className="mt-4 text-slate-600 text-sm sm:text-base font-medium max-w-3xl mx-auto leading-relaxed break-keep">
-              {t('benefits.subtitle', '알림판·우드 보드로 원내 처방 환경을 돕고, 원하시는 병원은 병원 전용 OEM/PB로 원내 독점 브랜드를 만들 수 있습니다. 모든 조건은 1:1 상담으로 안내합니다.')}
+              {t('benefits.subtitle', '알림판·우드륨보드로 원내 처방 환경을 돕고, 원하시는 병원은 병원 전용 OEM/PB로 원내 독점 브랜드를 만들 수 있습니다. 모든 조건은 1:1 상담으로 안내합니다.')}
             </p>
           </div>
 
@@ -146,6 +148,23 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed break-keep">
                   {item.desc}
                 </p>
+
+                {item.image && (
+                  <figure className="mt-4">
+                    <div className={`${item.image.frameClass} overflow-hidden rounded-xl border border-emerald-100 bg-slate-50 shadow-sm`}>
+                      <img
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-[11px] text-slate-500 text-center leading-relaxed break-keep">
+                      {item.image.caption}
+                    </figcaption>
+                  </figure>
+                )}
 
                 {item.preview && (
                   <div className="mt-4 rounded-xl border border-dashed border-emerald-300 bg-emerald-50/70 p-3 flex items-center gap-3">
@@ -187,7 +206,7 @@ export default function ClinicPartnerBenefits({ onOpenNoticeModal, onOpenVetInqu
           <div className="relative mt-6 sm:mt-8 rounded-2xl bg-gradient-to-r from-[#004432] via-[#00513b] to-[#006247] text-white p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-lg">
             <div className="min-w-0">
               <p className="text-base sm:text-xl font-black break-keep">
-                {t('benefits.cta.title', '알림판·우드 보드·OEM/PB 모두 1:1 상담으로 안내드립니다')}
+                {t('benefits.cta.title', '알림판·우드륨보드·OEM/PB 모두 1:1 상담으로 안내드립니다')}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm text-emerald-100/90 leading-relaxed break-keep">
                 {t('benefits.cta.desc', '공급 단가는 병원별 1:1 협의로 안내하며, 대표전화 031-321-6562로도 문의하실 수 있습니다.')}
