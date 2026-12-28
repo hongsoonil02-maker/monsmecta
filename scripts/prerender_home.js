@@ -120,7 +120,7 @@ function buildBenefitsHtml() {
   const list = items
     .map((item) => `<li style="margin-bottom:0.6rem;"><strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.desc)}</li>`)
     .join('');
-  return `<h2 style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">동물병원 입점 지원 혜택 3종</h2>\n          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">${list}</ul>\n          <p style="color:#475569; font-size:0.95rem;">원내 알림판·우드륨보드 등 세부 입점 및 맞춤 제작 안내는 홍순일 원장 1:1 상담으로 진행합니다.</p>`;
+  return `<h2 id="benefits" style="font-size:1.5rem; font-weight:800; margin:2rem 0 0.75rem;">동물병원 입점 지원 혜택 3종</h2>\n          <ul style="margin:0 0 1rem 1.2rem; padding-left:0.4rem; line-height:1.8; color:#334155;">${list}</ul>\n          <p style="color:#475569; font-size:0.95rem;">원내 알림판·우드륨보드 등 세부 입점 및 맞춤 제작 안내는 홍순일 원장 1:1 상담으로 진행합니다.</p>`;
 }
 
 function buildIngredientsHtml() {
