@@ -1,5 +1,5 @@
 {
-  "heroBadge": "Veterinary Clinic Exclusive B2B Prescription Solution · Digestive Care for All Animals",
+  "heroBadge": "Veterinary Clinic Exclusive Companion Animal Mucosal Protection Prescription Solution · High-Purity Nano Montmorillonite · Bacillus subtilis MORI",
   "common": {
     "close": "Close"
   },
@@ -23,7 +23,7 @@
   },
   "hero": {
     "title": "The Clinician's Answer, MONSMECTA",
-    "subtitle": "A gastrointestinal solution that meets the rigorous standards of on-site veterinary care. Verified and prescribed by Dr. James Hong of S&J Animal Hospital.",
+    "subtitle": "Veterinary clinic exclusive companion animal mucosal protection prescription solution. High-purity nano montmorillonite · Bacillus subtilis MORI. Verified and prescribed by Dr. James Hong of S&J Animal Hospital.",
     "orderBtn": "Create an Exclusive Order Form",
     "specBtn": "📋 View Specs / Label",
     "sampleBtn": "📦 Free Sample for Vets"
@@ -575,8 +575,8 @@
     },
     "monsmecta": {
       "name": "MONSMECTA (ORIGINAL)",
-      "desc": "Clinic-exclusive GI care for dogs, cats, birds, small mammals, exotics, and livestock",
-      "heroBadge": "Veterinary Rx Solution · Mucosal Protection for All Companion, Exotic & Livestock Species",
+      "desc": "Clinic-exclusive companion animal mucosal protection prescription solution — high-purity nano montmorillonite · Bacillus subtilis MORI",
+      "heroBadge": "Veterinary Prescription Solution · Companion Animal Mucosal Protection — High-Purity Nano Montmorillonite · Bacillus subtilis MORI",
       "heroBadgeText": "GI Health",
       "valuesTitle": "S&J's 3 Core Value Promises",
       "formulaTitle": "Proprietary Formulation Ratio",

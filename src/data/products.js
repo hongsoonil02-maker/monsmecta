@@ -4,7 +4,7 @@ export const PRODUCTS = {
     name_ko: '몬스멕타 (오리지널)',
     name_en: 'MONSMECTA (ORIGINAL)',
     volume: '100ml',
-    desc: '동물병원 전용 처방 솔루션 · 반려동물 가정 상비겔 · 활기명수 — 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) 등 반려동물 소화기 케어',
+    desc: '동물병원 전용 반려동물 장 점막 보호 처방 솔루션 — 고순도 초미세 나노 몬모릴로나이트 · Bacillus subtilis MORI 배합 · 반려동물 가정 상비겔 · 활기명수',
     icon: '🧪',
     color: 'emerald',
     bg: 'hover:bg-emerald-900',
@@ -17,7 +17,7 @@ export const PRODUCTS = {
     hero: {
       titleKey: 'hero.title',
       subtitleKey: 'hero.subtitle',
-      badge: '동물병원 전용 처방 솔루션 · 개·고양이·조류·소동물(햄스터)·특수동물(도롱뇽) 등 반려동물 장 점막 보호',
+      badge: '동물병원 전용 반려동물 장 점막 보호 처방 솔루션 · 고순도 초미세 나노 몬모릴로나이트 · Bacillus subtilis MORI 배합',
       badgeText: '장 건강',
       badgeColor: 'bg-emerald-600',
       borderColor: 'border-white',
