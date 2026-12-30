@@ -148,7 +148,7 @@
 
         <!-- Label Viewer Container (iframe) -->
         <div class="w-full bg-[#070d0b] border border-emerald-900/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col items-center justify-center p-2 lg:p-4 min-h-[860px]">
-            <iframe id="label-frame" class="w-full h-[840px] border-0 rounded-xl bg-white shadow-inner" src="01_몬스멕타_100ml_118x76mm.html?v=20261118_v3"></iframe>
+            <iframe id="label-frame" class="w-full h-[840px] border-0 rounded-xl bg-white shadow-inner" src="01_몬스멕타_100ml_118x76mm.html?v=20261231_v4"></iframe>
         </div>
     </main>
 
@@ -253,27 +253,28 @@
             const frame = document.getElementById('label-frame');
             const dims = currentSize === '100' ? '117mm × 78mm' : '100mm × 42mm';
             
+            const cacheBust = '20261231_v4';
             if (currentStyle === 'wing') {
-                frame.src = currentProduct.wingFile;
+                frame.src = `${currentProduct.wingFile}?v=${cacheBust}`;
                 document.getElementById('info-title').textContent = `${currentProduct.name} 접착 여백 라벨 (117×78mm)`;
                 document.getElementById('info-tagline').textContent = `${currentProduct.tagline} · 좌7mm + 중간7mm + 우2mm 실물 접착 여백 포함`;
                 document.getElementById('info-dims').textContent = '117mm × 78mm (실측 인쇄)';
                 document.getElementById('info-wings').textContent = '좌 7mm + 중 7mm + 우 2mm';
             } else if (currentStyle === 'tight') {
-                frame.src = currentProduct.tightFile;
+                frame.src = `${currentProduct.tightFile}?v=${cacheBust}`;
                 document.getElementById('info-title').textContent = `${currentProduct.name} 100ml 정품 라벨 (여백 제외 타이트)`;
                 document.getElementById('info-tagline').textContent = `${currentProduct.tagline} · 화이트/다크 배면 실측 인쇄용 (110×75mm)`;
                 document.getElementById('info-dims').textContent = '110mm × 75mm (A4 1:1 실측 인쇄)';
                 document.getElementById('info-wings').textContent = '여백 제외 (타이트 규격)';
             } else if (currentStyle === 'youth') {
-                const targetUrl = `${currentProduct.youthFile || currentProduct.modernFile}?size=${currentSize}`;
+                const targetUrl = `${currentProduct.youthFile || currentProduct.modernFile}?size=${currentSize}&v=${cacheBust}`;
                 frame.src = targetUrl;
                 document.getElementById('info-title').textContent = `${currentProduct.name} 유스 에디션 (${currentSize}ml)`;
                 document.getElementById('info-tagline').textContent = `${currentProduct.tagline} · 가독성 개선 시안 (밝은 크림/민트 톤)`;
                 document.getElementById('info-dims').textContent = dims;
                 document.getElementById('info-wings').textContent = '좌 7mm + 중 7mm + 우 2mm';
             } else if (currentStyle === 'modern') {
-                const targetUrl = `${currentProduct.modernFile}?size=${currentSize}`;
+                const targetUrl = `${currentProduct.modernFile}?size=${currentSize}&v=${cacheBust}`;
                 frame.src = targetUrl;
                 document.getElementById('info-title').textContent = `${currentProduct.name} 모던 (${currentSize}ml)`;
                 document.getElementById('info-tagline').textContent = `${currentProduct.tagline} · 모던 ${currentProduct.tag}`;
@@ -299,14 +300,15 @@
         }
 
         function openExternal() {
+            const cacheBust = '20261231_v4';
             if (currentStyle === 'wing') {
-                window.open(currentProduct.wingFile, '_blank');
+                window.open(`${currentProduct.wingFile}?v=${cacheBust}`, '_blank');
             } else if (currentStyle === 'tight') {
-                window.open(currentProduct.tightFile, '_blank');
+                window.open(`${currentProduct.tightFile}?v=${cacheBust}`, '_blank');
             } else if (currentStyle === 'youth') {
-                window.open(`${currentProduct.youthFile || currentProduct.modernFile}?size=${currentSize}`, '_blank');
+                window.open(`${currentProduct.youthFile || currentProduct.modernFile}?size=${currentSize}&v=${cacheBust}`, '_blank');
             } else if (currentStyle === 'modern') {
-                window.open(`${currentProduct.modernFile}?size=${currentSize}`, '_blank');
+                window.open(`${currentProduct.modernFile}?size=${currentSize}&v=${cacheBust}`, '_blank');
             }
         }
 
