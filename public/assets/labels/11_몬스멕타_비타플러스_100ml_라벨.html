@@ -15,9 +15,9 @@
     
         .info-row {
             display: flex;
-            align-items: baseline;
+            align-items: flex-start;
             font-size: 1.55mm;
-            line-height: 1.28;
+            line-height: 2.38mm;
             text-align: left;
         }
         .sec-lbl {
@@ -25,23 +25,31 @@
             margin-right: 0.40mm;
             white-space: nowrap;
             flex-shrink: 0;
+            line-height: 2.38mm;
         }
         .sec-val {
             font-weight: 700;
             flex: 1;
+            line-height: 2.38mm;
         }
         .sec-val.reg-val {
             font-size: 1.46mm !important;
             letter-spacing: -0.038em !important;
             white-space: nowrap !important;
         }
+                .sup-fixed {
+            font-size: 0.72em;
+            line-height: 0;
+            vertical-align: 0.38em;
+        }
+
         .materials-val-box {
             display: flex;
             flex-direction: column;
-            gap: 0.12mm;
+            gap: 0;
             flex: 1;
             font-weight: 600;
-            line-height: 1.25;
+            line-height: 2.38mm;
             font-size: 1.42mm !important;
             letter-spacing: -0.035em !important;
         }
@@ -332,16 +340,17 @@
             background: rgba(0, 0, 0, 0.75);
             border: 0.22mm solid #facc15;
             border-radius: 999px;
-            padding: 0.35mm 1.8mm;
+            padding: 0.45mm 1.8mm;
             line-height: 1;
             box-sizing: border-box;
             margin-top: 1.2mm; /* 상단 박스 1줄 아래로 내려줌 */
         }
         .brand-badge .emoji {
-            font-size: 3.1mm;
+            font-size: 2.75mm;
             line-height: 1;
             display: inline-flex;
             align-items: center;
+            transform: translateY(-0.21mm);
         }
         .brand-badge .text {
             font-size: 1.85mm;
@@ -351,6 +360,7 @@
             line-height: 1;
             display: inline-flex;
             align-items: center;
+            transform: translateY(0.19mm);
         }
         .brand-badge .accent {
             color: #facc15;
@@ -435,9 +445,12 @@
             background: rgba(0, 0, 0, 0.65);
             border: 0.25mm solid #facc15;
             border-radius: 1.0mm;
-            padding: 0.85mm 1.3mm 0.75mm 1.3mm;
+            padding: 1.45mm 1.3mm 0.85mm 1.3mm;
             position: relative;
             margin-top: 0.8mm;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
         }
         .box-tag-label {
             position: absolute;
@@ -457,16 +470,16 @@
             font-size: 1.72mm;
             font-weight: 800;
             color: #f8fafc;
-            line-height: 1.35;
+            height: 2.45mm;
+            line-height: 2.45mm;
+            margin: 0;
             white-space: nowrap;
-        }
-        .effects-row:not(:last-child) {
-            margin-bottom: 0.45mm;
         }
         .eff-item {
             display: inline-flex;
             align-items: center;
             gap: 0.75mm;
+            line-height: 2.45mm;
         }
         .eff-dot {
             width: 1.15mm;
@@ -482,7 +495,7 @@
             font-weight: 700;
             margin-left: auto;
             text-align: right;
-            line-height: 1;
+            line-height: 2.45mm;
         }
 
         .tech-box-ing {
@@ -492,7 +505,7 @@
             padding: 0.40mm 0.75mm;
             display: flex;
             flex-direction: column;
-            gap: 0.14mm;
+            gap: 0;
         }
         .ing-header {
             display: flex;
@@ -520,7 +533,7 @@
             justify-content: space-between;
             align-items: baseline;
             font-size: 1.72mm;
-            line-height: 1.22;
+            line-height: 2.18mm;
         }
         .ing-name {
             color: #f8fafc;
@@ -645,8 +658,8 @@
             display: flex;
             flex-direction: column;
             gap: 0.22mm;
-            border-top: 0.18mm dashed #94a3b8;
-            border-bottom: 0.18mm dashed #94a3b8;
+            border-top: none;
+            border-bottom: none;
             padding: 0.32mm 0;
             margin: 0;
         }
@@ -669,15 +682,15 @@
         .sec-content {
             display: flex;
             flex-direction: column;
-            gap: 0.55mm;
+            gap: 0;
             margin: 0;
             text-align: left;
         }
         .feed-type-row {
             display: flex;
-            align-items: baseline;
+            align-items: flex-start;
             font-size: 1.62mm;
-            line-height: 1.28;
+            line-height: 2.38mm;
             text-align: left;
             margin: 0;
         }
@@ -687,14 +700,15 @@
             margin-right: 0.35mm;
             flex-shrink: 0;
             letter-spacing: -0.02em;
+            line-height: 2.38mm;
         }
         .feed-type-row .feed-val-box {
             display: flex;
             flex-direction: column;
-            gap: 0.12mm;
+            gap: 0;
             flex: 1;
             font-weight: 700;
-            line-height: 1.25;
+            line-height: 2.38mm;
             white-space: nowrap;
             letter-spacing: -0.02em;
         }
@@ -730,27 +744,28 @@
             padding-left: 0.4mm;
             display: flex;
             flex-direction: column;
-            gap: 0.22mm;
-            margin: 0.08mm 0 0 0;
+            gap: 0;
+            margin: 0;
         }
         .effects-sub-list li {
             font-size: 1.60mm;
             font-weight: 600;
-            line-height: 1.30;
+            line-height: 2.38mm;
             display: flex;
-            align-items: baseline;
+            align-items: center;
             gap: 0.45mm;
         }
         .effects-sub-list .roman {
             font-weight: 800;
             font-size: 1.55mm;
             flex-shrink: 0;
+            line-height: 2.38mm;
         }
 
         /* 용법용량 2줄 레이아웃 (2번째 줄 '1일' 하단 수직 정렬) */
         .dose-box-single {
             border-radius: 0.5mm;
-            padding: 0.35mm 0.85mm 0.40mm;
+            padding: 3px 0.85mm 2px;
             display: flex;
             align-items: flex-start;
             gap: 0.45mm;
@@ -760,27 +775,27 @@
         .dose-box-single .title {
             font-weight: 900;
             font-size: 1.40mm;
-            line-height: 1.25;
+            line-height: 8px;
             white-space: nowrap;
             flex-shrink: 0;
         }
         .dose-box-single .dose-content {
             display: flex;
             flex-direction: column;
-            gap: 0.15mm;
+            gap: 1px;
             text-align: left;
         }
         .dose-box-single .desc {
             font-weight: 800;
             font-size: 1.40mm;
-            line-height: 1.25;
+            line-height: 8px;
             white-space: nowrap;
             text-align: left;
         }
         .dose-box-single .sub {
             font-weight: 700;
             font-size: 1.25mm;
-            line-height: 1.20;
+            line-height: 7px;
             white-space: nowrap;
             text-align: left;
         }
@@ -789,31 +804,44 @@
         .warn-box-orig {
             border: 0.22mm solid;
             border-radius: 0.5mm;
-            padding: 0.42mm 0.75mm;
+            padding: 3px 0.75mm 2px;
             display: flex;
             flex-direction: column;
-            gap: 0.20mm;
+            gap: 0;
             margin: 0; /* 상하 균등 여백 배분 */
         }
         .warn-title-orig {
             font-size: 1.55mm;
             font-weight: 900;
-            line-height: 1.24;
+            line-height: 9px;
+            height: 9px;
+            margin: 0 0 1px 0;
         }
         .warn-list-orig {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.16mm;
+            gap: 0;
+            margin: 0;
+            padding: 0;
         }
         .warn-item-orig {
             font-size: 1.42mm;
-            line-height: 1.26;
+            line-height: 9px;
             display: flex;
             gap: 0.30mm;
+            margin: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .warn-item-orig > span {
+            line-height: 9px;
         }
         .warn-item-orig .hl-shake {
             font-weight: 900;
+            line-height: inherit;
+            display: inline;
+            vertical-align: baseline;
         }
 
         /* 포장단위 / 제조일자 / 유통기한 / 재활용 한 줄 */
@@ -876,7 +904,7 @@
             display: flex;
             flex-direction: column;
             gap: 0.10mm;
-            border-top: 0.15mm dashed #cbd5e1;
+            border-top: none;
             padding-top: 0.25mm;
             padding-left: 5.4mm; /* 로고 폭(4.4mm) + 갭(1.0mm)과 완벽 수직 정렬 */
             font-size: 1.15mm;
@@ -947,8 +975,9 @@
         #card-dark .warn-item-orig .hl-shake {
             color: #fde047;
             background: rgba(234, 179, 8, 0.25);
-            padding: 0 0.4mm;
+            padding: 0 0.35mm;
             border-radius: 0.3mm;
+            line-height: inherit;
         }
         #card-dark .mfg-date-row .lbl { color: #facc15; }
         #card-dark .mfg-date-row .val { color: #ffffff; }
@@ -1010,6 +1039,7 @@
             background: #fef08a !important;
             padding: 0 0.35mm !important;
             border-radius: 0.3mm !important;
+            line-height: inherit !important;
         }
 
         #card-white .mfg-date-row .lbl { color: #000000 !important; font-weight: 900 !important; }
@@ -1023,7 +1053,7 @@
         #card-white .original-footer .co-title { color: #000000 !important; font-weight: 900 !important; }
         #card-white .original-footer .co-addr { color: #1e293b !important; font-weight: 600 !important; }
         #card-white .original-footer .co-tel { color: #000000 !important; font-weight: 800 !important; }
-        #card-white .footer-bottom-maker { border-top: 0.15mm dashed #cbd5e1 !important; }
+        #card-white .footer-bottom-maker { border-top: none !important; }
         #card-white .co-logo-circle {
             border: 0.20mm solid #cbd5e1 !important;
             box-shadow: 0 0 0.4mm rgba(0,0,0,0.15);
@@ -1144,7 +1174,7 @@
 
                         <div class="core-effects-box">
                             <div class="box-tag-label">핵심 효능</div>
-                            <div class="effects-row" style="margin-top: 0.5mm;">
+                            <div class="effects-row">
                                 <span class="eff-item"><span class="eff-dot"></span>필수 비타민 10종 종합 공급</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>피로 회복 및 항산화 작용</span>
                             </div>
@@ -1152,7 +1182,7 @@
                                 <span class="eff-item"><span class="eff-dot"></span>뼈·치아 건강 지원</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>신진대사 활성화 보조</span>
                             </div>
-                            <div class="effects-row" style="justify-content: flex-end; margin-top: 0.15mm; margin-bottom: 0;">
+                            <div class="effects-row" style="justify-content: flex-end;">
                                 <span class="eff-note">(*등의 개선에 도움)</span>
                             </div>
                         </div>
@@ -1213,10 +1243,6 @@
                                         <span class="tm-lbl">🇰🇷 특허청 상표출원</span>
                                         <span class="tm-num">제40-2026-0140274호 (05류/31류)</span>
                                     </div>
-                                    <div class="tm-line">
-                                        <span class="tm-lbl">🇺🇸 미국 USPTO 출원</span>
-                                        <span class="tm-num orbitron">App No. 50/041,096</span>
-                                    </div>
                                 </div>
                             </div>
 
@@ -1230,7 +1256,7 @@
                                 </div>
                                 <div class="info-row">
                                     <span class="sec-lbl">등록성분량 :</span>
-                                    <span class="sec-val reg-val">바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, 부형제( 정제수 )</span>
+                                    <span class="sec-val reg-val">바실러스 서브틸리스 1.0 x 10<sup class="sup-fixed">7</sup> cfu/g 이상, 부형제( 정제수 )</span>
                                 </div>
                                 <div class="info-row">
                                     <span class="sec-lbl">사용한 원료의 명칭 :</span>
@@ -1256,7 +1282,7 @@
                             <div class="dose-box-single">
                                 <span class="title">용법 및 용량 :</span>
                                 <div class="dose-content">
-                                    <span class="desc">1일 2~3회, 1회 2ml ( 1 펌프 = 약 1ml ) / 5kg 기준</span>
+                                    <span class="desc">1일 2~3회, 1회 2ml (1펌핑 = 2ml) / 5kg 기준</span>
                                     <span class="sub">- 증상에 따라 조절 가능</span>
                                 </div>
                             </div>
@@ -1272,7 +1298,7 @@
 
                             <div class="mfg-date-row">
                                 <span><span class="lbl">포장 단위 :</span> <span class="val">100ml</span></span>
-                                <span><span class="lbl">제조일자 :</span> <span class="val">2026.12.15</span></span>
+                                <span><span class="lbl">제조일자 :</span> <span class="val">2027. 1. 5</span></span>
                                 <span><span class="lbl">유통기한 :</span> <span class="val">제조일로부터 18개월</span></span>
                                 <div class="recycle-wrap">
                                     <svg width="4.5mm" height="4.2mm" viewBox="0 0 110 100" style="flex-shrink:0;">
@@ -1351,7 +1377,7 @@
 
                         <div class="core-effects-box">
                             <div class="box-tag-label">핵심 효능</div>
-                            <div class="effects-row" style="margin-top: 0.5mm;">
+                            <div class="effects-row">
                                 <span class="eff-item"><span class="eff-dot"></span>필수 비타민 10종 종합 공급</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>피로 회복 및 항산화 작용</span>
                             </div>
@@ -1359,7 +1385,7 @@
                                 <span class="eff-item"><span class="eff-dot"></span>뼈·치아 건강 지원</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>신진대사 활성화 보조</span>
                             </div>
-                            <div class="effects-row" style="justify-content: flex-end; margin-top: 0.15mm; margin-bottom: 0;">
+                            <div class="effects-row" style="justify-content: flex-end;">
                                 <span class="eff-note">(*등의 개선에 도움)</span>
                             </div>
                         </div>
@@ -1420,10 +1446,6 @@
                                         <span class="tm-lbl">🇰🇷 특허청 상표출원</span>
                                         <span class="tm-num">제40-2026-0140274호 (05류/31류)</span>
                                     </div>
-                                    <div class="tm-line">
-                                        <span class="tm-lbl">🇺🇸 미국 USPTO 출원</span>
-                                        <span class="tm-num orbitron">App No. 50/041,096</span>
-                                    </div>
                                 </div>
                             </div>
 
@@ -1437,7 +1459,7 @@
                                 </div>
                                 <div class="info-row">
                                     <span class="sec-lbl">등록성분량 :</span>
-                                    <span class="sec-val reg-val">바실러스 서브틸리스 1.0 x 10⁷ cfu/g 이상, 부형제( 정제수 )</span>
+                                    <span class="sec-val reg-val">바실러스 서브틸리스 1.0 x 10<sup class="sup-fixed">7</sup> cfu/g 이상, 부형제( 정제수 )</span>
                                 </div>
                                 <div class="info-row">
                                     <span class="sec-lbl">사용한 원료의 명칭 :</span>
@@ -1463,7 +1485,7 @@
                             <div class="dose-box-single">
                                 <span class="title">용법 및 용량 :</span>
                                 <div class="dose-content">
-                                    <span class="desc">1일 2~3회, 1회 2ml ( 1 펌프 = 약 1ml ) / 5kg 기준</span>
+                                    <span class="desc">1일 2~3회, 1회 2ml (1펌핑 = 2ml) / 5kg 기준</span>
                                     <span class="sub">- 증상에 따라 조절 가능</span>
                                 </div>
                             </div>
@@ -1479,7 +1501,7 @@
 
                             <div class="mfg-date-row">
                                 <span><span class="lbl">포장 단위 :</span> <span class="val">100ml</span></span>
-                                <span><span class="lbl">제조일자 :</span> <span class="val">2026.12.15</span></span>
+                                <span><span class="lbl">제조일자 :</span> <span class="val">2027. 1. 5</span></span>
                                 <span><span class="lbl">유통기한 :</span> <span class="val">제조일로부터 18개월</span></span>
                                 <div class="recycle-wrap">
                                     <svg width="4.5mm" height="4.2mm" viewBox="0 0 110 100" style="flex-shrink:0;">
