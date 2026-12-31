@@ -15,7 +15,7 @@
     
         .info-row {
             display: flex;
-            align-items: flex-start;
+            align-items: baseline;
             font-size: 1.55mm;
             line-height: 2.38mm;
             text-align: left;
@@ -350,7 +350,10 @@
             line-height: 1;
             display: inline-flex;
             align-items: center;
-            transform: translateY(-0.21mm);
+            transform: translateY(-0.18mm);
+        }
+        .brand-badge .emoji-dog {
+            transform: translateY(-0.07mm);
         }
         .brand-badge .text {
             font-size: 1.85mm;
@@ -454,15 +457,20 @@
         }
         .box-tag-label {
             position: absolute;
-            top: -1.3mm;
+            top: -1.35mm;
             left: 2.2mm;
             background: #a3e635;
             color: #000000;
             font-size: 1.50mm;
             font-weight: 900;
-            padding: 0.2mm 1.2mm;
+            height: 2.35mm;
+            padding: 0 1.25mm;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             border-radius: 0.4mm;
             line-height: 1;
+            box-sizing: border-box;
         }
         .effects-row {
             display: flex;
@@ -480,14 +488,22 @@
             align-items: center;
             gap: 0.75mm;
             line-height: 2.45mm;
+            flex-shrink: 0;
         }
         .eff-dot {
-            width: 1.15mm;
-            height: 1.15mm;
+            display: inline-block;
+            flex: 0 0 4px;
+            width: 4px;
+            height: 4px;
+            min-width: 4px;
+            max-width: 4px;
+            min-height: 4px;
+            max-height: 4px;
             border-radius: 50%;
             background: #a3e635;
-            box-shadow: 0 0 1.0mm #a3e635;
-            flex-shrink: 0;
+            box-shadow: 0 0 0.8mm #a3e635;
+            box-sizing: border-box;
+            transform: translateY(0.18mm);
         }
         .eff-note {
             font-size: 1.30mm;
@@ -688,7 +704,7 @@
         }
         .feed-type-row {
             display: flex;
-            align-items: flex-start;
+            align-items: baseline;
             font-size: 1.62mm;
             line-height: 2.38mm;
             text-align: left;
@@ -1158,7 +1174,7 @@
                 <div class="content-wrap">
                     <div class="col-left">
                         <div class="brand-badge">
-                            <span class="emoji">🐶</span>
+                            <span class="emoji emoji-dog">🐶</span>
                             <span class="text"><span class="accent">S&J</span>&nbsp;ADVANCED VET FORMULA</span>
                             <span class="emoji">🐱</span>
                         </div>
@@ -1173,7 +1189,7 @@
                         </div>
 
                         <div class="core-effects-box">
-                            <div class="box-tag-label">핵심 효능</div>
+                            <div class="box-tag-label"><span style="display:inline-block;transform:translateY(-0.10mm);">핵심 효능</span></div>
                             <div class="effects-row">
                                 <span class="eff-item"><span class="eff-dot"></span>관절 연골 영양 공급</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>관절 염증 및 통증 완화</span>
@@ -1362,7 +1378,7 @@
                 <div class="content-wrap">
                     <div class="col-left">
                         <div class="brand-badge">
-                            <span class="emoji">🐶</span>
+                            <span class="emoji emoji-dog">🐶</span>
                             <span class="text"><span class="accent">S&J</span>&nbsp;ADVANCED VET FORMULA</span>
                             <span class="emoji">🐱</span>
                         </div>
@@ -1377,7 +1393,7 @@
                         </div>
 
                         <div class="core-effects-box">
-                            <div class="box-tag-label">핵심 효능</div>
+                            <div class="box-tag-label"><span style="display:inline-block;transform:translateY(-0.10mm);">핵심 효능</span></div>
                             <div class="effects-row">
                                 <span class="eff-item"><span class="eff-dot"></span>관절 연골 영양 공급</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>관절 염증 및 통증 완화</span>
