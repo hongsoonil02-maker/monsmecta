@@ -342,7 +342,7 @@
             line-height: 1;
             display: inline-flex;
             align-items: center;
-            transform: translateY(-0.21mm);
+            transform: translateY(-0.18mm);
         }
         .brand-badge .text {
             font-size: 1.85mm;
@@ -378,6 +378,7 @@
             margin-bottom: 0.5mm;
             text-align: center;
             width: 100%;
+            transform: translateX(-1.49mm);
         }
         .main-title {
             font-size: 7.2mm;
@@ -446,15 +447,20 @@
         }
         .box-tag-label {
             position: absolute;
-            top: -1.3mm;
+            top: -1.35mm;
             left: 2.2mm;
             background: #10b981;
             color: #000000;
             font-size: 1.50mm;
             font-weight: 900;
-            padding: 0.2mm 1.2mm;
+            height: 2.35mm;
+            padding: 0 1.25mm;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             border-radius: 0.4mm;
             line-height: 1;
+            box-sizing: border-box;
         }
         .effects-row {
             display: flex;
@@ -470,16 +476,24 @@
         .eff-item {
             display: inline-flex;
             align-items: center;
+            flex-shrink: 0;
             gap: 0.75mm;
             line-height: 2.45mm;
         }
         .eff-dot {
-            width: 1.15mm;
-            height: 1.15mm;
+            display: inline-block;
+            flex: 0 0 4px;
+            width: 4px;
+            height: 4px;
+            min-width: 4px;
+            max-width: 4px;
+            min-height: 4px;
+            max-height: 4px;
             border-radius: 50%;
             background: #10b981;
-            box-shadow: 0 0 1.0mm #10b981;
-            flex-shrink: 0;
+            box-shadow: 0 0 0.8mm #10b981;
+            box-sizing: border-box;
+            transform: translateY(0.18mm);
         }
         .eff-note {
             font-size: 1.30mm;
@@ -1204,7 +1218,7 @@
                         </div>
 
                         <div class="core-effects-box">
-                            <div class="box-tag-label">핵심 효능</div>
+                            <div class="box-tag-label"><span style="display:inline-block;transform:translateY(-0.10mm);">핵심 효능</span></div>
                             <div class="effects-row">
                                 <span class="eff-item"><span class="eff-dot"></span>장 관련 질환 저항력 향상</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>면역 기능 및 건강 상태 유지</span>
@@ -1400,7 +1414,7 @@
                         </div>
 
                         <div class="core-effects-box">
-                            <div class="box-tag-label">핵심 효능</div>
+                            <div class="box-tag-label"><span style="display:inline-block;transform:translateY(-0.10mm);">핵심 효능</span></div>
                             <div class="effects-row">
                                 <span class="eff-item"><span class="eff-dot"></span>장 관련 질환 저항력 향상</span>
                                 <span class="eff-item" style="margin-left:auto;"><span class="eff-dot"></span>면역 기능 및 건강 상태 유지</span>
